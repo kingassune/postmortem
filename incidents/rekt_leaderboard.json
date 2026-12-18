@@ -328,5 +328,40 @@
   50,
   55,
   "bzx-rekt"
+ ],
+ "AlphaPo Hot Wallets": [
+  46,
+  60,
+  "alphapo-rekt"
+ ],
+ "CoinEx Hot Wallets": [
+  51,
+  54.3,
+  "coinex-rekt"
+ ],
+ "KuCoin Hot Wallets": [
+  60,
+  45,
+  "epic-hack-homie"
+ ],
+ "Mercado Bitcoin Hot Wallets": [
+  56,
+  48.6,
+  "mercado-rekt"
+ ],
+ "DMM Bitcoin": [
+  11,
+  304,
+  "dmm-rekt"
+ ],
+ "Liquid Network": [
+  10,
+  320,
+  "liquid-network-rekt"
+ ],
+ "LuBian Mining Pool": [
+  1,
+  14847,
+  "the-one-that-got-away"
  ]
 }

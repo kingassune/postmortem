@@ -780,5 +780,115 @@
   "loss": "~$55M",
   "pm": "https://rekt.news/bzx-rekt",
   "notes": "A follow-on borrow on Ethereum, not the initial drain on other chains."
+ },
+ {
+  "label": "AlphaPo Hot Wallets",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2023-07-22",
+  "txHash": "0xd77012e22dbf51aceb4b759db83ef767af165c258d1c423187a6f10324d1d064",
+  "vulnClass": "key compromise",
+  "loss": "~$60M",
+  "pm": "https://rekt.news/alphapo-rekt",
+  "notes": "Main ETH drain, a plain transfer; not shown to be the very first."
+ },
+ {
+  "label": "CoinEx Hot Wallets",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2023-09-12",
+  "txHash": "0xb6a07c2c591e43abc63add833aaf4d6ab47e66f05cf6b49a9dda7c2317b2d61c",
+  "vulnClass": "key compromise",
+  "loss": "~$54.3M",
+  "pm": "https://rekt.news/coinex-rekt",
+  "notes": "First drain per the article; block time matches it to the second."
+ },
+ {
+  "label": "KuCoin Hot Wallets",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2020-09-25",
+  "txHash": "0x4b738df5d7f12e3fa1cbe83b8165c542da461ef0c9255fc1a3f275259a92623b",
+  "vulnClass": "key compromise",
+  "loss": "~$150M stated by the exchange, up to ~$280M estimated",
+  "pm": "https://www.kucoin.com/news/kucoin-ceo-livestream-recap-latest-updates-about-security-incident",
+  "notes": "First abnormal transaction per the exchange's own timeline. The leaderboard lists $45M; ordered here by the $150M the exchange first stated."
+ },
+ {
+  "label": "Mercado Bitcoin Hot Wallets",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2026-11-02",
+  "txHash": "0xf447ad5114dd01d78847799bf82b34f9b2ac04b97bbc5a81370eb753fa81ff68",
+  "vulnClass": "other",
+  "loss": "~$48.6M",
+  "pm": "https://rekt.news/mercado-rekt",
+  "notes": "First and largest Ethereum drain cited. Cause not confirmed as a key leak, so classed other."
+ },
+ {
+  "label": "Mt. Gox (March 2011)",
+  "chain": "Bitcoin",
+  "chainId": 0,
+  "date": "2011-03-01",
+  "txHash": "0xe67a0550848b7932d7796aeea16ab0e48a5cfe81c4e8cca2c5b03e0416850114",
+  "vulnClass": "key compromise",
+  "loss": "~80,000 BTC, roughly $70K at the time (agent's estimate, not from the source)",
+  "pm": "https://blog.wizsec.jp/2020/06/mtgox-march-2011-theft.html",
+  "notes": "The single theft transaction of the March 2011 hot-wallet theft. Not the June 2011 hack or the 2011 to 2013 drain, which have no published single transaction."
+ },
+ {
+  "label": "Bitfinex (August 2016)",
+  "chain": "Bitcoin",
+  "chainId": 0,
+  "date": "2016-08-02",
+  "txHash": "0x456728cc2b98e71d22b3ff636f90e42fc26f91c41d8ed410bac98ca6916e3728",
+  "vulnClass": "key compromise",
+  "loss": "~$72M (119,756 BTC)",
+  "pm": "https://gist.github.com/dooglus/f4e8f49eb5dd7eb3de05428149ea3e3b",
+  "notes": "Largest transaction in an analyst's partial list; one of roughly 2,000. Source is a public gist, not a formal postmortem."
+ },
+ {
+  "label": "Binance (May 2019)",
+  "chain": "Bitcoin",
+  "chainId": 0,
+  "date": "2019-05-07",
+  "txHash": "0xe8b406091959700dbffcff30a60b190133721e5c39e89bb5fe23c5a554ab05ea",
+  "vulnClass": "key compromise",
+  "loss": "~$41M (7,074 BTC)",
+  "pm": "https://securityaffairs.com/85157/cyber-crime/binance-exchange-hacked.html",
+  "notes": "The single withdrawal transaction, quoted from the exchange's own notice. Access control is the alternative class."
+ },
+ {
+  "label": "DMM Bitcoin",
+  "chain": "Bitcoin",
+  "chainId": 0,
+  "date": "2024-05-31",
+  "txHash": "0x975ec405ac9dc9fa5ab8009d94d6a1fe31dff8a8127ea90d023104e52754e4d7",
+  "vulnClass": "key compromise",
+  "loss": "~$304M (4,502.9 BTC)",
+  "pm": "https://rekt.news/dmm-rekt",
+  "notes": "The single theft transaction. Root cause was not public when the article was written."
+ },
+ {
+  "label": "Liquid Network",
+  "chain": "Bitcoin",
+  "chainId": 0,
+  "date": "2026-09-06",
+  "txHash": "0x8db751a650ae2f12006b7e8c69a75e4df360e8afd6b9e05ae0b9fa6458a7b140",
+  "vulnClass": "logic error",
+  "loss": "~$320M (about 4,000 BTC), most later returned",
+  "pm": "https://rekt.news/liquid-network-rekt",
+  "notes": "Federation payout on Bitcoin mainnet. No keys were compromised; bridge is the alternative class."
+ },
+ {
+  "label": "LuBian Mining Pool",
+  "chain": "Bitcoin",
+  "chainId": 0,
+  "date": "2020-12-28",
+  "txHash": "0x95384d1cb51085a8ec6a8e7c31147d31ee4e241bac7ac1d6806364a98617c9e2",
+  "vulnClass": "key compromise",
+  "loss": "~$3.5B at the time (127,426 BTC)",
+  "pm": "https://milksad.info/posts/research-update-14/",
+  "notes": "First transaction of a two-hour run of many. Hash is from a research write-up, not the rekt article, which links none. The leaderboard values it at today's price."
  }
 ]

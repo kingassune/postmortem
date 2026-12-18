@@ -34,10 +34,33 @@ def call(url, method, params):
     return out["result"]
 
 
+def get_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "incident-verify/1.0"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return json.load(r)
+
+
+def check_bitcoin(rec):
+    """chainId 0 = Bitcoin mainnet. txHash is the txid as explorers display it, 0x-prefixed."""
+    try:
+        st = get_json("https://mempool.space/api/tx/" + rec["txHash"][2:])["status"]
+    except Exception as e:
+        return False, "mempool.space: " + str(e)[:80]
+    if not st.get("confirmed"):
+        return False, "unconfirmed"
+    date = datetime.datetime.fromtimestamp(st["block_time"], datetime.timezone.utc).strftime("%Y-%m-%d")
+    info = {"block": st["block_height"], "date": date, "from": None, "to": None, "status": "confirmed", "rpc": "mempool.space"}
+    if date != rec["date"]:
+        return False, {**info, "why": f"date mismatch, stated {rec['date']}"}
+    return True, info
+
+
 def check(rec):
     h, cid = rec["txHash"], rec["chainId"]
     if not (h.startswith("0x") and len(h) == 66):
         return False, "malformed hash"
+    if cid == 0:
+        return check_bitcoin(rec)
     seen = []
     for url in RPCS.get(cid, []):
         try:

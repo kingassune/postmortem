@@ -4,7 +4,7 @@
 Every record is re-checked here, independently of whoever researched it:
   1. public RPC node: tx exists on the stated chain, receipt status 1,
      block date (UTC) equals the stated date
-  2. block explorer API (Blockscout or Routescan): same hash, same block
+  2. block explorer API (Blockscout, Routescan, or Blockstream for Bitcoin): same hash, same block
 Records failing (1) are dropped. (2) is reported per record.
 """
 import json, os, re, sys, time, urllib.request
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import verify_incidents as v
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXPLORER = {1: "https://etherscan.io/tx/", 56: "https://bscscan.com/tx/", 137: "https://polygonscan.com/tx/",
+EXPLORER = {0: "https://mempool.space/tx/", 1: "https://etherscan.io/tx/", 56: "https://bscscan.com/tx/", 137: "https://polygonscan.com/tx/",
             43114: "https://snowtrace.io/tx/", 42161: "https://arbiscan.io/tx/", 10: "https://optimistic.etherscan.io/tx/",
             81457: "https://blastscan.io/tx/"}
 BLOCKSCOUT = {1: "eth.blockscout.com", 10: "optimism.blockscout.com"}
@@ -22,13 +22,13 @@ CLASSES = ["reentrancy", "oracle manipulation", "access control", "bridge", "log
 # Selection rule set by the owner on 2026-12-18: take incidents off the rekt.news
 # leaderboard, in its order, plus historical hacks that predate that publication.
 PICK = 32
-HISTORICAL = ["The DAO", "Parity Multisig Wallet (July 2017)", "Parity Wallet Library Freeze", "bZx (February 2020)", "Lendf.Me"]
+HISTORICAL = ["Mt. Gox (March 2011)", "The DAO", "Bitfinex (August 2016)", "Parity Multisig Wallet (July 2017)",
+              "Parity Wallet Library Freeze", "Binance (May 2019)", "bZx (February 2020)", "Lendf.Me"]
 # Leaderboard amounts that disagree with the publication's own article; the article figure is used for ordering.
-AMOUNT_FIX = {"WOOFi": 8.75, "Nesa Bridge": 0.237}
-# Verified, but not a contract exploit in the work order's sense (or not the incident's own transaction).
+AMOUNT_FIX = {"WOOFi": 8.75, "Nesa Bridge": 0.237, "KuCoin Hot Wallets": 150}
+# Verified, but a user-wallet drain, a phishing of one person, or not the incident's own transaction.
 # Kept out of the selection; the owner can move any of them in.
-HOLD = {"Binance Hot Wallets (October 2026)", "BitMart Hot Wallets", "Poloniex Hot Wallets", "Atomic Wallet",
-        "Maker Vault Phishing (August 2024)", "bZx (November 2021)"}
+HOLD = {"Atomic Wallet", "Maker Vault Phishing (August 2024)", "bZx (November 2021)"}
 
 
 def get(url):
@@ -39,6 +39,15 @@ def get(url):
 
 def explorer_check(rec, block):
     cid, h = rec["chainId"], rec["txHash"]
+    if cid == 0:
+        for attempt in range(4):
+            try:
+                st = get("https://blockstream.info/api/tx/" + h[2:])["status"]
+                return ("Blockstream", st.get("block_height") == block)
+            except Exception as e:
+                err = str(e)[:60]
+                time.sleep(3)
+        return ("unreachable: " + err, False)
     if cid not in BLOCKSCOUT and cid not in ROUTESCAN:
         return ("no keyless explorer API for this chain; RPC nodes only", False)
     for attempt in range(8):
@@ -94,7 +103,7 @@ def main():
             name, eok = explorer_check(rec, info["block"])
         rk = rekt.get(rec["label"])
         amt = AMOUNT_FIX.get(rec["label"], rk[1]) if rk else None
-        rec.update(block=info["block"], sender=info["from"], to=info["to"], explorer=EXPLORER[rec["chainId"]] + rec["txHash"],
+        rec.update(block=info["block"], sender=info["from"], to=info["to"], explorer=EXPLORER[rec["chainId"]] + (rec["txHash"][2:] if rec["chainId"] == 0 else rec["txHash"]),
                    explorerCheck=name if eok or name.startswith("not confirmed") else "not confirmed (" + name + ")",
                    year=int(rec["date"][:4]), vulnClassId=CLASSES.index(rec["vulnClass"]),
                    rektRank=rk[0] if rk else None, rektAmountM=amt, rektUrl="https://rekt.news/" + rk[2] if rk else None,
@@ -120,12 +129,13 @@ def main():
                 dom = re.sub(r"^www\.", "", r["pm"].split("/")[2])
                 links += (", " if links else "") + f"[{dom}]({r['pm']})"
             out.append(f"| {start + i} | {r['label']} | {r['chain']} | {r['date']} | {r['vulnClass']} | {money(r)} | {r['suggestedTier']} | "
-                       f"{r['rektRank'] or 'historical'} | [`{r['txHash']}`]({r['explorer']}) | {links} |")
+                       f"{r['rektRank'] or 'historical'} | [`{r['txHash'][2:] if r['chainId'] == 0 else r['txHash']}`]({r['explorer']}) | {links} |")
         return out
 
     def notes(rows, start=0):
-        return [f"{start + i}. **{r['label']}**: block {r['block']}, sender `{r['sender']}`, "
-                + (f"target `{r['to']}`" if r["to"] else "contract-creation transaction") + f". Explorer check: {r['explorerCheck']}."
+        return [f"{start + i}. **{r['label']}**: block {r['block']}, "
+                + ("Bitcoin transaction" if r["chainId"] == 0 else f"sender `{r['sender']}`, " + (f"target `{r['to']}`" if r["to"] else "contract-creation transaction"))
+                + f". Explorer check: {r['explorerCheck']}."
                 + (" " + r["notes"] if r["notes"] else "") for i, r in enumerate(rows, 1)]
 
     nx = sum(not r["explorerCheck"].startswith("not confirmed") for r in good)
@@ -133,16 +143,18 @@ def main():
          f"Dataset for the registry: **{len(picked)} selected**, {len(reserve)} in reserve.",
          "Nothing here is seeded on-chain until the owner signs this list off.", "",
          "## Selection rule", "",
-         "Set by the owner on 2026-12-18: use the incidents on the [rekt.news leaderboard](https://rekt.news/leaderboard/), plus historical hacks.", "",
+         "Set by the owner on 2026-12-18: use the incidents on the [rekt.news leaderboard](https://rekt.news/leaderboard/), plus historical hacks, including exchange drains and Bitcoin-era incidents.", "",
          f"- {len(hist)} historical incidents that predate the leaderboard.",
-         f"- The top {n} leaderboard entries, by loss, that are on an EVM chain and have a transaction hash confirmed as described below.",
+         f"- The top {n} leaderboard entries, by loss, that are on an EVM chain or Bitcoin and have a transaction confirmed as described below.",
+         "- Bitcoin entries use chain id 0 (Bitcoin has none) and the transaction id as explorers display it.",
          "- Leaderboard entries skipped on the way down are listed under *Leaderboard entries not used*.",
          "- Loss and tier use the leaderboard figure. Tier: 1 under $10M, 2 under $50M, 3 under $150M, 4 under $500M, 5 above.", "",
          "## How each hash was confirmed", "",
          "1. The hash was copied from a published write-up fetched during research.",
          "2. `tools/build_incidents.py` re-checked every record independently: the transaction exists on the stated chain"
-         " through a public RPC node, its receipt shows success, and its block date equals the date in the table.",
-         "3. The same script looked the hash up through a block explorer API (Blockscout or Routescan) and compared the block number.", "",
+         " through a public RPC node, its receipt shows success, and its block date equals the date in the table."
+         " Bitcoin transactions are confirmed on mempool.space instead.",
+         "3. The same script looked the hash up through a block explorer API (Blockscout, Routescan, or Blockstream for Bitcoin) and compared the block number.", "",
          "Limits the owner should know before signing:", "",
          f"- Step 3 succeeded for {nx} of the {len(good)} records. The rest are on chains where no keyless explorer API was reachable,"
          " or hit explorer API errors, and rest on step 2 alone. Each record's note says which.",

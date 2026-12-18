@@ -19,27 +19,16 @@ BLOCKSCOUT = {1: "eth.blockscout.com", 10: "optimism.blockscout.com"}
 ROUTESCAN = {43114}  # no keyless explorer API was reachable for BNB Chain, Polygon or Arbitrum
 CLASSES = ["reentrancy", "oracle manipulation", "access control", "bridge", "logic error", "key compromise",
            "flash loan", "other"]
-# Held back from the 40: weak sourcing, a source that only calls the tx an "example"
-# of a small incident, or a small loss. Owner can swap any of them in.
-RESERVE = {
-    "The DAO": "needs a second published source",
-    "Akropolis": "needs a second published source",
-    "Inverse Finance (April 2022)": "hash sourced from a news article only",
-    "Qubit Finance QBridge": "source does not call this the exploit transaction",
-    "Compound Proposal 62": "not an attack",
-    "Seneca Protocol": "example transaction, small",
-    "Level Finance": "small",
-    "Sturdy Finance": "small",
-    "Conic Finance": "small, class unconfirmed",
-    "dForce (February 2023)": "small, returned",
-    "Hundred Finance (April 2023)": "small",
-    "Exactly Protocol": "small, example transaction",
-    "Hedgey Finance": "two candidate transactions",
-    "Abracadabra (January 2024)": "small",
-    "Radiant Capital (January 2024)": "small; second entry for the same protocol",
-    "Warp Finance": "small, mostly recovered",
-    "Team Finance": "small",
-}
+# Selection rule set by the owner on 2026-12-18: take incidents off the rekt.news
+# leaderboard, in its order, plus historical hacks that predate that publication.
+PICK = 32
+HISTORICAL = ["The DAO", "Parity Multisig Wallet (July 2017)", "Parity Wallet Library Freeze", "bZx (February 2020)", "Lendf.Me"]
+# Leaderboard amounts that disagree with the publication's own article; the article figure is used for ordering.
+AMOUNT_FIX = {"WOOFi": 8.75, "Nesa Bridge": 0.237}
+# Verified, but not a contract exploit in the work order's sense (or not the incident's own transaction).
+# Kept out of the selection; the owner can move any of them in.
+HOLD = {"Binance Hot Wallets (October 2026)", "BitMart Hot Wallets", "Poloniex Hot Wallets", "Atomic Wallet",
+        "Maker Vault Phishing (August 2024)", "bZx (November 2021)"}
 
 
 def get(url):
@@ -72,77 +61,107 @@ def tier(loss):
     return 1 if x < 10 else 2 if x < 50 else 3 if x < 150 else 4 if x < 500 else 5
 
 
+def tier_m(x):
+    return 1 if x < 10 else 2 if x < 50 else 3 if x < 150 else 4 if x < 500 else 5
+
+
 def main():
     recs = json.load(open(f"{ROOT}/incidents/researched.json"))
+    rekt = json.load(open(f"{ROOT}/incidents/rekt_leaderboard.json"))
+    cache = {}
+    if os.path.exists(f"{ROOT}/incidents/verified.json") and "--recheck" not in sys.argv:
+        old = json.load(open(f"{ROOT}/incidents/verified.json"))
+        cache = {r["txHash"]: r for k in old for r in old[k]}
     good, dropped = [], []
     for rec in recs:
-        ok = False
-        for _ in range(3):
-            ok, info = v.check(rec)
-            if ok:
-                break
-            time.sleep(3)
-        if not ok:
-            dropped.append((rec, info))
-            print("DROP", rec["label"])
-            continue
-        name, eok = explorer_check(rec, info["block"])
+        c = cache.get(rec["txHash"])
+        if c and c["date"] == rec["date"] and c["chainId"] == rec["chainId"]:
+            info = {"block": c["block"], "from": c["sender"], "to": c["to"]}
+            name, eok = c["explorerCheck"], not c["explorerCheck"].startswith("not confirmed")
+            if not eok and "unreachable" in name:
+                name, eok = explorer_check(rec, info["block"])
+        else:
+            ok = False
+            for _ in range(3):
+                ok, info = v.check(rec)
+                if ok:
+                    break
+                time.sleep(3)
+            if not ok:
+                dropped.append(rec)
+                print("DROP", rec["label"])
+                continue
+            name, eok = explorer_check(rec, info["block"])
+        rk = rekt.get(rec["label"])
+        amt = AMOUNT_FIX.get(rec["label"], rk[1]) if rk else None
         rec.update(block=info["block"], sender=info["from"], to=info["to"], explorer=EXPLORER[rec["chainId"]] + rec["txHash"],
-                   explorerCheck=name if eok else "not confirmed (" + name + ")", year=int(rec["date"][:4]),
-                   suggestedTier=tier(rec["loss"]), vulnClassId=CLASSES.index(rec["vulnClass"]))
-        print("OK  ", rec["label"], rec["explorerCheck"])
+                   explorerCheck=name if eok or name.startswith("not confirmed") else "not confirmed (" + name + ")",
+                   year=int(rec["date"][:4]), vulnClassId=CLASSES.index(rec["vulnClass"]),
+                   rektRank=rk[0] if rk else None, rektAmountM=amt, rektUrl="https://rekt.news/" + rk[2] if rk else None,
+                   suggestedTier=tier_m(amt) if rk else tier(rec["loss"]))
+        print("OK  ", rec["label"], rec["explorerCheck"][:40])
         good.append(rec)
-    good.sort(key=lambda r: r["date"])
-    main40 = [r for r in good if r["label"] not in RESERVE]
-    reserve = [r for r in good if r["label"] in RESERVE]
-    json.dump({"candidates": main40, "reserve": reserve}, open(f"{ROOT}/incidents/verified.json", "w"), indent=1)
+    hist = sorted([r for r in good if r["label"] in HISTORICAL], key=lambda r: r["date"])
+    ranked = sorted([r for r in good if r["rektRank"] and r["label"] not in HOLD], key=lambda r: (-r["rektAmountM"], r["rektRank"]))
+    other = sorted([r for r in good if r["label"] in HOLD], key=lambda r: -r["rektAmountM"])
+    n = PICK - len(hist)
+    picked, reserve = hist + ranked[:n], ranked[n:] + other
+    json.dump({"selected": picked, "reserve": reserve}, open(f"{ROOT}/incidents/verified.json", "w"), indent=1)
 
-    def table(rows, extra=False):
-        out = ["| # | Label | Chain | Date (UTC) | Class | Approx. loss | Tier | Transaction | Postmortem |" + (" Held back because |" if extra else ""),
-               "|---|---|---|---|---|---|---|---|---|" + ("---|" if extra else "")]
+    def money(r):
+        return ("$%.4gM" % r["rektAmountM"] if r["rektAmountM"] < 1000 else "$%.3gB" % (r["rektAmountM"] / 1000)) if r["rektRank"] else r["loss"]
+
+    def table(rows, start=0):
+        out = ["| # | Label | Chain | Date (UTC) | Class | Loss | Tier | rekt rank | Transaction | Write-up |",
+               "|---|---|---|---|---|---|---|---|---|---|"]
         for i, r in enumerate(rows, 1):
-            dom = re.sub(r"^www\.", "", r["pm"].split("/")[2])
-            out.append(f"| {i} | {r['label']} | {r['chain']} | {r['date']} | {r['vulnClass']} | {r['loss']} | {r['suggestedTier']} | "
-                       f"[`{r['txHash']}`]({r['explorer']}) | [{dom}]({r['pm']}) |" + (f" {RESERVE[r['label']]} |" if extra else ""))
+            links = (f"[rekt]({r['rektUrl']})" if r["rektUrl"] else "")
+            if not r["rektUrl"] or r["pm"].rstrip("/").split("/")[-1] != r["rektUrl"].split("/")[-1]:
+                dom = re.sub(r"^www\.", "", r["pm"].split("/")[2])
+                links += (", " if links else "") + f"[{dom}]({r['pm']})"
+            out.append(f"| {start + i} | {r['label']} | {r['chain']} | {r['date']} | {r['vulnClass']} | {money(r)} | {r['suggestedTier']} | "
+                       f"{r['rektRank'] or 'historical'} | [`{r['txHash']}`]({r['explorer']}) | {links} |")
         return out
 
+    def notes(rows, start=0):
+        return [f"{start + i}. **{r['label']}**: block {r['block']}, sender `{r['sender']}`, "
+                + (f"target `{r['to']}`" if r["to"] else "contract-creation transaction") + f". Explorer check: {r['explorerCheck']}."
+                + (" " + r["notes"] if r["notes"] else "") for i, r in enumerate(rows, 1)]
+
+    nx = sum(not r["explorerCheck"].startswith("not confirmed") for r in good)
     L = ["# INCIDENTS", "",
-         f"Candidate dataset for the registry. **{len(main40)} candidates** (owner picks 32) and {len(reserve)} in reserve.",
+         f"Dataset for the registry: **{len(picked)} selected**, {len(reserve)} in reserve.",
          "Nothing here is seeded on-chain until the owner signs this list off.", "",
+         "## Selection rule", "",
+         "Set by the owner on 2026-12-18: use the incidents on the [rekt.news leaderboard](https://rekt.news/leaderboard/), plus historical hacks.", "",
+         f"- {len(hist)} historical incidents that predate the leaderboard.",
+         f"- The top {n} leaderboard entries, by loss, that are on an EVM chain and have a transaction hash confirmed as described below.",
+         "- Leaderboard entries skipped on the way down are listed under *Leaderboard entries not used*.",
+         "- Loss and tier use the leaderboard figure. Tier: 1 under $10M, 2 under $50M, 3 under $150M, 4 under $500M, 5 above.", "",
          "## How each hash was confirmed", "",
-         "1. The hash was copied from a published write-up fetched during research, never recalled.",
-         "2. `tools/build_incidents.py` then re-checked every record independently: the transaction exists on the stated chain"
+         "1. The hash was copied from a published write-up fetched during research.",
+         "2. `tools/build_incidents.py` re-checked every record independently: the transaction exists on the stated chain"
          " through a public RPC node, its receipt shows success, and its block date equals the date in the table.",
-         "3. The same script looked the hash up through a block explorer API (Blockscout or Routescan) and compared the block number."
-         " The result is in the per-record notes below.", "",
+         "3. The same script looked the hash up through a block explorer API (Blockscout or Routescan) and compared the block number.", "",
          "Limits the owner should know before signing:", "",
-         "- The explorer links in the table point at Etherscan-family explorers, which block automated readers. They were not"
-         " opened by the agent; step 3 used other explorers' APIs. Clicking each link once is the remaining human check.",
-         "- The postmortem pages were read through a fetch tool that summarises pages, so a hash was usually taken from a link"
-         " target. On-chain date, sender and target agree with each write-up, but the pages were not compared byte for byte.",
-         "- Class, loss and tier are editorial. Loss figures are approximate and several were not taken from the linked page."
-         " Tier is a suggestion: 1 under $10M, 2 under $50M, 3 under $150M, 4 under $500M, 5 above.",
-         "- Many incidents span several transactions. The notes say which one was chosen.",
-         f"- Most postmortem links ({sum('rekt.news' in r['pm'] for r in main40)} of {len(main40)}) are one publication, rekt.news.", "",
-         "## Candidates", ""] + table(main40) + ["", "### Notes per candidate", ""]
-    for i, r in enumerate(main40, 1):
-        L.append(f"{i}. **{r['label']}**: block {r['block']}, sender `{r['sender']}`, "
-                 + (f"target `{r['to']}`" if r["to"] else "contract-creation transaction") + f". Explorer check: {r['explorerCheck']}."
-                 + (" " + r["notes"] if r["notes"] else ""))
-    L += ["", "## Reserve", "", "Passed the same on-chain checks, held back for the reason in the last column.", ""] + table(reserve, True)
-    L += ["", "### Notes per reserve entry", ""]
-    for i, r in enumerate(reserve, 1):
-        L.append(f"{i}. **{r['label']}**: block {r['block']}. Explorer check: {r['explorerCheck']}." + (" " + r["notes"] if r["notes"] else ""))
-    L += ["", "## Dropped", "", "| Incident | Reason |", "|---|---|"]
-    for rec, info in dropped:
-        L.append(f"| {rec['label']} ({rec['chain']}) | Could not be confirmed on-chain from this machine: no reachable RPC for the chain |")
-    L += ["| Multichain (July 2023) | No published write-up found that contains a transaction hash |",
-          "| Non-EVM incidents | Out of scope: their transaction ids do not fit `bytes32` |", "",
-          "## Class counts in the 40", ""]
-    for c in CLASSES:
-        L.append(f"- {c}: {sum(r['vulnClass'] == c for r in main40)}")
+         f"- Step 3 succeeded for {nx} of the {len(good)} records. The rest are on chains where no keyless explorer API was reachable,"
+         " or hit explorer API errors, and rest on step 2 alone. Each record's note says which.",
+         "- The transaction links point at Etherscan-family explorers, which block automated readers. The agent did not open them."
+         " Clicking each link once is the remaining human check.",
+         "- Write-ups were read through a fetch tool that summarises pages, so a hash was usually taken from a link target."
+         " On-chain date, sender and target agree with each write-up, but pages were not compared byte for byte.",
+         "- Research agents typed three hashes (The DAO, Akropolis, Poly Network) into searches from recall before finding them"
+         " in a fetched page. All three were then found in a source and confirmed on-chain.",
+         "- Class is editorial. Many incidents span several transactions; the notes say which one was chosen.", "",
+         "## Selected", "", "### Historical", ""] + table(hist) + ["", "### From the leaderboard", ""] + table(ranked[:n], len(hist))
+    L += ["", "### Notes per selected incident", ""] + notes(picked)
+    L += ["", "## Reserve", "", "Passed the same checks. Next in leaderboard order first, then the held entries explained under *Leaderboard entries not used*.", ""] + table(reserve) + ["", "### Notes per reserve entry", ""] + notes(reserve)
+    skip = f"{ROOT}/incidents/leaderboard_skipped.md"
+    L += ["", "## Leaderboard entries not used", ""] + (open(skip).read().rstrip().split("\n") if os.path.exists(skip) else ["(pending)"])
+    L += ["", "## Class counts in the selection", ""] + [f"- {c}: {sum(r['vulnClass'] == c for r in picked)}" for c in CLASSES]
+    L += ["", "## Tier counts in the selection", ""] + [f"- tier {t}: {sum(r['suggestedTier'] == t for r in picked)}" for t in range(1, 6)]
     open(f"{ROOT}/INCIDENTS.md", "w").write("\n".join(L) + "\n")
-    print(len(main40), "candidates,", len(reserve), "reserve,", len(dropped), "dropped")
+    print(len(picked), "selected,", len(reserve), "reserve,", len(dropped), "dropped;", "cutoff:", ranked[n - 1]["label"], "| next:", ranked[n]["label"])
 
 
 if __name__ == "__main__":

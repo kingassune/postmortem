@@ -16,7 +16,7 @@ RPCS = {
     43114: ["https://api.avax.network/ext/bc/C/rpc", "https://avalanche-c-chain-rpc.publicnode.com"],
     42161: ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com"],
     10: ["https://mainnet.optimism.io", "https://optimism-rpc.publicnode.com"],
-    81457: ["https://blast.drpc.org", "https://rpc.blast.io", "https://blast-rpc.publicnode.com", "https://rpc.ankr.com/blast"],
+    81457: ["https://blast.api.pocket.network"],
     8453: ["https://mainnet.base.org"],
 }
 
@@ -42,10 +42,18 @@ def check(rec):
     for url in RPCS.get(cid, []):
         try:
             tx = call(url, "eth_getTransactionByHash", [h])
+            rc = None
+            if not tx and rec.get("blockHint"):
+                # node has pruned its hash index: find the tx inside the stated block instead
+                bn = hex(rec["blockHint"])
+                full = call(url, "eth_getBlockByNumber", [bn, True])
+                tx = next((t for t in full["transactions"] if t["hash"].lower() == h), None)
+                if tx:
+                    rc = next((r for r in call(url, "eth_getBlockReceipts", [bn]) if r["transactionHash"].lower() == h), None)
             if not tx:
                 seen.append(url + ": not found")
                 continue
-            rc = call(url, "eth_getTransactionReceipt", [h])
+            rc = rc or call(url, "eth_getTransactionReceipt", [h])
             blk = call(url, "eth_getBlockByNumber", [tx["blockNumber"], False])
             date = datetime.datetime.fromtimestamp(int(blk["timestamp"], 16), datetime.timezone.utc).strftime("%Y-%m-%d")
             info = {"block": int(tx["blockNumber"], 16), "date": date, "from": tx["from"], "to": tx["to"],

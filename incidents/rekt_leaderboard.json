@@ -1,0 +1,332 @@
+{
+ "Bybit Cold Wallet": [
+  3,
+  1436,
+  "bybit-rekt"
+ ],
+ "Ronin Bridge": [
+  4,
+  624,
+  "ronin-rekt"
+ ],
+ "Poly Network": [
+  5,
+  611,
+  "polynetwork-rekt"
+ ],
+ "BNB Chain Token Hub": [
+  6,
+  586,
+  "bnb-bridge-rekt"
+ ],
+ "Euler Finance": [
+  18,
+  197,
+  "euler-rekt"
+ ],
+ "Nomad Bridge": [
+  20,
+  190,
+  "nomad-rekt"
+ ],
+ "Beanstalk": [
+  21,
+  181,
+  "beanstalk-rekt"
+ ],
+ "Wintermute": [
+  22,
+  162.3,
+  "wintermute-rekt-2"
+ ],
+ "Compound Proposal 62": [
+  23,
+  147,
+  "compound-rekt"
+ ],
+ "Cream Finance (October 2021)": [
+  26,
+  130,
+  "cream-rekt-2"
+ ],
+ "Balancer V2": [
+  27,
+  128,
+  "balancer-rekt2"
+ ],
+ "BonqDAO": [
+  31,
+  120,
+  "bonq-rekt"
+ ],
+ "BadgerDAO": [
+  32,
+  120,
+  "badger-rekt"
+ ],
+ "Harmony Horizon Bridge": [
+  35,
+  100,
+  "harmony-rekt"
+ ],
+ "WOOFi": [
+  38,
+  85,
+  "woo-rekt"
+ ],
+ "Orbit Chain Bridge": [
+  39,
+  81.5,
+  "orbit-bridge-rekt"
+ ],
+ "Rari Capital Fuse Pools": [
+  40,
+  80,
+  "fei-rari-rekt"
+ ],
+ "Qubit Finance QBridge": [
+  41,
+  80,
+  "qubit-rekt"
+ ],
+ "Curve Pools (Vyper Compiler)": [
+  44,
+  69.3,
+  "curve-vyper-rekt"
+ ],
+ "Uranium Finance": [
+  48,
+  57.2,
+  "uranium-rekt"
+ ],
+ "Radiant Capital (October 2024)": [
+  52,
+  53,
+  "radiant-capital-rekt2"
+ ],
+ "KyberSwap Elastic": [
+  57,
+  48,
+  "kyberswap-rekt"
+ ],
+ "PancakeBunny": [
+  59,
+  45,
+  "pancakebunny-rekt"
+ ],
+ "Hedgey Finance": [
+  62,
+  44.7,
+  "hedgey-finance-rekt"
+ ],
+ "Alpha Homora V2": [
+  68,
+  37.5,
+  "alpha-finance-rekt"
+ ],
+ "Spartan Protocol": [
+  76,
+  30.5,
+  "spartan-rekt"
+ ],
+ "Penpie": [
+  83,
+  27,
+  "penpie-rekt"
+ ],
+ "Harvest Finance": [
+  90,
+  25,
+  "harvest-finance-rekt"
+ ],
+ "xToken": [
+  94,
+  24,
+  "xtoken-rekt"
+ ],
+ "Sonne Finance": [
+  101,
+  20,
+  "sonne-finance-rekt"
+ ],
+ "Popsicle Finance": [
+  102,
+  20,
+  "popsicle-rekt"
+ ],
+ "Pickle Finance": [
+  103,
+  19.7,
+  "pickle-finance-rekt"
+ ],
+ "UwU Lend": [
+  104,
+  19.4,
+  "uwulend-rekt"
+ ],
+ "Indexed Finance": [
+  112,
+  16,
+  "indexed-finance-rekt"
+ ],
+ "Team Finance": [
+  113,
+  15.8,
+  "teamfinance-rekt"
+ ],
+ "Inverse Finance (April 2022)": [
+  114,
+  15.6,
+  "inverse-finance-rekt"
+ ],
+ "Prisma Finance": [
+  125,
+  11.6,
+  "prismafi-rekt"
+ ],
+ "Saddle Finance": [
+  127,
+  11,
+  "saddle-finance-rekt2"
+ ],
+ "Cover Protocol": [
+  142,
+  9.4,
+  "cover-rekt"
+ ],
+ "Platypus Finance": [
+  153,
+  8.5,
+  "platypus-finance-rekt"
+ ],
+ "Warp Finance": [
+  165,
+  7.8,
+  "warp-finance-rekt"
+ ],
+ "Hundred Finance (April 2023)": [
+  173,
+  7.4,
+  "hundred-rekt2"
+ ],
+ "Exactly Protocol": [
+  175,
+  7.2,
+  "exactly-protocol-rekt"
+ ],
+ "Abracadabra (January 2024)": [
+  182,
+  6.5,
+  "abra-rekt"
+ ],
+ "Seneca Protocol": [
+  187,
+  6.4,
+  "seneca-protocol-rekt"
+ ],
+ "Audius Governance": [
+  191,
+  6,
+  "audius-rekt"
+ ],
+ "Radiant Capital (January 2024)": [
+  212,
+  4.5,
+  "radiant-capital-rekt"
+ ],
+ "Conic Finance": [
+  221,
+  4.2,
+  "conic-finance-rekt"
+ ],
+ "dForce (February 2023)": [
+  231,
+  3.65,
+  "dforce-network-rekt"
+ ],
+ "Akropolis": [
+  289,
+  2,
+  "akropolis-rekt"
+ ],
+ "Level Finance": [
+  311,
+  1.1,
+  "level-finance-rekt"
+ ],
+ "Sturdy Finance": [
+  316,
+  0.8,
+  "sturdy-rekt"
+ ],
+ "WazirX Multisig": [
+  14,
+  235,
+  "wazirx-rekt"
+ ],
+ "Gala Games": [
+  16,
+  216,
+  "gala-games-rekt"
+ ],
+ "KelpDAO": [
+  12,
+  290,
+  "kelpdao-rekt"
+ ],
+ "HECO Bridge": [
+  36,
+  99.1,
+  "heco-htx-rekt"
+ ],
+ "GMX V1": [
+  64,
+  42,
+  "gmx-rekt"
+ ],
+ "Munchables": [
+  45,
+  62.5,
+  "munchables-rekt"
+ ],
+ "Infini": [
+  55,
+  49.5,
+  "infini-rekt"
+ ],
+ "Nesa Bridge": [
+  54,
+  50,
+  "nesa-rekt"
+ ],
+ "Binance Hot Wallets (October 2026)": [
+  2,
+  6430,
+  "binance-rekt"
+ ],
+ "BitMart Hot Wallets": [
+  19,
+  196,
+  "bitmart-rekt"
+ ],
+ "Poloniex Hot Wallets": [
+  29,
+  126,
+  "poloniex-rekt"
+ ],
+ "Atomic Wallet": [
+  34,
+  100,
+  "atomic-wallet-rekt"
+ ],
+ "Maker Vault Phishing (August 2024)": [
+  49,
+  55.47,
+  "whale-hunters-payday"
+ ],
+ "bZx (November 2021)": [
+  50,
+  55,
+  "bzx-rekt"
+ ]
+}

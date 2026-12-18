@@ -550,17 +550,6 @@
   "notes": "Access control is the alternative class."
  },
  {
-  "label": "Munchables",
-  "chain": "Blast",
-  "chainId": 81457,
-  "date": "2024-03-26",
-  "txHash": "0x3d08f2fcfe51cf5758f4e9ba057c51543b0ff386ba53e0b4f267850871b88170",
-  "vulnClass": "key compromise",
-  "loss": "~$62.5M, returned",
-  "pm": "https://beosin.com/resources/analysis-of-blast-defi-project-munchables-hack",
-  "notes": "Insider with upgrade rights."
- },
- {
   "label": "Hedgey Finance",
   "chain": "Ethereum",
   "chainId": 1,
@@ -636,5 +625,160 @@
   "loss": "~$128M across chains",
   "pm": "https://blog.verichains.io/p/balancer-exploit-small-rounding-errors",
   "notes": "Contract-creation transaction."
+ },
+ {
+  "label": "WazirX Multisig",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2024-07-18",
+  "txHash": "0x48164d3adbab78c2cb9876f6e17f88e321097fcd14cadd57556866e4ef3e185d",
+  "vulnClass": "key compromise",
+  "loss": "~$235M",
+  "pm": "https://rekt.news/wazirx-rekt",
+  "notes": "The transaction that upgraded the multisig to a malicious contract; outflows followed."
+ },
+ {
+  "label": "Gala Games",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2024-05-20",
+  "txHash": "0xa6d90abe17d17743a9cecab84bcefb0fd0bbfa0c61bba60fd2f680b0a2f077fe",
+  "vulnClass": "key compromise",
+  "loss": "~$216M minted, ~$21.8M sold",
+  "pm": "https://rekt.news/gala-games-rekt",
+  "notes": "Unauthorized mint by a compromised minter account. Access control is the alternative class."
+ },
+ {
+  "label": "KelpDAO",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2026-04-18",
+  "txHash": "0x1ae232da212c45f35c1525f851e4c41d529bf18af862d9ce9fd40bf709db4222",
+  "vulnClass": "bridge",
+  "loss": "~$290M",
+  "pm": "https://rekt.news/kelpdao-rekt",
+  "notes": "Forged cross-chain message releasing bridged tokens."
+ },
+ {
+  "label": "HECO Bridge",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2023-11-22",
+  "txHash": "0xbb6fe88427c2f3bc179075109d47a805dcfedab0e475eaca0d979311873e131b",
+  "vulnClass": "key compromise",
+  "loss": "~$99M",
+  "pm": "https://rekt.news/heco-htx-rekt",
+  "notes": "First bridge withdrawal by the compromised operator. Bridge is the alternative class."
+ },
+ {
+  "label": "GMX V1",
+  "chain": "Arbitrum",
+  "chainId": 42161,
+  "date": "2025-07-09",
+  "txHash": "0x03182d3f0956a91c4e4c8f225bbc7975f9434fab042228c7acdc5ec9a32626ef",
+  "vulnClass": "reentrancy",
+  "loss": "~$42M, later returned",
+  "pm": "https://rekt.news/gmx-rekt",
+  "notes": ""
+ },
+ {
+  "label": "Munchables",
+  "chain": "Blast",
+  "chainId": 81457,
+  "date": "2024-03-26",
+  "txHash": "0x9a7e4d16ed15b0367b8ad677eaf1db6a2a54663610696d69e1b4aa1a08f55c95",
+  "blockHint": 1339479,
+  "vulnClass": "access control",
+  "loss": "~$62.5M, mostly returned",
+  "pm": "https://beosin.com/resources/analysis-of-blast-defi-project-munchables-hack",
+  "notes": "Withdrawal by a developer with upgrade rights. Hash is from a second firm's analysis, not the rekt article. Confirmed on a single Blast node by locating it in its block; that node no longer serves lookups by hash."
+ },
+ {
+  "label": "Infini",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2025-02-24",
+  "txHash": "0xecb31ff694c0e6c5e5b225c261854c0749ecf5d53c698fcda61f2d8e3db8f9fc",
+  "vulnClass": "access control",
+  "loss": "~$49.5M",
+  "pm": "https://rekt.news/infini-rekt",
+  "notes": "The larger of two withdrawals in the same block, made with a retained admin role."
+ },
+ {
+  "label": "Nesa Bridge",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2026-08-24",
+  "txHash": "0xd443eabd4cfa1be6ad5f7ef861db9a9f271305040615667ed336bc195af05080",
+  "vulnClass": "bridge",
+  "loss": "~$50M nominal, ~$237K realised",
+  "pm": "https://rekt.news/nesa-rekt",
+  "notes": "Ethereum-side delivery of the bridged tokens; the root-cause transaction is on another chain. Ordered by realised proceeds, not the leaderboard's nominal figure."
+ },
+ {
+  "label": "Binance Hot Wallets (October 2026)",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2026-10-29",
+  "txHash": "0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3",
+  "vulnClass": "key compromise",
+  "loss": "~$6.43B across chains",
+  "pm": "https://rekt.news/binance-rekt",
+  "notes": "The sweep the article calls the main one; 13 further Ethereum transactions were not checked."
+ },
+ {
+  "label": "BitMart Hot Wallets",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2021-12-04",
+  "txHash": "0x6afb730976b2cf39e5ea7ce8a56c3597728e4e5923f7abae7086fb53019e81e8",
+  "vulnClass": "key compromise",
+  "loss": "~$196M",
+  "pm": "https://rekt.news/bitmart-rekt",
+  "notes": "First of many drain transactions."
+ },
+ {
+  "label": "Poloniex Hot Wallets",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2023-11-10",
+  "txHash": "0xcbf1547119ae869604585997b11d118bb423f32ae75c2fe055b7eb8d79d3ae77",
+  "vulnClass": "key compromise",
+  "loss": "~$126M",
+  "pm": "https://rekt.news/poloniex-rekt",
+  "notes": "First of many drain transactions; a plain transfer."
+ },
+ {
+  "label": "Atomic Wallet",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2023-06-02",
+  "txHash": "0x9d6903b106a948d20f6b967a6fa1c2472b73868e00ca2496fc7c1f37d4cc1d86",
+  "vulnClass": "key compromise",
+  "loss": "~$100M",
+  "pm": "https://rekt.news/atomic-wallet-rekt",
+  "notes": "Earliest linked drain of one user wallet; one of many across chains."
+ },
+ {
+  "label": "Maker Vault Phishing (August 2024)",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2024-08-20",
+  "txHash": "0xf70042bf3ae7c22f0680f8afa078c38989ed475dfbe5c8d8f30a50d4d2f45dc4",
+  "vulnClass": "other",
+  "loss": "~$55.47M",
+  "pm": "https://rekt.news/whale-hunters-payday",
+  "notes": "One victim signed away ownership of a vault; no protocol bug."
+ },
+ {
+  "label": "bZx (November 2021)",
+  "chain": "Ethereum",
+  "chainId": 1,
+  "date": "2021-11-05",
+  "txHash": "0xffb56ebef55a9bd4e963557bcc97594ceff97207b2aa680f7d2b9c9615cedcba",
+  "vulnClass": "key compromise",
+  "loss": "~$55M",
+  "pm": "https://rekt.news/bzx-rekt",
+  "notes": "A follow-on borrow on Ethereum, not the initial drain on other chains."
  }
 ]

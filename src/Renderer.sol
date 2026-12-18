@@ -57,7 +57,7 @@ contract Renderer is IRenderer {
                 DEFS,
                 '<rect width="1000" height="1000" fill="#0b0b0d"/><rect x="99" y="99" width="802" height="802" fill="url(#p)"/>',
                 _field(f, accent, near, far),
-                _footer(inc.txHash, inc.year, accent),
+                _footer(inc, accent),
                 "</svg>"
             )
         );
@@ -100,16 +100,17 @@ contract Renderer is IRenderer {
         );
     }
 
-    function _footer(bytes32 txHash, uint16 year, string memory accent) private pure returns (bytes memory) {
+    function _footer(Incident calldata inc, string memory accent) private pure returns (bytes memory) {
         return abi.encodePacked(
-            '<text x="100" y="962" fill="#ececec">&gt; 0x',
-            _hex4(bytes4(txHash)),
+            '<text x="100" y="962" fill="#ececec">&gt; ',
+            inc.chainId == 0 ? "" : "0x", // chain id 0 is Bitcoin, whose ids carry no prefix
+            _hex4(bytes4(inc.txHash)),
             "...",
-            _hex4(bytes4(uint32(uint256(txHash)))),
+            _hex4(bytes4(uint32(uint256(inc.txHash)))),
             '</text><text x="900" y="962" fill="',
             accent,
             '" text-anchor="end">',
-            uint256(year).toString(),
+            uint256(inc.year).toString(),
             "</text>"
         );
     }

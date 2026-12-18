@@ -12,8 +12,8 @@ Spec: [`WORK_ORDER.md`](WORK_ORDER.md). Art is CC0, code is MIT.
 | Milestone | State |
 |---|---|
 | 1. Renderer prototype + contact sheet | done, look approved by owner 2026-12-18 |
-| 2. Incident list (`INCIDENTS.md`) | 32 selected by owner rule (rekt leaderboard + historical), awaiting sign-off |
-| 3. Contracts and tests | `Renderer.sol` only |
+| 2. Incident list (`INCIDENTS.md`) | done, 32 signed off by owner 2026-12-18 |
+| 3. Contracts and tests | done, 33 tests pass, see `docs/TEST_REPORT.md`; awaiting owner review |
 | 4. Base Sepolia deploy | not started |
 | 5. Mint page | not started |
 | 6. Mainnet package | not started |

@@ -3,3 +3,4 @@ cache/
 broadcast/
 .env
 art/sample-*.svg
+__pycache__/

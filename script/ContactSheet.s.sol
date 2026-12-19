@@ -31,8 +31,7 @@ contract ContactSheet is Script {
                 ".g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px 8px}"
                 "figure{margin:0}img{width:100%;display:block;background:#0b0b0d}"
                 "figcaption{padding:4px 0 0;color:#9a9aa0}figcaption b{color:#e6e6e6;font-weight:400;display:block}"
-                "</style></head><body><h1>POSTMORTEM contact sheet</h1>"
-                "<p>256 incidents, edition ",
+                "</style></head><body><h1>POSTMORTEM contact sheet</h1>" "<p>256 incidents, edition ",
                 uint256(edition + 1).toString(),
                 " of 8 shown for each. Every image is the exact SVG the on-chain Renderer returns for the real transaction hash. "
                 "The other seven editions of an incident share its fracture and differ in glyphs.</p><div class=\"g\">\n"

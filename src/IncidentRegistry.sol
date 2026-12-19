@@ -5,11 +5,11 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {Incident} from "./Types.sol";
 
 /// @title IncidentRegistry
-/// @notice The 32 incident records the collection is drawn from. Append-only
+/// @notice The 256 incident records the collection is drawn from. Append-only
 /// while seeding, permanently read-only after `lock()`. There is no way to
 /// edit or remove a record: a mistake before lock means a redeploy.
 contract IncidentRegistry is Ownable {
-    uint256 public constant COUNT = 32;
+    uint256 public constant COUNT = 256;
 
     Incident[] private _incidents;
     mapping(bytes32 => bool) private _seen;
@@ -34,7 +34,7 @@ contract IncidentRegistry is Ownable {
 
     constructor(address owner_) Ownable(owner_) {}
 
-    /// @notice Append records. May be called in several batches until 32 are stored.
+    /// @notice Append records. Called in several batches until all 256 are stored.
     function seed(Incident[] calldata batch) external onlyOwner {
         if (locked) revert RegistryLocked();
         uint256 n = _incidents.length;
@@ -52,7 +52,7 @@ contract IncidentRegistry is Ownable {
         }
     }
 
-    /// @notice Freeze the dataset for good. Requires all 32 records.
+    /// @notice Freeze the dataset for good. Requires all 256 records.
     function lock() external onlyOwner {
         if (locked) revert RegistryLocked();
         if (_incidents.length != COUNT) revert NotFull();

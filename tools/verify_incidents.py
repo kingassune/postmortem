@@ -17,7 +17,16 @@ RPCS = {
     42161: ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com"],
     10: ["https://mainnet.optimism.io", "https://optimism-rpc.publicnode.com"],
     81457: ["https://blast.api.pocket.network"],
-    8453: ["https://mainnet.base.org"],
+    8453: ["https://mainnet.base.org", "https://base-rpc.publicnode.com"],
+    250: ["https://rpcapi.fantom.network", "https://fantom.drpc.org", "https://fantom-rpc.publicnode.com"],
+    100: ["https://rpc.gnosischain.com", "https://gnosis-rpc.publicnode.com"],
+    324: ["https://mainnet.era.zksync.io"],
+    59144: ["https://rpc.linea.build"],
+    25: ["https://evm.cronos.org"],
+    42220: ["https://forno.celo.org"],
+    1284: ["https://rpc.api.moonbeam.network"],
+    5000: ["https://rpc.mantle.xyz"],
+    534352: ["https://rpc.scroll.io"],
 }
 
 
@@ -62,7 +71,7 @@ def check(rec):
     if cid == 0:
         return check_bitcoin(rec)
     seen = []
-    for url in RPCS.get(cid, []):
+    for url in RPCS.get(cid, []) + ([rec["rpc"]] if rec.get("rpc", "").startswith("https://") and rec["rpc"] not in RPCS.get(cid, []) else []):
         try:
             tx = call(url, "eth_getTransactionByHash", [h])
             rc = None

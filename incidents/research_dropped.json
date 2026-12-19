@@ -1,0 +1,828 @@
+[
+ {
+  "label": "Drift Protocol",
+  "slug": "drift-protocol-rekt",
+  "rektRank": 13,
+  "rektAmountM": 285.0,
+  "reason_if_dropped": "non-EVM (Solana); only Ethereum link is a pre-incident funding transaction"
+ },
+ {
+  "label": "Cetus",
+  "slug": "cetus-rekt",
+  "rektRank": 15,
+  "rektAmountM": 223.0,
+  "reason_if_dropped": "non-EVM (Sui); Ethereum links are post-incident fund movement and a message"
+ },
+ {
+  "label": "Mixin Network",
+  "slug": "mixin-rekt",
+  "rektRank": 17,
+  "rektAmountM": 200.0,
+  "reason_if_dropped": "article links no incident transaction (only an on-chain message from the team)"
+ },
+ {
+  "label": "Mango Markets",
+  "slug": "mango-markets-rekt",
+  "rektRank": 33,
+  "rektAmountM": 115.0,
+  "reason_if_dropped": "non-EVM (Solana)"
+ },
+ {
+  "label": "Mirror Protocol",
+  "slug": "mirror-rekt",
+  "rektRank": 37,
+  "rektAmountM": 92.0,
+  "reason_if_dropped": "non-EVM (Terra)"
+ },
+ {
+  "label": "Cashio",
+  "slug": "cashio-rekt",
+  "rektRank": 58,
+  "rektAmountM": 48.0,
+  "reason_if_dropped": "non-EVM (Solana); only Ethereum link is a message transaction"
+ },
+ {
+  "label": "BingX",
+  "slug": "bingx-rekt",
+  "rektRank": 61,
+  "rektAmountM": 44.7,
+  "reason_if_dropped": "article links no transaction (addresses only)"
+ },
+ {
+  "label": "CoinDCX",
+  "slug": "coindcx-rekt",
+  "rektRank": 63,
+  "rektAmountM": 44.3,
+  "reason_if_dropped": "non-EVM (Solana); only EVM link is a Polygon funding transaction"
+ },
+ {
+  "label": "SwissBorg",
+  "slug": "swissborg-rekt",
+  "rektRank": 66,
+  "rektAmountM": 41.5,
+  "reason_if_dropped": "non-EVM (Solana)"
+ },
+ {
+  "label": "LastPass Users",
+  "slug": "lastpass-users-rekt",
+  "rektRank": 69,
+  "rektAmountM": 37.0,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Crypto.com",
+  "slug": "cryptocom-rekt",
+  "rektRank": 72,
+  "rektAmountM": 33.7,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Deribit",
+  "slug": "deribit-rekt",
+  "rektRank": 78,
+  "rektAmountM": 28.0,
+  "reason_if_dropped": "no transaction linked in article (addresses only)"
+ },
+ {
+  "label": "Step Finance",
+  "slug": "step-finance-rekt",
+  "rektRank": 81,
+  "rektAmountM": 27.3,
+  "reason_if_dropped": "non-EVM (Solana)"
+ },
+ {
+  "label": "BigONE",
+  "slug": "bigone-rekt",
+  "rektRank": 82,
+  "rektAmountM": 27.0,
+  "reason_if_dropped": "no transaction linked in article (addresses only)"
+ },
+ {
+  "label": "Paid Network",
+  "slug": "paid-rekt",
+  "rektRank": 85,
+  "rektAmountM": 27.0,
+  "reason_if_dropped": "no transaction linked in article"
+ },
+ {
+  "label": "Indodax",
+  "slug": "indodax-rekt",
+  "rektRank": 88,
+  "rektAmountM": 25.22,
+  "reason_if_dropped": "no transaction linked in article (addresses only)"
+ },
+ {
+  "label": "SBI Crypto",
+  "slug": "sbi-crypto-rekt",
+  "rektRank": 92,
+  "rektAmountM": 24.0,
+  "reason_if_dropped": "no theft transaction linked in article; the only EVM links are post-theft laundering transfers"
+ },
+ {
+  "label": "Blizz Finance and Venus Protocol",
+  "slug": "venus-blizz-rekt",
+  "rektRank": 98,
+  "rektAmountM": 21.8,
+  "reason_if_dropped": "no transaction linked in article"
+ },
+ {
+  "label": "BonkDAO",
+  "slug": "bonkdao-rekt",
+  "rektRank": 105,
+  "rektAmountM": 19.3,
+  "reason_if_dropped": "non-EVM (Solana)"
+ },
+ {
+  "label": "Rhea Finance",
+  "slug": "rhea-finance-rekt",
+  "rektRank": 107,
+  "rektAmountM": 18.4,
+  "reason_if_dropped": "non-EVM (Near)"
+ },
+ {
+  "label": "bEarn",
+  "slug": "bearn-rekt",
+  "rektRank": 109,
+  "rektAmountM": 18.0,
+  "reason_if_dropped": "no transaction linked in article"
+ },
+ {
+  "label": "AlexLab (Jun 2025)",
+  "slug": "alexlab-rekt2",
+  "rektRank": 110,
+  "rektAmountM": 16.18,
+  "reason_if_dropped": "non-EVM (Stacks)"
+ },
+ {
+  "label": "Eminence",
+  "slug": "eminence-rekt-in-prod",
+  "rektRank": 114,
+  "rektAmountM": 15.0,
+  "reason_if_dropped": "article links no exploit transaction; only the tx returning 8M to the deployer is linked (0x7bc97357364222207f1f011b22ad98ba78fcd3c25d3398346caa3928cdf4a4dd, confirmed, Ethereum block 10954459, 2020-09-29)"
+ },
+ {
+  "label": "Woo X",
+  "slug": "woox-rekt",
+  "rektRank": 115,
+  "rektAmountM": 14.0,
+  "reason_if_dropped": "article links no transaction (addresses only)"
+ },
+ {
+  "label": "M2 Exchange",
+  "slug": "m2-exchange-rekt",
+  "rektRank": 117,
+  "rektAmountM": 13.7,
+  "reason_if_dropped": "article links no transaction (addresses only)"
+ },
+ {
+  "label": "Compounder Finance",
+  "slug": "deathbed-confessions-c3pr",
+  "rektRank": 123,
+  "rektAmountM": 12.0,
+  "reason_if_dropped": "article links no incident transaction (only a deployer funding tx)"
+ },
+ {
+  "label": "Yearn (Feb 2021)",
+  "slug": "yearn-rekt",
+  "rektRank": 129,
+  "rektAmountM": 11.0,
+  "reason_if_dropped": "article links no exploit transaction (only later mixer deposit txs)"
+ },
+ {
+  "label": "YieldBlox",
+  "slug": "yieldblox-rekt",
+  "rektRank": 130,
+  "rektAmountM": 10.97,
+  "reason_if_dropped": "non-EVM (Stellar)"
+ },
+ {
+  "label": "LiFi and Jumper (Jul 2024)",
+  "slug": "lifi-jumper-rekt",
+  "rektRank": 139,
+  "rektAmountM": 9.73,
+  "reason_if_dropped": "article links no exploit transaction (only the facet upgrade tx from five days earlier)"
+ },
+ {
+  "label": "KiiChain",
+  "slug": "kiichain-rekt",
+  "rektRank": 140,
+  "rektAmountM": 9.7,
+  "reason_if_dropped": "non-EVM (Cosmos-format transaction hashes only)"
+ },
+ {
+  "label": "zkLend",
+  "slug": "zklend-rekt",
+  "rektRank": 141,
+  "rektAmountM": 9.57,
+  "reason_if_dropped": "non-EVM (Starknet)"
+ },
+ {
+  "label": "dYdX (Nov 2023)",
+  "slug": "dydx-rekt",
+  "rektRank": 145,
+  "rektAmountM": 9.0,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Crema Finance",
+  "slug": "crema-finance-rekt",
+  "rektRank": 148,
+  "rektAmountM": 8.8,
+  "reason_if_dropped": "non-EVM (Solana)"
+ },
+ {
+  "label": "Syscoin",
+  "slug": "syscoin-rekt",
+  "rektRank": 151,
+  "rektAmountM": 8.56,
+  "reason_if_dropped": "non-EVM (Syscoin UTXO chain; article links only Syscoin blockbook transactions)"
+ },
+ {
+  "label": "Moola Market",
+  "slug": "moola-markets-rekt",
+  "rektRank": 156,
+  "rektAmountM": 8.4,
+  "reason_if_dropped": "article links no incident transaction (only the fund-return tx)"
+ },
+ {
+  "label": "Coinsbuy",
+  "slug": "coinsbuy-rekt",
+  "rektRank": 158,
+  "rektAmountM": 8.07,
+  "reason_if_dropped": "article links no transaction (addresses only)"
+ },
+ {
+  "label": "Bittensor",
+  "slug": "bittensor-rekt",
+  "rektRank": 159,
+  "rektAmountM": 8.0,
+  "reason_if_dropped": "non-EVM (Bittensor/Substrate)"
+ },
+ {
+  "label": "Origin Protocol",
+  "slug": "hack-epidemic",
+  "rektRank": 161,
+  "rektAmountM": 8.0,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "LCX",
+  "slug": "lcx-rekt",
+  "rektRank": 162,
+  "rektAmountM": 7.94,
+  "reason_if_dropped": "article links no transaction (addresses only)"
+ },
+ {
+  "label": "Meter",
+  "slug": "meter-rekt",
+  "rektRank": 166,
+  "rektAmountM": 7.7,
+  "reason_if_dropped": "article links no transaction (address only)"
+ },
+ {
+  "label": "Rho Market",
+  "slug": "rho-market-rekt",
+  "rektRank": 169,
+  "rektAmountM": 7.5,
+  "reason_if_dropped": "article links no incident transaction (only an on-chain message and the fund-return tx)"
+ },
+ {
+  "label": "Fantom Foundation wallets",
+  "slug": "nightmare-ftm",
+  "rektRank": 170,
+  "rektAmountM": 7.5,
+  "reason_if_dropped": "article links no transaction (addresses only)"
+ },
+ {
+  "label": "BurgerSwap",
+  "slug": "burgerswap-rekt",
+  "rektRank": 176,
+  "rektAmountM": 7.2,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Saga",
+  "slug": "saga-rekt",
+  "rektRank": 177,
+  "rektAmountM": 7.0,
+  "reason_if_dropped": "could not confirm on-chain (SagaEVM RPC and explorer endpoints returned HTTP 521)"
+ },
+ {
+  "label": "Odin.Fun",
+  "slug": "odin-fun-rekt",
+  "rektRank": 178,
+  "rektAmountM": 7.0,
+  "reason_if_dropped": "article links no transaction (non-EVM platform)"
+ },
+ {
+  "label": "Alchemix (June 2021)",
+  "slug": "alchemix-rekt",
+  "rektRank": 185,
+  "rektAmountM": 6.5,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Astroport",
+  "slug": "astroport-rekt",
+  "rektRank": 186,
+  "rektAmountM": 6.4,
+  "reason_if_dropped": "non-EVM"
+ },
+ {
+  "label": "Belt Finance",
+  "slug": "belt-rekt",
+  "rektRank": 188,
+  "rektAmountM": 6.3,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Bondly",
+  "slug": "bondly-rekt",
+  "rektRank": 194,
+  "rektAmountM": 5.9,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Loopscale",
+  "slug": "loopscale-rekt",
+  "rektRank": 196,
+  "rektAmountM": 5.8,
+  "reason_if_dropped": "non-EVM"
+ },
+ {
+  "label": "Solana wallet drain (August 2022)",
+  "slug": "unsolved-mystery",
+  "rektRank": 201,
+  "rektAmountM": 5.3,
+  "reason_if_dropped": "non-EVM"
+ },
+ {
+  "label": "Hylo",
+  "slug": "hylo-rekt",
+  "rektRank": 202,
+  "rektAmountM": 5.19,
+  "reason_if_dropped": "non-EVM"
+ },
+ {
+  "label": "THORChain (15 July 2021)",
+  "slug": "thorchain-rekt",
+  "rektRank": 205,
+  "rektAmountM": 5.0,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Super Sushi Samurai",
+  "slug": "sss-rekt",
+  "rektRank": 208,
+  "rektAmountM": 4.8,
+  "reason_if_dropped": "could not confirm on-chain"
+ },
+ {
+  "label": "Secret Network",
+  "slug": "secret-network-rekt",
+  "rektRank": 209,
+  "rektAmountM": 4.67,
+  "reason_if_dropped": "non-EVM"
+ },
+ {
+  "label": "Raydium",
+  "slug": "raydium-rekt",
+  "rektRank": 218,
+  "rektAmountM": 4.4,
+  "reason_if_dropped": "non-EVM (Solana)"
+ },
+ {
+  "label": "Kava Lend",
+  "slug": "kava-lend-rekt",
+  "rektRank": 228,
+  "rektAmountM": 3.76,
+  "reason_if_dropped": "non-EVM (Kava Cosmos chain; only downstream sale and bridge txs are on EVM chains)"
+ },
+ {
+  "label": "Mantra",
+  "slug": "mantra-rekt",
+  "rektRank": 232,
+  "rektAmountM": 3.6,
+  "reason_if_dropped": "non-EVM (Cosmos)"
+ },
+ {
+  "label": "Nostra",
+  "slug": "nostra-rekt",
+  "rektRank": 234,
+  "rektAmountM": 3.5,
+  "reason_if_dropped": "non-EVM (Starknet)"
+ },
+ {
+  "label": "Volo",
+  "slug": "volo-rekt",
+  "rektRank": 235,
+  "rektAmountM": 3.5,
+  "reason_if_dropped": "non-EVM (Sui)"
+ },
+ {
+  "label": "Nirvana Finance",
+  "slug": "nirvana-rekt",
+  "rektRank": 236,
+  "rektAmountM": 3.5,
+  "reason_if_dropped": "non-EVM (Solana)"
+ },
+ {
+  "label": "Harmony (Aug 2026)",
+  "slug": "harmony-rekt2",
+  "rektRank": 242,
+  "rektAmountM": 3.2,
+  "reason_if_dropped": "could not confirm on-chain: article links only post-mint transfer txs (Harmony-native hashes); the RPC returns the tx dated 2026-08-12 but in a block hash that is no longer canonical (the canonical block at that height is dated 2026-08-20 and does not contain it)"
+ },
+ {
+  "label": "Skyward Finance",
+  "slug": "skyward-rekt",
+  "rektRank": 243,
+  "rektAmountM": 3.2,
+  "reason_if_dropped": "non-EVM (Near)"
+ },
+ {
+  "label": "Nomic",
+  "slug": "nomic-rekt",
+  "rektRank": 244,
+  "rektAmountM": 3.15,
+  "reason_if_dropped": "non-EVM (Cosmos; the Ethereum txs linked are downstream payouts only)"
+ },
+ {
+  "label": "JayPegs Automart",
+  "slug": "jaypegs-automart-rekt",
+  "rektRank": 246,
+  "rektAmountM": 3.1,
+  "reason_if_dropped": "article links no incident transaction (only funding-trace txs)"
+ },
+ {
+  "label": "Banana Gun",
+  "slug": "bananagun-rekt",
+  "rektRank": 249,
+  "rektAmountM": 3.0,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Certik / Kraken",
+  "slug": "certik-kraken-rekt",
+  "rektRank": 250,
+  "rektAmountM": 3.0,
+  "reason_if_dropped": "article links no incident transaction (only earlier Tornado Cash deposits on Polygon)"
+ },
+ {
+  "label": "Stars Arena",
+  "slug": "stars-arena-rekt",
+  "rektRank": 255,
+  "rektAmountM": 2.9,
+  "reason_if_dropped": "article links no transaction (attacker address only)"
+ },
+ {
+  "label": "Shibarium Bridge",
+  "slug": "shibarium-bridge-rekt",
+  "rektRank": 262,
+  "rektAmountM": 2.6,
+  "reason_if_dropped": "no transaction linked in article"
+ },
+ {
+  "label": "Atlantis Loans",
+  "slug": "atlantis-loans-rekt",
+  "rektRank": 264,
+  "rektAmountM": 2.5,
+  "reason_if_dropped": "no incident transaction linked in article (only attacker funding tx)"
+ },
+ {
+  "label": "SecondFi",
+  "slug": "secondfi-rekt",
+  "rektRank": 266,
+  "rektAmountM": 2.4,
+  "reason_if_dropped": "non-EVM"
+ },
+ {
+  "label": "Hydration",
+  "slug": "hydration-rekt",
+  "rektRank": 271,
+  "rektAmountM": 2.23,
+  "reason_if_dropped": "non-EVM"
+ },
+ {
+  "label": "Balancer (Aug 2023)",
+  "slug": "balancer-rekt",
+  "rektRank": 277,
+  "rektAmountM": 2.1,
+  "reason_if_dropped": "no transaction linked in article"
+ },
+ {
+  "label": "Kannagi Finance",
+  "slug": "kannagi-finance-rekt",
+  "rektRank": 279,
+  "rektAmountM": 2.1,
+  "reason_if_dropped": "no transaction linked in article"
+ },
+ {
+  "label": "Merlin DEX",
+  "slug": "merlin-dex-rekt",
+  "rektRank": 293,
+  "rektAmountM": 1.82,
+  "reason_if_dropped": "no transaction linked in article"
+ },
+ {
+  "label": "Moonwell (Feb 2026)",
+  "slug": "moonwell-rekt",
+  "rektRank": 295,
+  "rektAmountM": 1.78,
+  "reason_if_dropped": "no transaction linked in article"
+ },
+ {
+  "label": "8ight Finance",
+  "slug": "8ight-finance-rekt",
+  "rektRank": 297,
+  "rektAmountM": 1.75,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Acala Network",
+  "slug": "acala-network-rekt",
+  "rektRank": 299,
+  "rektAmountM": 1.6,
+  "reason_if_dropped": "article links no transaction (non-EVM)"
+ },
+ {
+  "label": "Treasure DAO",
+  "slug": "treasure-dao-rekt",
+  "rektRank": 303,
+  "rektAmountM": 1.4,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Levana Protocol",
+  "slug": "levana-rekt",
+  "rektRank": 307,
+  "rektAmountM": 1.146,
+  "reason_if_dropped": "non-EVM"
+ },
+ {
+  "label": "RocketSwap",
+  "slug": "rocketswap-rekt",
+  "rektRank": 314,
+  "rektAmountM": 0.869,
+  "reason_if_dropped": "article links no incident transaction (only a later token launch tx)"
+ },
+ {
+  "label": "Midas Capital (Jun 2023)",
+  "slug": "midas-rekt2",
+  "rektRank": 322,
+  "rektAmountM": 0.6,
+  "reason_if_dropped": "article links no incident transaction (only message and funding txs)"
+ },
+ {
+  "label": "Curve Finance (Aug 2022)",
+  "slug": "curve-finance-rekt",
+  "rektRank": 323,
+  "rektAmountM": 0.575,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "Hedera",
+  "slug": "hedera-rekt",
+  "rektRank": 326,
+  "rektAmountM": 0.515,
+  "reason_if_dropped": "non-EVM"
+ },
+ {
+  "label": "Merlin Labs (Jun 2021)",
+  "slug": "merlin3-rekt",
+  "rektRank": 331,
+  "rektAmountM": 0.33,
+  "reason_if_dropped": "article links no transaction"
+ },
+ {
+  "label": "BeautyChain BEC batchOverflow",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 900,
+  "reason_if_dropped": "only source found is a repository that hosts proof-of-concept code; left out under the no-exploit-code rule"
+ },
+ {
+  "label": "SpankChain",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "only source found is a repository that hosts proof-of-concept code; left out under the no-exploit-code rule"
+ },
+ {
+  "label": "Balancer STA deflationary pool",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "only source found is a repository that hosts proof-of-concept code; left out under the no-exploit-code rule"
+ },
+ {
+  "label": "Opyn ETH put (Aug 2020)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "only source found is a repository that hosts proof-of-concept code; left out under the no-exploit-code rule"
+ },
+ {
+  "label": "KuCoin",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 281,
+  "reason_if_dropped": "duplicate of an entry already held"
+ },
+ {
+  "label": "Binance (May 2019)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 40,
+  "reason_if_dropped": "duplicate of an entry already held"
+ },
+ {
+  "label": "Mt. Gox unspendable outputs (Oct 2011)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0.008,
+  "reason_if_dropped": "an accidental loss, not a hack"
+ },
+ {
+  "label": "GovernMental (2016)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no fetched page contains a transaction"
+ },
+ {
+  "label": "Rubixi (2016)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "not researched within budget"
+ },
+ {
+  "label": "Bancor (Jul 2018)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "not researched within budget"
+ },
+ {
+  "label": "SmartMesh SMT proxyOverflow",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "source pages unreachable (PeckShield blog and archive copy), no transaction found"
+ },
+ {
+  "label": "Cryptopia (Jan 2019)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no fetched page contains a transaction"
+ },
+ {
+  "label": "DragonEx (Mar 2019)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "curated incident page has no transaction"
+ },
+ {
+  "label": "Bithumb (2019)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "curated incident page has no transaction"
+ },
+ {
+  "label": "Uniswap V1 imBTC pool",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no fetched non-Medium page contains a transaction"
+ },
+ {
+  "label": "Hegic (Apr 2020)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "not researched within budget"
+ },
+ {
+  "label": "YAM rebase bug",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no single incident transaction; not researched"
+ },
+ {
+  "label": "bZx (Sep 2020)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "already researched (bzx-rekt in done list)"
+ },
+ {
+  "label": "Zaif (Sep 2018)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "curated incident page has no transaction"
+ },
+ {
+  "label": "Coinrail (Jun 2018)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "curated incident page has no transaction"
+ },
+ {
+  "label": "Bitpoint (Jul 2019)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "curated incident page has no transaction"
+ },
+ {
+  "label": "The DAO white hat drain (2016)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "not researched within budget"
+ },
+ {
+  "label": "Veritaseum (Jul 2017)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no fetched page contains a transaction"
+ },
+ {
+  "label": "CoinDash ICO (Jul 2017)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no fetched page contains a transaction"
+ },
+ {
+  "label": "Enigma ICO phishing (Aug 2017)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "not researched within budget"
+ },
+ {
+  "label": "NiceHash (Dec 2017)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no fetched page contains a transaction"
+ },
+ {
+  "label": "Youbit",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "not researched within budget"
+ },
+ {
+  "label": "Sheep Marketplace (2013)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no fetched page contains a transaction"
+ },
+ {
+  "label": "Silk Road 2 (2014)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "not researched within budget"
+ },
+ {
+  "label": "Poloniex (2014)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "not researched within budget"
+ },
+ {
+  "label": "Cryptsy",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "not researched within budget"
+ },
+ {
+  "label": "Upbit (Nov 2019)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no fetched page contains a transaction"
+ },
+ {
+  "label": "Bitfinex (Aug 2016)",
+  "slug": "",
+  "rektRank": 0,
+  "rektAmountM": 0,
+  "reason_if_dropped": "no fetched page contains a transaction"
+ }
+]

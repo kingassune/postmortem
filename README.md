@@ -1,6 +1,6 @@
 # POSTMORTEM (working title)
 
-Fixed-supply ERC-721 collection on Base. Every image is generated and stored
+Fixed-supply ERC-721 collection on Base: 256 incidents x 8 editions, 2,048 tokens. Every image is generated and stored
 fully on-chain, drawn from the public transaction hash of a historic smart
 contract exploit. It is a visual record of incidents. Nothing in this repo
 reproduces attack code.
@@ -12,8 +12,8 @@ Spec: [`WORK_ORDER.md`](WORK_ORDER.md). Art is CC0, code is MIT.
 | Milestone | State |
 |---|---|
 | 1. Renderer prototype + contact sheet | done, look approved by owner 2026-12-18 |
-| 2. Incident list (`INCIDENTS.md`) | done, 32 signed off by owner 2026-12-18 |
-| 3. Contracts and tests | done, 33 tests pass, see `docs/TEST_REPORT.md`; awaiting owner review |
+| 2. Incident list (`INCIDENTS.md`) | 256 selected of 278 verified; the first 32 were signed off, the expansion to 256 awaits sign-off |
+| 3. Contracts and tests | done for 256 x 8, 41 tests pass, see `docs/TEST_REPORT.md`; awaiting owner review |
 | 4. Base Sepolia deploy | not started |
 | 5. Mint page | not started |
 | 6. Mainnet package | not started |
@@ -21,13 +21,30 @@ Spec: [`WORK_ORDER.md`](WORK_ORDER.md). Art is CC0, code is MIT.
 ## Contact sheet
 
 ```bash
-forge script script/ContactSheet.s.sol   # no chain, no keys
+forge script script/ContactSheet.s.sol   # no chain, no keys; EDITION=0..7 picks the edition shown
 open art/contact-sheet.html
 ```
 
-The sheet calls the real `src/Renderer.sol`, so what you see is byte-for-byte
-what `tokenURI` will embed. All hashes in it are placeholders
-(`keccak256("POSTMORTEM placeholder", i)`), not real transactions.
+The sheet calls the real `src/Renderer.sol` with the real dataset, so each image is
+byte-for-byte what `tokenURI` will embed for that incident.
+
+## Changes to the work order
+
+Decided by the owner on 2026-12-18, after the work order was written:
+
+- 256 incidents x 8 editions (2,048 tokens) instead of 32 x 8.
+- Incidents come off the rekt.news leaderboard plus historical hacks, including exchange drains and Bitcoin-era incidents.
+- Bitcoin transactions are allowed; they use chain id 0.
+
+Still open: the reserve (up to 208 ids, about 10%), the per-wallet cap (2 in the work order), name and price.
+
+## Rebuilding the dataset
+
+```bash
+python3 tools/build_incidents.py      # re-verify every transaction, write INCIDENTS.md + incidents/verified.json
+python3 tools/gen_incident_data.py    # write src/IncidentData.sol from the selection
+forge fmt
+```
 
 ## How a piece is drawn
 

@@ -39,9 +39,15 @@ abstract contract Base is Test {
         vm.stopPrank();
     }
 
+    function seedAll() internal {
+        for (uint256 k; k < IncidentData.BATCHES; ++k) {
+            registry.seed(IncidentData.batch(k));
+        }
+    }
+
     function seedAndLock() internal {
         vm.startPrank(owner);
-        registry.seed(IncidentData.all());
+        seedAll();
         registry.lock();
         nft.setRenderer(renderer);
         nft.lock();
@@ -54,7 +60,7 @@ abstract contract Base is Test {
     }
 
     function mintOut() internal {
-        for (uint256 i; nft.totalSupply() < 256; ++i) {
+        for (uint256 i; nft.totalSupply() < 2048; ++i) {
             vm.prank(buyer(i));
             nft.mint{value: 2 * PRICE}(2);
         }
@@ -67,52 +73,50 @@ contract RegistryTest is Base {
     }
 
     function test_seedEmitsOneEventPerRecord() public {
-        Incident[] memory all = IncidentData.all();
         vm.recordLogs();
-        vm.prank(owner);
-        registry.seed(all);
-        assertEq(vm.getRecordedLogs().length, 32);
-        assertEq(registry.count(), 32);
-        for (uint256 i; i < 32; ++i) {
-            Incident memory r = registry.get(i);
-            assertEq(r.txHash, all[i].txHash);
-            assertEq(r.label, all[i].label);
-            assertEq(r.year, all[i].year);
+        vm.startPrank(owner);
+        seedAll();
+        vm.stopPrank();
+        assertEq(vm.getRecordedLogs().length, 256);
+        assertEq(registry.count(), 256);
+        for (uint256 k; k < IncidentData.BATCHES; ++k) {
+            Incident[] memory b = IncidentData.batch(k);
+            for (uint256 i; i < b.length; ++i) {
+                Incident memory r = registry.get(k * b.length + i);
+                assertEq(r.txHash, b[i].txHash);
+                assertEq(r.label, b[i].label);
+                assertEq(r.year, b[i].year);
+                assertEq(r.chainId, b[i].chainId);
+            }
         }
     }
 
-    function test_seedInBatches() public {
-        Incident[] memory all = IncidentData.all();
-        Incident[] memory a = new Incident[](10);
-        Incident[] memory b = new Incident[](22);
-        for (uint256 i; i < 32; ++i) {
-            if (i < 10) a[i] = all[i];
-            else b[i - 10] = all[i];
-        }
+    function test_cannotLockUntilFull() public {
         vm.startPrank(owner);
-        registry.seed(a);
+        for (uint256 k; k + 1 < IncidentData.BATCHES; ++k) {
+            registry.seed(IncidentData.batch(k));
+        }
         vm.expectRevert(IncidentRegistry.NotFull.selector);
         registry.lock();
-        registry.seed(b);
+        registry.seed(IncidentData.batch(IncidentData.BATCHES - 1));
         registry.lock();
         vm.stopPrank();
         assertTrue(registry.locked());
     }
 
     function test_onlyOwnerSeedsAndLocks() public {
-        Incident[] memory all = IncidentData.all();
+        Incident[] memory all = IncidentData.batch(0);
         vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, address(this)));
         registry.seed(all);
         vm.expectRevert(abi.encodeWithSelector(Ownable.OwnableUnauthorizedAccount.selector, address(this)));
         registry.lock();
     }
 
-    function test_cannotExceed32() public {
-        Incident[] memory all = IncidentData.all();
+    function test_cannotExceed256() public {
         Incident[] memory one = new Incident[](1);
         one[0] = Incident(keccak256("extra"), 2020, 0, 1, 1, "Extra");
         vm.startPrank(owner);
-        registry.seed(all);
+        seedAll();
         vm.expectRevert(IncidentRegistry.TooMany.selector);
         registry.seed(one);
     }
@@ -121,7 +125,7 @@ contract RegistryTest is Base {
         Incident[] memory one = new Incident[](1);
         one[0] = Incident(keccak256("extra"), 2020, 0, 1, 1, "Extra");
         vm.startPrank(owner);
-        registry.seed(IncidentData.all());
+        seedAll();
         registry.lock();
         vm.expectRevert(IncidentRegistry.RegistryLocked.selector);
         registry.seed(one);
@@ -173,6 +177,7 @@ contract MintTest is Base {
     }
 
     function test_reserveMintedToOwnerAtDeploy() public view {
+        assertEq(nft.reserved(), 26);
         assertEq(nft.totalSupply(), 26);
         assertEq(nft.balanceOf(owner), 26);
         uint256[] memory ids = reserveIds();
@@ -182,16 +187,29 @@ contract MintTest is Base {
     }
 
     function test_constructorRejectsBadReserve() public {
-        uint256[] memory short = new uint256[](25);
+        uint256[] memory tooMany = new uint256[](209);
         vm.expectRevert(Postmortem.BadReserve.selector);
-        new Postmortem("P", "P", owner, registry, PRICE, short);
+        new Postmortem("P", "P", owner, registry, PRICE, tooMany);
         uint256[] memory ids = reserveIds();
-        ids[3] = 256;
+        ids[3] = 2048;
         vm.expectRevert(Postmortem.BadReserve.selector);
         new Postmortem("P", "P", owner, registry, PRICE, ids);
         ids[3] = ids[4];
         vm.expectRevert();
         new Postmortem("P", "P", owner, registry, PRICE, ids);
+    }
+
+    function test_reserveUpToMaxAndNone() public {
+        uint256[] memory max = new uint256[](208);
+        for (uint256 i; i < 208; ++i) {
+            max[i] = 2047 - i;
+        }
+        Postmortem a = new Postmortem("P", "P", owner, registry, PRICE, max);
+        assertEq(a.reserved(), 208);
+        assertEq(a.totalSupply(), 208);
+        assertEq(a.ownerOf(2047), owner);
+        Postmortem b = new Postmortem("P", "P", owner, registry, PRICE, new uint256[](0));
+        assertEq(b.totalSupply(), 0);
     }
 
     function test_mintClosedBeforeLock() public {
@@ -244,19 +262,19 @@ contract MintTest is Base {
     function test_supplyCap() public {
         seedAndLock();
         mintOut();
-        assertEq(nft.totalSupply(), 256);
-        for (uint256 id; id < 256; ++id) {
+        assertEq(nft.totalSupply(), 2048);
+        for (uint256 id; id < 2048; ++id) {
             assertTrue(nft.ownerOf(id) != address(0));
         }
         vm.prank(buyer(9999));
         vm.expectRevert(Postmortem.SoldOut.selector);
         nft.mint{value: PRICE}(1);
-        assertEq(address(nft).balance, 230 * PRICE);
+        assertEq(address(nft).balance, 2022 * PRICE);
     }
 
     function test_lastTokenCannotBeOversold() public {
         seedAndLock();
-        for (uint256 i; nft.totalSupply() < 254; ++i) {
+        for (uint256 i; nft.totalSupply() < 2046; ++i) {
             vm.prank(buyer(i));
             nft.mint{value: 2 * PRICE}(2);
         }
@@ -401,6 +419,19 @@ contract MetadataTest is Base {
         assertEq(nft.chainName(42161), "Arbitrum");
         assertEq(nft.chainName(43114), "Avalanche");
         assertEq(nft.chainName(81457), "Blast");
+        assertEq(nft.chainName(250), "Fantom");
+        assertEq(nft.chainName(146), "Sonic");
+        assertEq(nft.chainName(100), "Gnosis");
+        assertEq(nft.chainName(25), "Cronos");
+        assertEq(nft.chainName(30), "Rootstock");
+        assertEq(nft.chainName(122), "Fuse");
+        assertEq(nft.chainName(239), "TAC");
+        assertEq(nft.chainName(295), "Hedera");
+        assertEq(nft.chainName(324), "zkSync Era");
+        assertEq(nft.chainName(369), "PulseChain");
+        assertEq(nft.chainName(33139), "ApeChain");
+        assertEq(nft.chainName(34443), "Mode");
+        assertEq(nft.chainName(59144), "Linea");
         assertEq(nft.chainName(999), "Chain 999");
     }
 
@@ -433,14 +464,23 @@ contract MetadataTest is Base {
     function test_footerPrefixBitcoinVsEvm() public view {
         Incident memory btc = registry.get(0); // Mt. Gox, chain id 0
         assertEq(btc.chainId, 0);
-        assertTrue(_contains(bytes(renderer.render(btc, 0)), bytes("&gt; e67a0550...16850114</text>")));
-        Incident memory eth = registry.get(1); // The DAO
-        assertTrue(_contains(bytes(renderer.render(eth, 0)), bytes("&gt; 0x0ec3f248...5263790b</text>")));
-        assertTrue(_contains(bytes(renderer.render(eth, 0)), bytes(">2016</text>")));
+        assertEq(btc.label, "Mt. Gox (March 2011)");
+        bytes memory a = bytes(renderer.render(btc, 0));
+        assertTrue(_contains(a, bytes("&gt; e67a0550...16850114</text>")));
+        assertFalse(_contains(a, bytes("&gt; 0x")));
+        assertTrue(_contains(a, bytes(">2011</text>")));
+        uint256 n;
+        for (uint256 i; i < 256; ++i) {
+            Incident memory inc = registry.get(i);
+            bool has0x = _contains(bytes(renderer.render(inc, 0)), bytes("&gt; 0x"));
+            assertEq(has0x, inc.chainId != 0);
+            if (inc.chainId == 0) ++n;
+        }
+        assertGt(n, 1);
     }
 
     function test_deterministic() public {
-        for (uint256 i; i < 32; i += 5) {
+        for (uint256 i; i < 256; i += 37) {
             Incident memory inc = registry.get(i);
             for (uint8 e; e < 8; e += 3) {
                 assertEq(keccak256(bytes(renderer.render(inc, e))), keccak256(bytes(renderer.render(inc, e))));
@@ -452,7 +492,7 @@ contract MetadataTest is Base {
     }
 
     function test_editionsShareFractureAndDifferInGlyphs() public view {
-        for (uint256 i; i < 32; ++i) {
+        for (uint256 i; i < 256; ++i) {
             Incident memory inc = registry.get(i);
             string memory a = renderer.render(inc, 0);
             string memory b = renderer.render(inc, 1);
@@ -475,14 +515,47 @@ contract MetadataTest is Base {
         _assertWellFormed(svg);
     }
 
-    /// All 256 ids: valid JSON, expected fields, well-formed SVG under 12 KB,
-    /// nothing external, and a response size and gas cost an eth_call can serve.
-    function test_all256TokenURIs() public {
+    /// Every one of the 2,048 ids, in 8 slices to bound memory: valid JSON, expected
+    /// fields, well-formed SVG under 12 KB, nothing external, and a response size
+    /// and gas cost an eth_call can serve.
+    function test_tokenURIs_0000_0255() public {
+        _checkRange(0, 256);
+    }
+
+    function test_tokenURIs_0256_0511() public {
+        _checkRange(256, 512);
+    }
+
+    function test_tokenURIs_0512_0767() public {
+        _checkRange(512, 768);
+    }
+
+    function test_tokenURIs_0768_1023() public {
+        _checkRange(768, 1024);
+    }
+
+    function test_tokenURIs_1024_1279() public {
+        _checkRange(1024, 1280);
+    }
+
+    function test_tokenURIs_1280_1535() public {
+        _checkRange(1280, 1536);
+    }
+
+    function test_tokenURIs_1536_1791() public {
+        _checkRange(1536, 1792);
+    }
+
+    function test_tokenURIs_1792_2047() public {
+        _checkRange(1792, 2048);
+    }
+
+    function _checkRange(uint256 from, uint256 to) private {
         mintOut();
         uint256 maxUri;
         uint256 maxSvg;
         uint256 maxGas;
-        for (uint256 id; id < 256; ++id) {
+        for (uint256 id = from; id < to; ++id) {
             uint256 g = gasleft();
             string memory uri = nft.tokenURI(id);
             g -= gasleft();

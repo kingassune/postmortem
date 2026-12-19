@@ -11,16 +11,17 @@ import {Incident, IRenderer} from "./Types.sol";
 import {IncidentRegistry} from "./IncidentRegistry.sol";
 
 /// @title Postmortem
-/// @notice 256 fully on-chain pieces: 32 incidents x 8 editions.
+/// @notice 2,048 fully on-chain pieces: 256 incidents x 8 editions.
 /// `incident = id / 8`, `edition = id % 8`. No proxy, no upgrade path.
 /// Before `lock()` the owner can set the renderer and the price and nobody can
 /// mint. After `lock()` nothing about art, metadata, supply or price can change.
 contract Postmortem is ERC721, IERC2981, Ownable {
     using Strings for uint256;
 
-    uint256 public constant MAX_SUPPLY = 256;
+    uint256 public constant MAX_SUPPLY = 2048;
     uint256 public constant EDITIONS = 8;
-    uint256 public constant RESERVE = 26;
+    /// @dev About 10% of supply, the same share as the original 26 of 256. // OWNER DECISION
+    uint256 public constant MAX_RESERVE = 208;
     uint256 public constant MAX_PER_WALLET = 2;
     uint256 public constant ROYALTY_BPS = 500;
 
@@ -29,6 +30,7 @@ contract Postmortem is ERC721, IERC2981, Ownable {
     uint256 public price;
     bool public locked;
     uint256 public totalSupply;
+    uint256 public immutable reserved;
     mapping(address => uint256) public mintedBy;
 
     uint256 private _cursor;
@@ -50,7 +52,7 @@ contract Postmortem is ERC721, IERC2981, Ownable {
 
     /// @param name_ collection name // OWNER DECISION
     /// @param price_ mint price in wei // OWNER DECISION
-    /// @param reserveIds the 26 token ids minted to the owner here // OWNER DECISION
+    /// @param reserveIds token ids minted to the owner here, at most MAX_RESERVE // OWNER DECISION
     constructor(
         string memory name_,
         string memory symbol_,
@@ -59,14 +61,15 @@ contract Postmortem is ERC721, IERC2981, Ownable {
         uint256 price_,
         uint256[] memory reserveIds
     ) ERC721(name_, symbol_) Ownable(owner_) {
-        if (reserveIds.length != RESERVE) revert BadReserve();
+        if (reserveIds.length > MAX_RESERVE) revert BadReserve();
         registry = registry_;
         price = price_;
-        for (uint256 i; i < RESERVE; ++i) {
+        for (uint256 i; i < reserveIds.length; ++i) {
             if (reserveIds[i] >= MAX_SUPPLY) revert BadReserve();
             _mint(owner_, reserveIds[i]); // reverts on a duplicate id
         }
-        totalSupply = RESERVE;
+        totalSupply = reserveIds.length;
+        reserved = reserveIds.length;
     }
 
     // ------------------------------------------------------------------ mint
@@ -153,13 +156,26 @@ contract Postmortem is ERC721, IERC2981, Ownable {
     function chainName(uint32 chainId) public pure returns (string memory) {
         if (chainId == 0) return "Bitcoin";
         if (chainId == 1) return "Ethereum";
-        if (chainId == 10) return "Optimism";
         if (chainId == 56) return "BNB Chain";
-        if (chainId == 137) return "Polygon";
-        if (chainId == 8453) return "Base";
         if (chainId == 42161) return "Arbitrum";
+        if (chainId == 8453) return "Base";
+        if (chainId == 10) return "Optimism";
+        if (chainId == 137) return "Polygon";
+        if (chainId == 250) return "Fantom";
         if (chainId == 43114) return "Avalanche";
+        if (chainId == 146) return "Sonic";
         if (chainId == 81457) return "Blast";
+        if (chainId == 100) return "Gnosis";
+        if (chainId == 25) return "Cronos";
+        if (chainId == 30) return "Rootstock";
+        if (chainId == 122) return "Fuse";
+        if (chainId == 239) return "TAC";
+        if (chainId == 295) return "Hedera";
+        if (chainId == 324) return "zkSync Era";
+        if (chainId == 369) return "PulseChain";
+        if (chainId == 33139) return "ApeChain";
+        if (chainId == 34443) return "Mode";
+        if (chainId == 59144) return "Linea";
         return string.concat("Chain ", uint256(chainId).toString());
     }
 

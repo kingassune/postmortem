@@ -14,15 +14,16 @@ Spec: [`WORK_ORDER.md`](WORK_ORDER.md). Art is CC0, code is MIT.
 | 1. Renderer prototype + contact sheet | done, look approved by owner 2026-12-18 |
 | 2. Incident list (`INCIDENTS.md`) | 256 selected of 278 verified; the first 32 were signed off, the expansion to 256 awaits sign-off |
 | 3. Contracts and tests | done for 256 x 8, 41 tests pass, see `docs/TEST_REPORT.md`; awaiting owner review |
-| 4. Base Sepolia deploy | not started |
-| 5. Mint page | not started |
-| 6. Mainnet package | not started |
+| 4. Base Sepolia deploy | script and live checker done and rehearsed on a local chain; the testnet broadcast waits for test ETH in the project's throwaway wallet |
+| 5. Mint page | done (`mint/`), tested in a headless browser against a local chain; not yet tried with a real wallet |
+| 6. Mainnet package | done: `script/Deploy.s.sol` and `docs/RUNBOOK.md`. The owner runs it |
 
 ## Start here
 
 - `docs/HOW_IT_WORKS.md`: how the incident list becomes the artwork, step by step.
 - `docs/REVIEW_BRIEF.md`: state of the project and where it is weakest, for reviewers.
 - `INCIDENTS.md`: the 256 incidents with their transactions and notes.
+- `docs/RUNBOOK.md`: how the owner deploys, on testnet and mainnet.
 
 ## Contact sheet
 

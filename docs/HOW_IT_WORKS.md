@@ -40,8 +40,8 @@ Defined in `src/Types.sol`. These are the only inputs to the art and the metadat
 
 ## The list
 
-- 256 incidents: 33 historical ones that are not on the rekt.news leaderboard, in date
-  order (ids 0-32), then 223 leaderboard incidents in order of loss (ids 33-255).
+- 256 incidents: 34 historical ones that are not on the rekt.news leaderboard, in date
+  order (ids 0-33), then 222 leaderboard incidents in order of loss (ids 34-255).
 - `tokenId = incident * 8 + edition`. Incident 17 (The DAO) is tokens 136-143.
 - Inclusion rule: the transaction must exist on the stated chain, have succeeded, and sit
   in a block dated as stated. `tools/build_incidents.py --recheck` repeats that check for

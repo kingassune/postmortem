@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POSTMORTEM</title>
+<meta name="description" content="On-chain drawings of 256 historic security incidents, each drawn from its public transaction hash.">
+<style>
+:root{--bg:#0b0b0d;--panel:#121216;--line:#2a2a30;--ink:#ececec;--dim:#8f8f98;--acc:#ff4fa3;--warn:#ffb000}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:22px;letter-spacing:.14em;margin:0 0 6px;font-weight:600}
+h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:36px 0 10px;font-weight:400}
+p{margin:0 0 12px;color:#c9c9cf}
+a{color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);padding:18px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0}
+dt{color:var(--dim)}dd{margin:0;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px 16px;min-height:44px;border-radius:0}
+button{cursor:pointer}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#status{margin-top:14px;min-height:1.5em;color:var(--dim);overflow-wrap:anywhere}
+#status.err{color:var(--warn)}
+#minted{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}
+figure{margin:0}figure img{width:100%;display:block;background:var(--bg);border:1px solid var(--line)}
+figcaption{color:var(--dim);font-size:13px;padding-top:4px}
+ul{margin:0;padding-left:18px;color:#c9c9cf}li{margin-bottom:6px}
+footer{margin-top:40px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>POSTMORTEM</h1>
+  <p>256 historic security incidents, 8 editions each. Every image is drawn by a contract from the incident's public transaction hash. Nothing is stored off-chain.</p>
+
+  <h2>Mint</h2>
+  <div class="panel">
+    <dl>
+      <dt>Network</dt><dd id="net">-</dd>
+      <dt>Contract</dt><dd id="addr">-</dd>
+      <dt>Minted</dt><dd id="supply">-</dd>
+      <dt>Price</dt><dd id="price">-</dd>
+      <dt>Your wallet</dt><dd id="you">not connected</dd>
+    </dl>
+    <div class="row">
+      <button id="connect">Connect wallet</button>
+      <label for="qty">Quantity</label>
+      <select id="qty"><option>1</option><option>2</option></select>
+      <button id="mint" class="primary" disabled>Mint</button>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </div>
+  <div id="minted"></div>
+
+  <h2>What you get</h2>
+  <ul>
+    <li>Tokens are issued in order. You receive the next available ids, not ones you choose.</li>
+    <li>At most 2 per wallet.</li>
+    <li>The image and metadata live entirely in the contract. The art is CC0, so anyone may use it.</li>
+    <li>This is an artwork. It carries no rights, utility or promise of future value.</li>
+    <li>Blockchain transactions cannot be undone. Check the network and the amount in your wallet before confirming.</li>
+  </ul>
+
+  <footer>No analytics, cookies or third-party scripts. This page talks only to your wallet and a Base RPC endpoint.</footer>
+</main>
+<script type="module">
+import { createPublicClient, createWalletClient, custom, http, formatEther, parseEventLogs, base, baseSepolia } from "./viem.bundle.js";
+import { CONFIG } from "./config.js";
+
+const chain = CONFIG.chainId === 8453 ? base : baseSepolia;
+const abi = [
+  { type: "function", name: "price", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }] },
+  { type: "function", name: "totalSupply", stateMutability: "view", inputs: [], outputs: [{ type: "uint256" }] },
+  { type: "function", name: "locked", stateMutability: "view", inputs: [], outputs: [{ type: "bool" }] },
+  { type: "function", name: "mintedBy", stateMutability: "view", inputs: [{ type: "address" }], outputs: [{ type: "uint256" }] },
+  { type: "function", name: "tokenURI", stateMutability: "view", inputs: [{ type: "uint256" }], outputs: [{ type: "string" }] },
+  { type: "function", name: "mint", stateMutability: "payable", inputs: [{ type: "uint256" }], outputs: [] },
+  { type: "event", name: "Transfer", inputs: [{ type: "address", indexed: true, name: "from" }, { type: "address", indexed: true, name: "to" }, { type: "uint256", indexed: true, name: "tokenId" }] },
+];
+const MAX_SUPPLY = 2048n, MAX_PER_WALLET = 2n;
+const $ = (id) => document.getElementById(id);
+const pub = createPublicClient({ chain, transport: http() });
+const token = { address: CONFIG.token, abi };
+let wallet, account, price = 0n, open = false, left = MAX_PER_WALLET;
+
+function say(text, err = false) { $("status").textContent = text; $("status").className = err ? "err" : ""; }
+function short(e) { return (e && (e.shortMessage || e.message) || String(e)).split("\n")[0].slice(0, 200); }
+
+async function refresh(keep = false) {
+  $("net").textContent = chain.name + (chain.testnet ? " (test network, no real value)" : "");
+  $("addr").textContent = CONFIG.token;
+  if (/^0x0{40}$/i.test(CONFIG.token)) { say("Not deployed yet.", true); return; }
+  try {
+    const [p, supply, locked] = await Promise.all(["price", "totalSupply", "locked"].map((functionName) => pub.readContract({ ...token, functionName })));
+    price = p; open = locked && supply < MAX_SUPPLY;
+    $("supply").textContent = `${supply} of ${MAX_SUPPLY}`;
+    $("price").textContent = `${formatEther(p)} ETH each`;
+    if (account) {
+      const mine = await pub.readContract({ ...token, functionName: "mintedBy", args: [account] });
+      left = MAX_PER_WALLET - mine;
+      $("you").textContent = `${account} (minted ${mine} of ${MAX_PER_WALLET})`;
+    }
+    $("mint").disabled = !(account && open && left > 0n);
+    if (keep) return;
+    if (!locked) say("Minting has not opened yet.");
+    else if (supply >= MAX_SUPPLY) say("All tokens have been minted.");
+    else if (account && left <= 0n) say("This wallet has reached its limit of 2.");
+  } catch (e) { say("Could not read the contract: " + short(e), true); }
+}
+
+$("connect").onclick = async () => {
+  if (!window.ethereum) { say("No wallet found in this browser. Install a wallet extension or open this page in a wallet app.", true); return; }
+  try {
+    wallet = createWalletClient({ chain, transport: custom(window.ethereum) });
+    [account] = await wallet.requestAddresses();
+    $("connect").textContent = "Connected";
+    say("");
+    await refresh();
+  } catch (e) { say("Connection was not completed: " + short(e), true); }
+};
+
+$("mint").onclick = async () => {
+  const qty = BigInt($("qty").value);
+  if (qty > left) { say(`This wallet can mint ${left} more.`, true); return; }
+  $("mint").disabled = true;
+  try {
+    if ((await wallet.getChainId()) !== chain.id) {
+      say(`Switching your wallet to ${chain.name}...`);
+      try { await wallet.switchChain({ id: chain.id }); } catch { await wallet.addChain({ chain }); }
+    }
+    say("Confirm the transaction in your wallet.");
+    const hash = await wallet.writeContract({ ...token, functionName: "mint", args: [qty], value: price * qty, account });
+    say(`Submitted. Waiting for confirmation: ${hash}`);
+    const receipt = await pub.waitForTransactionReceipt({ hash });
+    if (receipt.status !== "success") throw new Error("the transaction reverted");
+    const ids = parseEventLogs({ abi, logs: receipt.logs, eventName: "Transfer" }).map((l) => l.args.tokenId);
+    say(`Minted token ${ids.join(" and ")}.`);
+    for (const id of ids) show(id);
+  } catch (e) { say("Mint was not completed: " + short(e), true); }
+  await refresh(true);
+};
+
+async function show(id) {
+  const uri = await pub.readContract({ ...token, functionName: "tokenURI", args: [id] });
+  const meta = JSON.parse(atob(uri.slice(uri.indexOf(",") + 1)));
+  const fig = document.createElement("figure"), img = document.createElement("img"), cap = document.createElement("figcaption");
+  img.src = meta.image; img.alt = meta.name; cap.textContent = meta.name;
+  fig.append(img, cap); $("minted").append(fig);
+}
+
+if (window.ethereum?.on) { window.ethereum.on("accountsChanged", (a) => { account = a[0]; refresh(); }); }
+refresh();
+</script>
+</body>
+</html>

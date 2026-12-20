@@ -20,7 +20,7 @@ eight artworks, field by field, with a worked example you can check.
 | Renderer and look | Done, look approved by owner |
 | Incident dataset | 278 verified, 256 selected. Only the first 32 were signed off by the owner |
 | Contracts and tests | Done, 41 tests pass (`docs/TEST_REPORT.md`) |
-| Testnet deploy, mint page, mainnet runbook | Not started |
+| Deploy script, live checker, mint page, runbook | Done and rehearsed on a local chain only. Nothing is deployed to any public network |
 | Independent review | None yet. This is the first request for one |
 
 ## What to run
@@ -75,7 +75,11 @@ Dataset (`INCIDENTS.md`, `incidents/`):
 
 Repo:
 
-16. No CI. No deploy script. The mutation check was not repeated after the resize to 256.
+16. No CI. The mutation check was not repeated after the resize to 256.
+17. The mint page (`mint/`) was tested only in a headless browser with a simulated wallet.
+    It ships a 343 KB bundled copy of viem; check the bundle matches the published package.
+18. `script/Deploy.s.sol` makes the broadcaster the owner of everything. Check the
+    ordering (seed, lock registry, deploy, set renderer, lock) and the `LOCK=false` path.
 
 ## What the reviewer should not do
 

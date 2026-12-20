@@ -1,0 +1,83 @@
+{
+  "schema": "postmortem-historical-pilot-v1",
+  "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+  "baseline_commit": "c244a7425349a26f08238f6b04f6a7d321e84cba",
+  "original_contact_sheet_blob": "4f538fc8734bfd7c9adbf1acb4a67f7968ae7639",
+  "records": [
+    {
+      "id": "H-DAO-2016",
+      "original_row": 18,
+      "name": "The DAO",
+      "original_label": "The DAO",
+      "date": "June 2016",
+      "network": "Ethereum",
+      "type": "Smart-contract security failure",
+      "summary": "An intended decentralized organization lost control of a substantial share of its assets before it began funding projects. The Ethereum community adopted a network change in response, while a dissenting community continued a separate chain, Ethereum Classic.",
+      "significance": "The incident made the tension between code, governance and responsibility visible.",
+      "interpretation": "A divided structure represents the conflict between continuity and intervention. The fracture is derived from the original archived fingerprint; the tones and composition are artistic choices.",
+      "fingerprint": "0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b",
+      "sources": [
+        {
+          "label": "SEC investigative report (2017)",
+          "url": "https://www.sec.gov/litigation/investreport/34-81207.pdf"
+        },
+        {
+          "label": "Ethereum history: DAO fork",
+          "url": "https://ethereum.org/ethereum-forks/"
+        }
+      ],
+      "original_svg_sha256": "d251616ff74f0040359ac5379fae73f3c9835f8e5173db755fef7edf81b94dc0",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-BITFINEX-2016",
+      "original_row": 19,
+      "name": "Bitfinex",
+      "original_label": "Bitfinex (August 2016)",
+      "date": "August 2016",
+      "network": "Bitcoin",
+      "type": "Exchange security breach",
+      "summary": "A security breach led to theft affecting the exchange and its customers. Later U.S. criminal proceedings documented the theft and resulted in sentencing in 2024.",
+      "significance": "The event exposed the risks of relying on intermediaries to safeguard digital assets, and the long duration of legal accountability.",
+      "interpretation": "Separated planes and persistent traces evoke a disrupted record that remains legible long after the event.",
+      "fingerprint": "456728cc2b98e71d22b3ff636f90e42fc26f91c41d8ed410bac98ca6916e3728",
+      "sources": [
+        {
+          "label": "U.S. Department of Justice sentencing announcement (2024)",
+          "url": "https://www.justice.gov/archives/opa/pr/bitfinex-hacker-sentenced-money-laundering-conspiracy-involving-billions-stolen"
+        },
+        {
+          "label": "Reuters reporting (August 2016)",
+          "url": "https://finance.yahoo.com/news/bitfinex-disables-trading-exchange-hack-005755212.html"
+        }
+      ],
+      "original_svg_sha256": "351e7ea93f1265b48b030c45053cd5e4edbf9638242175904d0db8488385a0bf",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-PARITY-2017",
+      "original_row": 21,
+      "name": "Parity wallet freeze",
+      "original_label": "Parity Wallet Library Freeze",
+      "date": "November 2017",
+      "network": "Ethereum",
+      "type": "Loss of access to funds",
+      "summary": "A software flaw left hundreds of affected multi-signature wallets unable to access their funds. This event was a freeze, not the same kind of event as a theft.",
+      "significance": "The loss of access challenged assumptions about ownership and permanence in digital systems.",
+      "interpretation": "The open interval and separated architectural masses suggest a structure whose contents persist but cannot be reached.",
+      "fingerprint": "47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690",
+      "sources": [
+        {
+          "label": "Contemporary reporting (November 2017)",
+          "url": "https://finance.yahoo.com/news/amount-ether-frozen-digital-wallets-210606146.html"
+        },
+        {
+          "label": "CoinDesk reporting (November 2017)",
+          "url": "https://www.coindesk.com/markets/2017/11/07/ethereum-client-bug-freezes-user-funds-as-fallout-remains-uncertain"
+        }
+      ],
+      "original_svg_sha256": "8d0d956bd1a9f6eaab43e4d93b06fa02b618290bcf8d744f3ce693cd690aaf44",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+// Offline archival plate: the full original transaction reference is engraved in the margin,
+// while the historic Monolith body remains unchanged. The reference is not a verification claim.
+const xml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const CHAPTERS=['Imagine the field before disruption: trust is held in common structures.','A disturbance enters the field; certainty no longer feels intact.','The divide makes the interruption visible.','The empty interval asks what is missing and who has been affected.','What remains bears witness without claiming to reconstruct the event.','The traces repeat, reminding us that memory travels beyond the event.','The crossing lines suggest repair and accountability, not proof of recovery.','The scar persists: memory is part of the record, not an erasure of history.'];
+function plate(record,reading){
+ const ref=record.fingerprint, name=READINGS[reading][0], id=record.id+'-monolith-'+String(reading+1).padStart(2,'0')+'-v1';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1090" role="img"><title>'+xml(record.label+' — '+name)+'</title><desc>'+xml('Original archive reference 0x'+ref+'. '+record.status+' '+READINGS[reading][1])+'</desc><metadata>'+xml(JSON.stringify({schema:'postmortem-art-plate-v1',work_id:id,archive_row:record.row,label:record.label,record_date:record.date,network:record.network,transaction_reference:'0x'+ref,reference_status:'pending independent review',original_svg_sha256:record.original_sha256,reading:name,renderer:'monolith-archive-v1'}))+'</metadata>'+monolithParts(0,reading,ref)+'<rect y="1000" width="1000" height="90" fill="#171c1a"/><g fill="#d8d0be" font-family="monospace" font-size="15"><text x="48" y="1025">'+xml(id+' · '+name.toUpperCase())+'</text><text x="48" y="1050">ARCHIVE TX REF  0x'+ref.slice(0,32)+'</text><text x="48" y="1072">                '+ref.slice(32)+'</text><text x="952" y="1072" text-anchor="end">REVIEW PENDING</text></g></svg>';
+}
+function narration(record,reading){
+ const opening=record.label+'. The original archive lists this record on '+record.date+', on '+record.network+'. ';
+ const context=record.history?record.history.summary+' '+record.history.significance:'The historical account and the precise role of the recorded transaction are awaiting independent review. This reading deliberately makes no further factual claims.';
+ return opening+context+' '+READINGS[reading][0]+'. '+CHAPTERS[reading]+' The complete archive transaction reference is engraved in the artwork and preserved in its descriptive metadata.';
+}

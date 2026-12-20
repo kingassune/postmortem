@@ -1,0 +1,654 @@
+{
+  "schema": "postmortem-historical-narratives-v1",
+  "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+  "records": [
+    {
+      "id": "H-4ddcc21c6de13b3c",
+      "original_row": 33,
+      "original_label": "Nexus Mutual founder wallet",
+      "date": "December 2020",
+      "archive_date": "2020-12-14",
+      "network": "Ethereum",
+      "fingerprint": "4ddcc21c6de13b3cf472c8d4cdafd80593e0fc286c67ea144a76dbeddb7f3629",
+      "original_svg_sha256": "f30a0d4bea1fd118ccebe0bdbf4f63c970f8200bf0d87c065d7a488c47fcb0d5",
+      "name": "Nexus Mutual founder's personal wallet",
+      "type": "Phishing of an individual holder",
+      "summary": "The founder of a decentralised insurance mutual was deceived into approving a transfer from his personal wallet after his computer and wallet software were tampered with. About 370,000 NXM, valued at roughly $8.25 million at the time, left the wallet. The mutual stated that its pooled funds and systems were not affected, and the founder publicly offered a reward for the return of the tokens; the sources read do not report a return.",
+      "significance": "The private key was never exposed; the loss came from approving a transaction that differed from the one the holder believed he was signing.",
+      "sources": [
+        {
+          "label": "Fund-tracing analysis of the incident (2021)",
+          "url": "https://www.merklescience.com/blog/hack-track-nexus-mutual-founders-wallet",
+          "publisher": "merklescience.com",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, 370,000 NXM (about $8.25 million), personal wallet only, the mutual's statement that the protocol was unaffected."
+        },
+        {
+          "label": "News report on the day of the incident (2020)",
+          "url": "https://www.theblock.co/news/defi/2020-12-14-nexus-mutual-founder-attack-funds-8-million-lost-87632",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Amount, deception through altered wallet software, protocol unaffected, founder's reward offer."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-59faab5a19116180",
+      "original_row": 34,
+      "original_label": "Yearn yDAI vault",
+      "date": "February 2021",
+      "archive_date": "2021-02-04",
+      "network": "Ethereum",
+      "fingerprint": "59faab5a1911618064f1ffa1e4649d85c99cfd9f0d64dcebbc1af7d7630da98b",
+      "original_svg_sha256": "45dcbea94160c11b00b714e892dc3808886acfbff80ddceee7b0f00e8594a388",
+      "name": "Yearn v1 DAI vault",
+      "type": "Smart-contract security failure",
+      "summary": "A first-generation Yearn vault holding DAI lost about 11 million DAI of depositor funds when the exchange rate of a pool it relied on was manipulated. The project's disclosure estimates that the party responsible kept about 2.7 million DAI, and that about 24 million DAI was saved when contributors and signers halted the vault's strategy roughly eleven minutes after detection. The project published its disclosure the next day.",
+      "significance": "A vault that trusts a single pool's momentary rate can be made to trade against itself; the project's next-day disclosure set out what had failed.",
+      "sources": [
+        {
+          "label": "Project security disclosure (5 February 2021)",
+          "url": "https://github.com/yearn/yearn-security/blob/master/disclosures/2021-02-04.md",
+          "publisher": "Yearn",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Loss of about 11m DAI, about 2.7m DAI kept, about 24m DAI saved, response timeline and cause class."
+        },
+        {
+          "label": "News report (4 February 2021)",
+          "url": "https://www.coindesk.com/tech/2021/02/04/yearn-finance-dai-vault-has-suffered-an-exploit-11m-drained",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Vault loss of about $11.1 million and about $2.8 million kept; post-incident report published next morning."
+        }
+      ],
+      "confidence": "high",
+      "contested": "The project disclosure gives a loss of about 11m DAI with about 2.7m DAI kept by the party responsible; the news report quotes a contributor giving 11.1m lost and 2.8m kept.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-95384d1cb51085a8",
+      "original_row": 35,
+      "original_label": "LuBian Mining Pool",
+      "date": "December 2020",
+      "archive_date": "2020-12-28",
+      "network": "Bitcoin",
+      "fingerprint": "95384d1cb51085a8ec6a8e7c31147d31ee4e241bac7ac1d6806364a98617c9e2",
+      "original_svg_sha256": "6fcd3745538bd37de20a10d1d214de18ce32d6d85e1a8612e437cbd074931b07",
+      "name": "LuBian mining pool wallets",
+      "type": "Key or credential compromise",
+      "summary": "On 28 December 2020 most of the bitcoin held in wallets linked to a large mining operation, about 127,426 BTC valued at roughly $3.5 billion at the time, moved out of its control within hours. Researchers attribute this to wallet keys generated with too little randomness, and the movement was publicly identified only in August 2025. In October 2025 U.S. prosecutors filed a civil forfeiture action over approximately 127,271 bitcoin said to be in government custody, which an analytics firm reports are the same coins. Who moved the coins in 2020, and how they reached government custody, is not established in these sources.",
+      "significance": "Weak randomness in key generation can undo any amount of later care, and the question of who took these coins remains open years afterwards.",
+      "sources": [
+        {
+          "label": "Analysis linking the 2020 movement to the 2025 forfeiture",
+          "url": "https://www.elliptic.co/insights/15-billion-seized-by-us-originates-from-iranchina-bitcoin-miner-theft",
+          "publisher": "Elliptic",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "127,426 BTC (about $3.5 billion then), weak key generation as likely cause, link to forfeiture, open questions."
+        },
+        {
+          "label": "Press release announcing civil forfeiture complaint (October 2025)",
+          "url": "https://www.justice.gov/opa/pr/chairman-prince-group-indicted-operating-cambodian-forced-labor-scam-compounds-engaged",
+          "publisher": "U.S. Department of Justice",
+          "accessed": "2026-12-20",
+          "kind": "official",
+          "supports": "Forfeiture complaint against approximately 127,271 bitcoin stated to be in U.S. government custody."
+        },
+        {
+          "label": "Research update on weak-key wallets",
+          "url": "https://milksad.info/posts/research-update-14/",
+          "publisher": "milksad.info",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Two-hour withdrawal run on 2020-12-28, weak random number generation, uncertainty about who moved the funds."
+        },
+        {
+          "label": "Retrospective article (2025)",
+          "url": "https://rekt.news/the-one-that-got-away",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "127,426 BTC, date, discovery in August 2025, on-chain messages asking for return."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Figures differ: 127,426 BTC moved (analytics firm, retrospective article) against approximately 127,271 BTC in the forfeiture complaint; the weak-key researchers estimate about $3.44 billion taken out of about $3.7 billion moved that day. One analysis notes the U.S. indictment refers to 2021 rather than December 2020.",
+      "archive_discrepancy": "Sources do not confirm an ordinary theft: the party that moved the coins is unidentified, and the coins were later the subject of a U.S. forfeiture action alleging they were proceeds of fraud. The archive's 'key compromise' class is the researchers' inference (weak key generation), not an established finding.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-53bd38b816c23e74",
+      "original_row": 36,
+      "original_label": "Binance Hot Wallets (October 2026)",
+      "date": "October 2026",
+      "archive_date": "2026-10-29",
+      "network": "Ethereum",
+      "fingerprint": "53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3",
+      "original_svg_sha256": "b4c0543f0b59b776361abc8fca25cd04b5e46e9b194125b0bf52079231baa31d",
+      "name": "Binance hot wallets",
+      "type": "Exchange security breach",
+      "summary": "In late October 2026 assets were withdrawn without authorisation from the exchange's hot wallets on several networks. The exchange put the value at about $6.34 billion and said about $2.85 billion had been frozen or intercepted, describing a months-long intrusion that reached its internal wallet-signing service. It suspended withdrawals, stated that it would bear the full cost so that customers would not, and reported that 98% of the affected token balances had been replenished by 31 October.",
+      "significance": "Access to a signing service proved as dangerous as possession of the keys, and the exchange's own reserves decided whether customers bore the loss.",
+      "sources": [
+        {
+          "label": "Exchange incident update on its own platform (to 3 November 2026)",
+          "url": "https://www.binance.com/square/post/384314395829022",
+          "publisher": "Binance",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "About $6.34 billion involved, about $2.85 billion frozen or intercepted, signing-service access, full cover of losses."
+        },
+        {
+          "label": "News report (31 October 2026)",
+          "url": "https://abc13.com/story/binance-estimates-security-breach-impact-63-billion/19999397/",
+          "publisher": "ABC13 Houston",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exchange estimate of about $6.3 billion, about $3 billion frozen, losses absorbed by the exchange, suspension."
+        },
+        {
+          "label": "News report on U.S. law-enforcement statement (1 November 2026)",
+          "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261101/fbi-says-n-korea-responsible-for-over-6-bil-crypto-theft-from-binance",
+          "publisher": "The Korea Times",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Theft of more than $6 billion on or about 29 October 2026 and an analytics estimate of $6.36 billion."
+        },
+        {
+          "label": "Incident article (6 November 2026)",
+          "url": "https://rekt.news/binance-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, range of loss estimates, networks affected, response and open questions about signing controls."
+        }
+      ],
+      "confidence": "high",
+      "contested": "Loss estimates differ: about $6.34 billion (exchange), $6.36 billion and $6.43 billion (two analytics firms, as reported). Frozen or intercepted assets are given as about $2.85 billion and as about $3 billion. News reports say a U.S. agency made an attribution; that statement was not read directly in this pass, so no attribution is recorded here.",
+      "archive_discrepancy": "The archive figure of about $6.43 billion is one analytics firm's estimate; the exchange's own figure is about $6.34 billion. The exchange dates the incident 30 October in its own time zone (29 October UTC).",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-46deef0f52e3a983",
+      "original_row": 37,
+      "original_label": "Bybit Cold Wallet",
+      "date": "February 2025",
+      "archive_date": "2025-02-21",
+      "network": "Ethereum",
+      "fingerprint": "46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882",
+      "original_svg_sha256": "58a7452a9fc7cd2b682b43a7db9781ee264c5fb207ad06f8435120289f118f40",
+      "name": "Bybit cold wallet",
+      "type": "Exchange security breach",
+      "summary": "On or about 21 February 2025 roughly $1.5 billion in ether and related tokens was taken from the exchange's Ethereum cold wallet after its signers approved a transaction that was not what their screens displayed. The theft was attributed by U.S. law enforcement to a North Korean state-linked group. The exchange said customer assets remained fully backed, kept withdrawals open, arranged bridging loans and offered a recovery bounty, while the assets were dispersed across thousands of addresses.",
+      "significance": "Multiple signers and offline keys give little protection if every signer relies on the same compromised display of what is being approved.",
+      "sources": [
+        {
+          "label": "Public service announcement (26 February 2025)",
+          "url": "https://www.ic3.gov/PSA/2025/PSA250226",
+          "publisher": "Federal Bureau of Investigation, Internet Crime Complaint Center",
+          "accessed": "2026-12-20",
+          "kind": "official",
+          "supports": "Approximately $1.5 billion taken on or about 21 February 2025; attribution; dispersal across thousands of addresses."
+        },
+        {
+          "label": "Incident article (22 February 2025)",
+          "url": "https://rekt.news/bybit-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Cold wallet affected, signers deceived by a spoofed interface, exchange's solvency statement, loans and bounty."
+        }
+      ],
+      "confidence": "high",
+      "contested": "The official announcement gives approximately $1.5 billion; the independent article itemises about $1.43 billion; the archive records about $1.46 billion. The differences reflect price snapshots.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-c28fad5e8d5e0ce6",
+      "original_row": 38,
+      "original_label": "Ronin Bridge",
+      "date": "March 2022",
+      "archive_date": "2022-03-23",
+      "network": "Ethereum",
+      "fingerprint": "c28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7",
+      "original_svg_sha256": "25565be1146229f29bdb30e581792fda20f0dad24628161ab800faed8f477c72",
+      "name": "Ronin bridge",
+      "type": "Bridge security failure",
+      "summary": "On 23 March 2022 about 173,600 ether and 25.5 million USDC, worth almost $620 million, were withdrawn from the bridge serving a blockchain game after a majority of its nine validators came under one party's control. The loss went unnoticed for about six days. The theft was attributed by the U.S. Treasury to a North Korean state-linked group, and a mixing service used for part of the proceeds was sanctioned. The bridge reopened on 28 June 2022 after audits, with the operator stating that all users had been made whole.",
+      "significance": "A bridge guarded by a handful of validators, most run by one company, proved to be a single point of failure, and the loss went unseen for days.",
+      "sources": [
+        {
+          "label": "Press release on sanctions (6 May 2022)",
+          "url": "https://home.treasury.gov/news/press-releases/jy0768",
+          "publisher": "U.S. Department of the Treasury",
+          "accessed": "2026-12-20",
+          "kind": "official",
+          "supports": "Theft of almost $620 million on 23 March 2022, attribution, sanctions on a mixing service."
+        },
+        {
+          "label": "Incident article (29 March 2022)",
+          "url": "https://rekt.news/ronin-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "173,600 ETH and 25.5M USDC, nine validators with five needed, six days unnoticed."
+        },
+        {
+          "label": "News report on bridge reopening (28 June 2022)",
+          "url": "https://www.theblock.co/post/154590/axie-infinitys-ronin-ethereum-bridge-officially-reopens-following-hack",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Reopening after audits and the operator's statement that all users had been made whole."
+        }
+      ],
+      "confidence": "high",
+      "contested": "Value is given as almost $620 million (official release) and about $624 million (independent article). One news report dates the exploit 29 March 2022, which other sources give as the date of discovery; the official release gives 23 March.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-b1f70464bd95b774",
+      "original_row": 39,
+      "original_label": "Poly Network",
+      "date": "August 2021",
+      "archive_date": "2021-08-10",
+      "network": "Ethereum",
+      "fingerprint": "b1f70464bd95b774c6ce60fc706eb5f9e35cb5f06e6cfe7c17dcda46ffd59581",
+      "original_svg_sha256": "35aa5b5eeabe50b5deec4bae88b873633d55d5748ef8d3ab2e1025d23e0152c9",
+      "name": "Poly Network",
+      "type": "Bridge security failure",
+      "summary": "On 10 August 2021 about $610 million in assets was moved out of a cross-chain protocol on Ethereum, BNB Chain and Polygon through a flaw in how its contracts authorised privileged changes. A stablecoin issuer froze about $33 million of the proceeds. The party responsible began returning assets the next day, and all of the assets were back within about fifteen days; the project offered a bounty of $500,000 and a security advisory role.",
+      "significance": "Among the largest losses in decentralised finance at the time and among the most completely reversed, it left open what a returned theft should be called.",
+      "sources": [
+        {
+          "label": "Encyclopaedia entry on the incident",
+          "url": "https://en.wikipedia.org/wiki/Poly_Network_exploit",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about $610 million, three networks, freeze of $33 million, staged return completed 25 August, bounty offer."
+        },
+        {
+          "label": "Incident article (11 August 2021)",
+          "url": "https://rekt.news/polynetwork-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $611 million across three networks, access-control cause class, first returns."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Totals are given as about $610 million and about $611 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-ebf83628ba893d35",
+      "original_row": 40,
+      "original_label": "BNB Chain Token Hub",
+      "date": "October 2022",
+      "archive_date": "2022-10-06",
+      "network": "BNB Chain",
+      "fingerprint": "ebf83628ba893d35b496121fb8201666b8e09f3cbadf0e269162baa72efe3b8b",
+      "original_svg_sha256": "83f44411b2848f2f16cef9423b9eb0b7244f606d50ad5e057b393f6c829476c8",
+      "name": "BNB Chain Token Hub bridge",
+      "type": "Bridge security failure",
+      "summary": "In October 2022 a forged proof was accepted by the native bridge between two BNB chains, creating about 2 million BNB, valued at roughly $586 million, that had no backing. The validators were contacted one by one and the chain was suspended for several hours, so that most of the tokens never left it; about $127 million was reported moved to other networks. The project apologised and proposed governance votes on freezing the funds, covering the shortfall and bounties.",
+      "significance": "The loss was limited by halting a chain with 26 active validators, which raised lasting questions about how decentralised such networks are.",
+      "sources": [
+        {
+          "label": "Project ecosystem update (7 October 2022)",
+          "url": "https://www.bnbchain.org/en/blog/bnb-chain-ecosystem-update",
+          "publisher": "BNB Chain",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Bridge affected, about 2 million BNB, validators contacted to suspend the chain, planned governance votes."
+        },
+        {
+          "label": "Incident article (7 October 2022)",
+          "url": "https://rekt.news/bnb-bridge-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Two batches of 1M BNB (about $586M), about $127M moved to other chains, halt of several hours."
+        }
+      ],
+      "confidence": "high",
+      "contested": "The independent article values the 2 million BNB at about $586 million and puts about $127 million moved to other chains; it also reports an executive's estimate of about $100 million impact. The archive records about $570 million and about $100 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-4d5201dd4a377f20",
+      "original_row": 41,
+      "original_label": "Wormhole Bridge",
+      "date": "February 2022",
+      "archive_date": "2022-02-02",
+      "network": "Ethereum",
+      "fingerprint": "4d5201dd4a377f20e61fb8f42e6f929ec16bcec918f0584e39241d15b254a80f",
+      "original_svg_sha256": "0955f896e4b6f87ea4baf41ac0bf06bb5c901bcbab5594531b2195bb2d498f7d",
+      "name": "Wormhole bridge",
+      "type": "Bridge security failure",
+      "summary": "On 2 February 2022 a flaw in the bridge's signature checking on Solana allowed about 120,000 wrapped ether, worth more than $320 million, to be created without ether being locked on Ethereum. Part was withdrawn to Ethereum and the remainder sold on Solana. The trading firm behind the bridge supplied replacement ether within about a day so that the wrapped tokens stayed fully backed, after an offered bounty went unanswered.",
+      "significance": "Tokens issued by a bridge are only as sound as its verification on the weaker side; here a sponsor's balance sheet absorbed the loss.",
+      "sources": [
+        {
+          "label": "Analysis of the incident (3 February 2022)",
+          "url": "https://www.chainalysis.com/blog/wormhole-hack-february-2022/",
+          "publisher": "Chainalysis",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about 120,000 wrapped ether (over $320 million), unbacked issuance, replacement of funds by the parent trading firm."
+        },
+        {
+          "label": "Incident article (3 February 2022)",
+          "url": "https://rekt.news/wormhole-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "120k wrapped ether (about $326M), backing restored in under 24 hours, bounty offer, split between chains."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Value is given as over $320 million and as about $326 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-8db751a650ae2f12",
+      "original_row": 42,
+      "original_label": "Liquid Network",
+      "date": "September 2026",
+      "archive_date": "2026-09-06",
+      "network": "Bitcoin",
+      "fingerprint": "8db751a650ae2f12006b7e8c69a75e4df360e8afd6b9e05ae0b9fa6458a7b140",
+      "original_svg_sha256": "60c600145c8daaf4dfbbc83d1c3e36c68abf02c9e1227dd8e271b1e0f2ac752b",
+      "name": "Liquid Network federation reserve",
+      "type": "Smart-contract security failure",
+      "summary": "On 6 September 2026 about 4,000 BTC, worth roughly $320 million, was paid out of the federation wallet backing a Bitcoin sidechain against sidechain bitcoin that reporting says had been created without backing through a software flaw. The operator stated that no keys were compromised, disabled its bridge nodes and paused the network. After a fix was confirmed, the party responsible, who claimed to be acting in good faith, returned 3,400 BTC and kept about 598 BTC. Block production resumed on 10 September with peg operations still suspended.",
+      "significance": "A sidechain's reserve depends on the correctness of its own software, not on Bitcoin's, and a partial return does not settle what the withdrawal was.",
+      "sources": [
+        {
+          "label": "Operator status-page incident record (September 2026)",
+          "url": "https://status.blockstream.com/incidents/b8b719f3-db70-4487-9cff-946e69509228",
+          "publisher": "Blockstream",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "About 4,000 BTC (roughly $320 million) withdrawn, no keys compromised, bridge nodes disabled, staged resumption."
+        },
+        {
+          "label": "News report (7 September 2026)",
+          "url": "https://theblock.co/news/defi/2026-09-07-liquid-network-attacker-says-they-will-return-most-of-4000-btc-after-bug-fix-413673",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "3,996 BTC paid out, software flaw as stated cause, 3,400 BTC returned and about 598.5 BTC retained, pause."
+        },
+        {
+          "label": "Incident article (16 September 2026)",
+          "url": "https://rekt.news/liquid-network-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, amounts, patched release, resumption on 10 September, operator's rejection of the good-faith claim."
+        }
+      ],
+      "confidence": "high",
+      "contested": "The payout is given as about 4,000 BTC and as 3,996 BTC. The party responsible claimed to be acting in good faith; the operator, as reported, rejected that description. No independent technical report had been read in this pass.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-975ec405ac9dc9fa",
+      "original_row": 43,
+      "original_label": "DMM Bitcoin",
+      "date": "May 2024",
+      "archive_date": "2024-05-31",
+      "network": "Bitcoin",
+      "fingerprint": "975ec405ac9dc9fa5ab8009d94d6a1fe31dff8a8127ea90d023104e52754e4d7",
+      "original_svg_sha256": "40f9f2122686828c426b5adc653ce84dfe8b57f81ee73f8fe7937ee1890db0a6",
+      "name": "DMM Bitcoin",
+      "type": "Exchange security breach",
+      "summary": "On 31 May 2024 about 4,502.9 BTC, valued at roughly $304 million or about 48.2 billion yen, was taken from the Japanese exchange's wallet in a single unauthorised outflow. The exchange restricted some services and said customer bitcoin deposits remained guaranteed. In December 2024 the theft was attributed by Japanese and U.S. law-enforcement agencies to a North Korean state-linked group.",
+      "significance": "Described as the third-largest such theft in Japan, it was followed by official guidance on the group's methods and countermeasures.",
+      "sources": [
+        {
+          "label": "Police notice on the attribution (24 December 2024)",
+          "url": "https://www.npa.go.jp/bureau/cyber/koho/caution/caution20241224.html",
+          "publisher": "National Police Agency of Japan",
+          "accessed": "2026-12-20",
+          "kind": "official",
+          "supports": "About 48.2 billion yen taken from the exchange in May 2024; joint attribution with U.S. agencies; follow-up guidance."
+        },
+        {
+          "label": "Incident article (May 2024)",
+          "url": "https://rekt.news/dmm-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, 4,502.9 BTC (about $304M), service restrictions, guarantee of customer deposits."
+        }
+      ],
+      "confidence": "high",
+      "contested": "Value is given as about $304 million (independent article) and about 48.2 billion yen (police notice); other reporting seen only in search results gives $305-308 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-1ae232da212c45f3",
+      "original_row": 44,
+      "original_label": "KelpDAO",
+      "date": "April 2026",
+      "archive_date": "2026-04-18",
+      "network": "Ethereum",
+      "fingerprint": "1ae232da212c45f35c1525f851e4c41d529bf18af862d9ce9fd40bf709db4222",
+      "original_svg_sha256": "fae79dfeeca2fd6a1a627001015a12e7a6964109e41f617b1dcb7fdf04996209",
+      "name": "KelpDAO rsETH bridge",
+      "type": "Bridge security failure",
+      "summary": "On 18 April 2026 about 116,500 rsETH, worth roughly $290 million, was released from the project's cross-chain bridge on the strength of a forged message accepted by its single verifier. The tokens were then used as collateral to borrow ether on a major lending market, leaving that market facing bad-debt estimates of about $124 million to $230 million. The project paused contracts and blocked linked wallets, and it and its messaging provider publicly disputed who was responsible for the single-verifier setup.",
+      "significance": "A bridge with one verifier has one point of failure, and its losses spread to lending markets that accepted the bridged token as collateral.",
+      "sources": [
+        {
+          "label": "News report on the messaging provider's account (20 April 2026)",
+          "url": "https://www.coindesk.com/tech/2026/04/20/layerzero-blames-kelp-s-setup-for-usd290-million-exploit-attributes-it-to-north-korea-s-lazarus",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about $290 million (116,500 rsETH), single-verifier configuration, provider's policy change."
+        },
+        {
+          "label": "News report on the project's response (20 April 2026)",
+          "url": "https://www.theblock.co/post/398204/kelp-dao-shifts-blame-layerzero",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $292 million, project's statement, lending-market bad-debt scenarios, pause and wallet blocking."
+        },
+        {
+          "label": "Incident article (24 April 2026)",
+          "url": "https://rekt.news/kelpdao-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, loss range, knock-on effects, partial freeze of proceeds and recovery effort."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Loss is given as about $290 million, about $292 million and up to $294 million. The project and its messaging provider disagree on whether the single-verifier setup was the provider's documented default or contrary to its guidance. A company, not an official agency, made a preliminary attribution; it is not recorded here.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-48164d3adbab78c2",
+      "original_row": 45,
+      "original_label": "WazirX Multisig",
+      "date": "July 2024",
+      "archive_date": "2024-07-18",
+      "network": "Ethereum",
+      "fingerprint": "48164d3adbab78c2cb9876f6e17f88e321097fcd14cadd57556866e4ef3e185d",
+      "original_svg_sha256": "2dd23b15fe47396362ed2040cbab781215c92dcf63e8f671e128ef5703396ff7",
+      "name": "WazirX multisig wallet",
+      "type": "Exchange security breach",
+      "summary": "On 18 July 2024 roughly $230-235 million in assets was taken from a multi-signature wallet that the Indian exchange operated with a third-party custody provider, after the wallet's controlling contract was replaced. The exchange halted withdrawals, and it and the custody provider disputed where the failure lay. Its Singapore holding company obtained a court moratorium, and after creditor votes a restructuring scheme was sanctioned in October 2025; the platform then resumed, returning about 85% of claim value.",
+      "significance": "Customers waited more than a year for a partial return, decided by a court and a creditor vote, not by the exchange's own promises.",
+      "sources": [
+        {
+          "label": "Encyclopaedia entry on the incident",
+          "url": "https://en.wikipedia.org/wiki/2024_WazirX_hack",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about $230-235 million, custody dispute, court-sanctioned scheme in October 2025, restart and 85% distribution."
+        },
+        {
+          "label": "News report on the court moratorium (2024)",
+          "url": "https://www.theblock.co/post/318285/court-grants-wazirx-four-month-moratorium",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Over $230 million moved from the multisig wallet; four-month conditional moratorium in Singapore."
+        },
+        {
+          "label": "Incident article (July 2024)",
+          "url": "https://rekt.news/wazirx-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $235 million, six-signer wallet with custody provider, withdrawals paused."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Loss is given as over $230 million, about $234.9 million and about $235 million. The exchange and its custody provider gave conflicting accounts of where the failure occurred. Analytics firms' attribution is reported but no official source was read, so none is recorded here.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-a6d90abe17d17743",
+      "original_row": 46,
+      "original_label": "Gala Games",
+      "date": "May 2024",
+      "archive_date": "2024-05-20",
+      "network": "Ethereum",
+      "fingerprint": "a6d90abe17d17743a9cecab84bcefb0fd0bbfa0c61bba60fd2f680b0a2f077fe",
+      "original_svg_sha256": "e44df2b2e75ba7a3313449b99f37dcdf780d16e4311a24748eacacd99cdc011a",
+      "name": "Gala Games token mint",
+      "type": "Key or credential compromise",
+      "summary": "On 20 May 2024 an account with minting rights created 5 billion GALA tokens, valued at more than $200 million, without authorisation. About 600 million were sold for roughly $21 million before the company blocked the account; the remaining 4.4 billion were frozen and, the company said, treated as burned. The following day about 5,913 ETH was sent back from the wallet involved. The company said its internal controls had failed and that it was working with law enforcement.",
+      "significance": "A forgotten privileged account can be as dangerous as a code flaw; the headline figure was far larger than what could be sold.",
+      "sources": [
+        {
+          "label": "News report on the returned funds (21 May 2024)",
+          "url": "https://www.theblock.co/news/web3/2024-05-21-gala-games-exploiter-returns-21-million-taken-from-the-200-million-exploit-295723",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "5 billion tokens minted, 600 million sold for about $21 million, 4.4 billion burned, 5,913.2 ETH sent back."
+        },
+        {
+          "label": "News report on the day (20 May 2024)",
+          "url": "https://www.coindesk.com/business/2024/05/20/gaming-token-gala-drops-amid-suspect-200m-transfer/",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Mint of 5 billion tokens (over $200 million), wallet frozen, company statements, law enforcement contacted."
+        },
+        {
+          "label": "Incident article (21 May 2024)",
+          "url": "https://rekt.news/gala-games-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $216 million minted, about $21.8 million sold, dormant minting account, block and return of ETH."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Minted value is given as over $200 million and about $216 million; tokens sold as 600 million and about 592 million; the returned ETH as worth about $21.8 million and $22.5 million. The company said access was removed within 45 minutes; one article puts the block at about 2 hours 16 minutes after the mint.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-c310a0affe2169d1",
+      "original_row": 47,
+      "original_label": "Euler Finance",
+      "date": "March 2023",
+      "archive_date": "2023-03-13",
+      "network": "Ethereum",
+      "fingerprint": "c310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d",
+      "original_svg_sha256": "fa4da99d670ad62e62f853a5bcaf67a0fd5d07d53b9dfac4fc1d05283b40217e",
+      "name": "Euler Finance",
+      "type": "Smart-contract security failure",
+      "summary": "In March 2023 about $197 million in several assets was drained from the lending protocol through a logic flaw in a recently added feature that did not check an account's solvency. Deposits in the protocol fell to a small fraction of their former level, and other projects that had integrated it reported exposure. After weeks of on-chain messages and staged repayments, the protocol announced on 3 April 2023 that all recoverable funds had been returned.",
+      "significance": "A multiply audited protocol failed through one small addition, and the outcome is among the rare cases of near-complete return.",
+      "sources": [
+        {
+          "label": "Incident article (14 March 2023)",
+          "url": "https://rekt.news/euler-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $197M drained, cause class, fall in deposits, audit history, exposure of integrating projects."
+        },
+        {
+          "label": "News report on the return of funds (3 April 2023)",
+          "url": "https://www.coindesk.com/business/2023/04/03/euler-says-all-recoverable-funds-stolen-in-200m-hack-have-been-returned",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Protocol's announcement that all recoverable funds were returned; roughly $200 million drained; staged repayments."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Loss is given as about $197 million and as roughly $200 million. The independent article is dated 14 March 2023; the archive and other reporting date the event 13 March.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-6afb730976b2cf39",
+      "original_row": 48,
+      "original_label": "BitMart Hot Wallets",
+      "date": "December 2021",
+      "archive_date": "2021-12-04",
+      "network": "Ethereum",
+      "fingerprint": "6afb730976b2cf39e5ea7ce8a56c3597728e4e5923f7abae7086fb53019e81e8",
+      "original_svg_sha256": "b1b9ac7f9ca673e75ee671ccf5dd99b5649d3da7d60ea4df58c75436e622ac3b",
+      "name": "BitMart hot wallets",
+      "type": "Exchange security breach",
+      "summary": "In early December 2021 assets were withdrawn without authorisation from two of the exchange's hot wallets, one on Ethereum and one on BNB Chain. The exchange put the loss at about $150 million, while outside estimates were about $196 million. It attributed the breach mainly to a stolen private key, suspended withdrawals, and pledged to compensate affected users from its own funds.",
+      "significance": "Keys kept online for convenience remain the weakest point of a custodial exchange, and early loss figures often differ from later ones.",
+      "sources": [
+        {
+          "label": "Incident article (December 2021)",
+          "url": "https://rekt.news/bitmart-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $196M from two hot wallets (about $100M on Ethereum, $96M on the second chain), withdrawals suspended."
+        },
+        {
+          "label": "News report (6 December 2021)",
+          "url": "https://www.techtarget.com/cybersecurity/news/252510543/BitMart-the-latest-crypto-exchange-to-suffer-cyber-attack",
+          "publisher": "TechTarget",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exchange figure of about $150 million, stolen private key as stated cause, pledge to reimburse from own funds."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The exchange stated about $150 million; the independent article and outside estimates give about $196 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    }
+  ]
+}

@@ -1,0 +1,670 @@
+{
+  "schema": "postmortem-historical-narratives-v1",
+  "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+  "records": [
+    {
+      "id": "H-e67a0550848b7932",
+      "original_row": 1,
+      "original_label": "Mt. Gox (March 2011)",
+      "date": "March 2011",
+      "archive_date": "2011-03-01",
+      "network": "Bitcoin",
+      "fingerprint": "e67a0550848b7932d7796aeea16ab0e48a5cfe81c4e8cca2c5b03e0416850114",
+      "original_svg_sha256": "6059dae693f9694cbc60ce9ed40eca65fff46767a6a9ac029c44e55ca45b5641",
+      "name": "Mt. Gox hot wallet theft (March 2011)",
+      "type": "Exchange security breach",
+      "summary": "During the handover of the exchange between its original and its new owner, the server holding the exchange's online wallet was compromised and about 80,000 BTC was moved out in a single transfer on 1 March 2011. A later forensic review found no matching withdrawal record and judged the transfer a theft; the coins were worth roughly one U.S. dollar each at the time. The theft only became publicly known years later through court material, and the coins have reportedly never moved since.",
+      "significance": "An early case of an exchange losing a large share of customer deposits from an unencrypted online wallet, and a distinct event from the exchange's later, larger losses.",
+      "sources": [
+        {
+          "label": "Forensic analysis: the 80,000 stolen exchange bitcoins (2020)",
+          "url": "https://blog.wizsec.jp/2020/06/mtgox-march-2011-theft.html",
+          "publisher": "WizSec",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about 80,000 BTC taken from the hot wallet during the handover, how it became public, coins unmoved; distinct from later thefts."
+        },
+        {
+          "label": "News report on the unmoved coins (2020)",
+          "url": "https://crypto.news/774-million-btc-mt-gox-hack-unmoved-9-years/",
+          "publisher": "crypto.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Transfer of about 79,956 BTC on 1 March 2011, worth about $79,957 then, and no outgoing transactions since."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Amount is given as 'circa 80,000 BTC' in the forensic analysis and as 79,956 BTC in the news report; neither is an official figure.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-4885ddf124a0f97b",
+      "original_row": 2,
+      "original_label": "25,000 BTC wallet theft (Jun 2011)",
+      "date": "June 2011",
+      "archive_date": "2011-06-13",
+      "network": "Bitcoin",
+      "fingerprint": "4885ddf124a0f97b5a3775a12de0274d342d12842ebe59520359f976721ac8c3",
+      "original_svg_sha256": "cac23bf8034405340e3429f1a8a08445a597f3db5aaabb1a82f4f5d68deee5a1",
+      "name": "25,000 BTC theft from an individual holder (June 2011)",
+      "type": "Theft from an individual holder",
+      "summary": "On 13 June 2011 a forum member reported that about 25,000 BTC had been moved out of a wallet kept unencrypted on a personal computer, shortly after an unrelated mining-pool account of theirs was broken into. Press reports valued the loss at roughly $500,000 at the time and noted that the public ledger showed a transfer of that size. No recovery was reported and the taker was never identified; the authenticity of the report was later disputed by some, without evidence.",
+      "significance": "Widely described at the time as the first major bitcoin theft, it showed that an unencrypted wallet on an everyday computer offers no recourse once funds move.",
+      "sources": [
+        {
+          "label": "Holder's own forum report (13 June 2011)",
+          "url": "https://bitcointalk.org/index.php?topic=16457.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "The holder's account: date, unencrypted wallet file on a personal computer, prior break-in to a mining-pool account."
+        },
+        {
+          "label": "News report: close to US$500k stolen (15 June 2011)",
+          "url": "https://thenextweb.com/news/close-to-us500k-stolen-in-first-major-bitcoin-theft",
+          "publisher": "The Next Web",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "25,000 BTC lost by one user, valued at nearly $487,749, described as the first theft of its size."
+        },
+        {
+          "label": "News feature on a week of bitcoin incidents (21 June 2011)",
+          "url": "https://www.computerworld.com/article/1487699/can-geeks-save-bitcoin-after-hellish-week-of-hack-heist-trojan-and-a-crash.html",
+          "publisher": "Computerworld",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $500,000 for nearly 25,000 BTC; public network records show a transfer of 25,000 BTC."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Amount, date, taker never caught, and the note that the report's authenticity has been disputed without evidence."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Value given as nearly $487,749 (The Next Web) and about $500,000 (Computerworld); the community list notes the report's authenticity was disputed, and the event rests on the holder's own account plus the public transfer.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-7b45c1742ca9f544",
+      "original_row": 3,
+      "original_label": "Linode hosting hacks (Mar 2012)",
+      "date": "March 2012",
+      "archive_date": "2012-03-01",
+      "network": "Bitcoin",
+      "fingerprint": "7b45c1742ca9f544cccd92d319ef8a5e19b7dcb8742990724c6a9c2f569ae732",
+      "original_svg_sha256": "880e4c19a1f9a661abb257d184f62c763d51b8cf265edc177c802a7d31258a60",
+      "name": "Hosting-provider breach and wallet thefts (March 2012)",
+      "type": "Hosting-provider security breach",
+      "summary": "On 1 March 2012 an intruder accessed a hosting provider's customer service portal and used it to reach the accounts of eight customers that referred to bitcoin, with the apparent aim of moving any coins found. Press reports put the total taken at over 46,000 BTC, roughly $228,000 at the time, of which about 43,554 BTC belonged to a trading platform that said it would absorb the loss itself. The provider said no card data or passwords were exposed and that it would review its procedures.",
+      "significance": "It showed that online wallets inherit every weakness of the hosting company beneath them, including its support tools.",
+      "sources": [
+        {
+          "label": "Provider's security incident notice (1 March 2012, archived copy)",
+          "url": "https://web.archive.org/web/20130115110310id_/http://status.linode.com/2012/03/manager-security-incident.html",
+          "publisher": "Linode (web.archive.org copy)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Intruder used a customer service portal; activity limited to eight customers with bitcoin references; policy review promised."
+        },
+        {
+          "label": "News report on the breach (2 March 2012)",
+          "url": "https://siliconangle.com/2012/03/02/linode-breach-leads-to-massive-heist-of-46000-btc-from-bitcoinica-faucet/",
+          "publisher": "SiliconANGLE",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Over 46,703 BTC (almost $228,845) reported stolen; 43,554 BTC from a trading platform that pledged to absorb the loss."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Lower-bound total of 46,653 BTC across the disclosed victims and the services' move to other hosts."
+        }
+      ],
+      "confidence": "high",
+      "contested": "Total reported as over 46,703 BTC (SiliconANGLE, citing another outlet) and as at least 46,653 BTC (community list); the provider's own notice gives no amount.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-266e4682abdf4932",
+      "original_row": 4,
+      "original_label": "Betcoin (Apr 2012)",
+      "date": "April 2012",
+      "archive_date": "2012-04-11",
+      "network": "Bitcoin",
+      "fingerprint": "266e4682abdf4932c4c271872ca9ba6bfdbe75941eb9ba4c4d81e4d3c7364e4b",
+      "original_svg_sha256": "0fb018e1ab92e5f7019d95722dae49982468c1d013cb0d51dfb057660ce3e9b2",
+      "name": "Betcoin poker site theft (April 2012)",
+      "type": "Service security breach",
+      "summary": "In April 2012 the operator of a bitcoin poker site reported that its server and his own computers had been broken into and that all funds had been sent to a single destination. A community list puts the loss at about 3,171.5 BTC on 11 April 2012. The operator said he could not trace the intruder, froze the site, and a month later offered what remained of the project for sale to help repay a user debt of about 2,900 BTC; no full repayment is documented.",
+      "significance": "A small operator with thin revenue had no way to make users whole, a pattern repeated across early custodial bitcoin services.",
+      "sources": [
+        {
+          "label": "Operator's forum statements on the breach (April 2012)",
+          "url": "https://bitcointalk.org/index.php?topic=68066.msg798421",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Operator's account that the server and his computers were compromised, funds went to one destination, and the site was frozen."
+        },
+        {
+          "label": "Operator's sale notice for the remaining project (May 2012)",
+          "url": "https://bitcointalk.org/index.php?topic=82100.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Site hacked in April; intruder not traced; debt to users of about 2,900 BTC; project offered for sale to fund refunds."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of about 3,171.5 BTC on 11 April 2012 and about 2,900 BTC still owed to users."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-7a22917744aa9ed7",
+      "original_row": 5,
+      "original_label": "Bitcoinica (May 2012)",
+      "date": "May 2012",
+      "archive_date": "2012-05-11",
+      "network": "Bitcoin",
+      "fingerprint": "7a22917744aa9ed740faf3068a2f895424ed816ed1a04012b47df7a493f056e8",
+      "original_svg_sha256": "12850ac5e32519ed14c7a095157553030dc0419e441dcfbd49cb03e7b4aed8c3",
+      "name": "Bitcoinica online wallet theft (May 2012)",
+      "type": "Exchange security breach",
+      "summary": "On 11 May 2012 about 18,547 BTC, roughly $90,000 at the time, was taken from the online wallet of a bitcoin trading platform, weeks after it had lost funds in a hosting-provider breach. The platform suspended operations, said the coins were its own and that withdrawal requests would be honoured, and warned that its user database had probably been copied. According to a community record, the platform never reopened and went into receivership in New Zealand, with customer claims still being processed in 2014.",
+      "significance": "A second loss within months ended the platform, showing how keeping operating funds in an online wallet turns one intrusion into insolvency.",
+      "sources": [
+        {
+          "label": "News report on the theft (14 May 2012)",
+          "url": "https://www.pcworld.com/article/464522/hackers_break_into_bitcoin_exchange_site_bitcoinica_steal_90000_in_bitcoins.html",
+          "publisher": "PCWorld",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "18,547 BTC (about US$90,000) taken from the online wallet; operations suspended; withdrawals to be honoured; user database likely exposed."
+        },
+        {
+          "label": "News report quoting the platform's notice (12 May 2012)",
+          "url": "https://thehackernews.com/2012/05/bitcoin-hacked-more-than-18000-bitcoins.html",
+          "publisher": "thehackernews.com",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Platform shut for investigation after at least 18,000 BTC (about $90,000) left its wallet; earlier loss at its former host."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Shutdown, receivership in New Zealand, limited returns to creditors and an ongoing claims process."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Contemporary reports value the loss at about $90,000; the community list gives about $191,638 on its own adjusted basis.",
+      "archive_discrepancy": "Archive loss claim (~$0.19M) follows the community list's adjusted valuation; contemporary press valued the same 18,547 BTC at about $90,000.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-83f3c30dc4fa25af",
+      "original_row": 6,
+      "original_label": "Bitfloor",
+      "date": "September 2012",
+      "archive_date": "2012-09-04",
+      "network": "Bitcoin",
+      "fingerprint": "83f3c30dc4fa25afe57b85651b9bbc372e8789d81b08d6966ea81f524e0a02be",
+      "original_svg_sha256": "0f4bf09a91d9b2cdf456a3b38f61e7dba383815d18a7908e35c5fb219822c1d9",
+      "name": "Bitfloor exchange theft (September 2012)",
+      "type": "Exchange security breach",
+      "summary": "In early September 2012 an intruder obtained an unencrypted backup of the wallet keys of a New York bitcoin exchange and moved out about 24,000 BTC, roughly $250,000 at the time and nearly all of its bitcoin reserve. Trading stopped; dollar balances and account records were not affected. The exchange reopened later that month, its founder reported the theft to U.S. federal law enforcement and pledged gradual repayment, but it halted for good in April 2013 after its bank closed its account.",
+      "significance": "A single unencrypted backup undid otherwise careful key storage, and the repayment plan could not outlast the loss of banking access.",
+      "sources": [
+        {
+          "label": "News report on the theft (5 September 2012)",
+          "url": "https://www.pcworld.com/article/461106/bitcoin_exchange_loses_2500000_after_unencrypted_keys_stolen.html",
+          "publisher": "PCWorld",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About 24,000 BTC (about US$250,000) taken using an unencrypted key backup; dollar accounts and records unaffected."
+        },
+        {
+          "label": "News report on the reopening (25 September 2012)",
+          "url": "https://www.pcworld.com/article/461436/bitcoin-exchange-back-online-after-hack.html",
+          "publisher": "PCWorld",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exchange resumed; theft reported to federal law enforcement; founder's repayment pledge; keys moved to offline storage."
+        },
+        {
+          "label": "Technology article on the theft (6 September 2012)",
+          "url": "https://habr.com/en/articles/151034",
+          "publisher": "Habr",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About 24,000 BTC (roughly $250,000) taken overnight on 4-5 September; unencrypted backups; dollar reserves untouched."
+        },
+        {
+          "label": "Encyclopaedia entry on the exchange",
+          "url": "https://en.bitcoin.it/wiki/Bitfloor",
+          "publisher": "Bitcoin Wiki",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Breach of about 24,000 BTC in September 2012 and the halt of operations on 17 April 2013 after the bank closed its account."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Date of the theft is given as the night of 4-5 September (Habr) and as 'Monday', i.e. 3 September (PCWorld); a community list gives an upper bound of 24,086 BTC.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-bd2ad7b49c22d12c",
+      "original_row": 7,
+      "original_label": "50BTC mining pool (Oct 2012)",
+      "date": "October 2012",
+      "archive_date": "2012-10-13",
+      "network": "Bitcoin",
+      "fingerprint": "bd2ad7b49c22d12cf2f8f12ef601952aed2a96907af4df732156fd90165b5ef5",
+      "original_svg_sha256": "5069219146d1647c5b77e2f0590fcf12c6eae26ff9e78ef2f8077e484dccaf22",
+      "name": "50BTC mining pool theft (October 2012)",
+      "type": "Service security breach",
+      "summary": "A bitcoin mining pool lost about 1,170 BTC from its payout system; a community list dates the loss to 13 October 2012 and gives 1,173.5 BTC. In a later status notice the pool said its billing software had been compromised, that it could not identify the weakness and would rewrite the software from scratch, and that it had covered the earlier loss itself so that users were not affected.",
+      "significance": "An early example of a pool operator absorbing a theft rather than passing it on to miners, and of rebuilding when a root cause could not be found.",
+      "sources": [
+        {
+          "label": "Pool's status update notice (undated, archived December 2013)",
+          "url": "https://web.archive.org/web/20131207051749id_/https://50btc.com/news/status_update_en",
+          "publisher": "50BTC (web.archive.org copy)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Billing software compromised, cause not identified, rewrite planned; past loss of 1,170 BTC covered by the pool, users unaffected."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date of 13 October 2012, amount of about 1,173.5 BTC, and the rewrite of the billing software."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The pool's notice says 1,170 BTC and that it covered all losses; the community list says 1,173.5 BTC and marks the case unresolved. The notice is undated and appears to have been written during a later billing compromise, mentioning the 1,170 BTC loss as past history.",
+      "archive_discrepancy": "The pool's own notice is undated and may describe a later incident than the October 2012 loss; the 2012-10-13 date comes only from the community list.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-85489430661f3041",
+      "original_row": 8,
+      "original_label": "Vircurex (May 2013)",
+      "date": "May 2013",
+      "archive_date": "2013-05-10",
+      "network": "Bitcoin",
+      "fingerprint": "85489430661f3041608749acb3019a1dcbf07a60f22e4bc43acfd05b46496cc9",
+      "original_svg_sha256": "84acae3a90e919c72e403d8709fd5b516cf38eb7adba028b68f461580bbf3084",
+      "name": "Vircurex wallet theft (May 2013)",
+      "type": "Exchange security breach",
+      "summary": "An exchange for alternative cryptocurrencies lost bitcoin, litecoin and terracoin from its online wallets in May 2013; a community list puts the bitcoin part at about 1,454 BTC on 10 May. The exchange kept trading and said it would cover the shortfall from income. In March 2014, after large withdrawals emptied its reserve, it froze customer balances in four currencies and began small monthly repayments, with about 1,671 BTC still frozen in August 2014.",
+      "significance": "Trading on while quietly short of reserves postponed the loss rather than absorbing it, and customers ultimately carried it as frozen balances.",
+      "sources": [
+        {
+          "label": "Exchange's frozen-funds announcement and updates (2014, archived copy)",
+          "url": "https://web.archive.org/web/20150105062205id_/https://vircurex.com/welcome/ann_reserved.html",
+          "publisher": "Vircurex (web.archive.org copy)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Two loss incidents in 2013, losses to be covered from income, March 2014 freeze, monthly payouts and remaining frozen totals."
+        },
+        {
+          "label": "News report on the freeze (24 March 2014)",
+          "url": "https://www.pcworld.com/article/444506/small-bitcoin-exchange-vircurex-teeters-after-large-withdrawals.html",
+          "publisher": "PCWorld",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exchange lost a significant amount in two incidents in 2013 and froze accounts after withdrawals depleted its reserve."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date of 10 May 2013, about 1,454 BTC, online wallets emptied, currencies affected."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The exchange never published the amount lost; the figure of about 1,454 BTC and the 10 May 2013 date come from the community list only.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-9536feebe3a50b94",
+      "original_row": 9,
+      "original_label": "Inputs.io (Oct 2013)",
+      "date": "October 2013",
+      "archive_date": "2013-10-23",
+      "network": "Bitcoin",
+      "fingerprint": "9536feebe3a50b94f85ca27d56e669a7209bd4188385d55c5b97227c95cf7f74",
+      "original_svg_sha256": "90ffb7d6970a709c6553f4e70433240a3649e0b226a54a62658fc51acaba3682",
+      "name": "Inputs.io web wallet theft (October 2013)",
+      "type": "Service security breach",
+      "summary": "A web wallet service marketed as highly secure was emptied of about 4,100 BTC in two intrusions on 23 and 26 October 2013; the loss was announced in November and valued then at roughly $1.2 million. The pseudonymous operator said the hosting account had been taken over through old email accounts, closed the service and offered partial refunds on a sliding scale from about 1,540 BTC of remaining and personal funds. Users accused the operator of an inside job, which the operator denied; the shortfall was not repaid.",
+      "significance": "Customers had trusted an anonymous operator with funds held online, and had neither proof of what happened nor any route to recovery.",
+      "sources": [
+        {
+          "label": "News report on the theft (7 November 2013)",
+          "url": "https://www.coindesk.com/markets/2013/11/07/hackers-steal-12-million-of-bitcoins-from-inputsio-a-supposedly-secure-wallet-service",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About 4,100 BTC (about $1.2 million) in two attacks from 23 October; operator's account, sliding-scale refunds, inside-job claims."
+        },
+        {
+          "label": "Security news report (8 November 2013)",
+          "url": "https://www.eset.com/blog/en/home-topics/cybersecurity-protection/bitcoin-heist-nets-thieves-1-2-million-and-site-warns-dont-store-your-coins-on-the-net/",
+          "publisher": "ESET",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "More than 4,100 BTC worth $1.2 million; attacks on 23 and 26 October; partial refunds from about 1,540 BTC; inside-job speculation."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Estimated 4,100 BTC shortfall never repaid and the disputed nature of the operator's account."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Whether this was an outside intrusion is disputed: the operator's account is the only description of the breach and users alleged an inside job. Value given as about $1.2 million (press, November 2013) and about $640,615 (community list).",
+      "archive_discrepancy": "Archive loss claim (~$0.64M) follows the community list; press at the time of disclosure valued the 4,100 BTC at about $1.2 million. Intrusions are reported on both 23 and 26 October.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-44f66e60460926d1",
+      "original_row": 10,
+      "original_label": "Bitcash.cz (Nov 2013)",
+      "date": "November 2013",
+      "archive_date": "2013-11-11",
+      "network": "Bitcoin",
+      "fingerprint": "44f66e60460926d1ac75667ce3060429000f7cbd30e9afe5a1f3af62cae7727f",
+      "original_svg_sha256": "8b21242dc42371dca90bb60cdb3cd1ced2c861b31b06f74216e08295d2dd4141",
+      "name": "Bitcash.cz exchange theft (November 2013)",
+      "type": "Exchange security breach",
+      "summary": "On the evening of 11 November 2013 the server of a Czech bitcoin exchange holding about 4,000 customer wallets was compromised and customers' coins were taken. The site went offline with a notice confirming the breach and warned users about fraudulent emails that posed as its staff and asked for payment to recover funds. One report valued the loss at about $100,000, while a community list gives about 484.8 BTC; the taker was not identified.",
+      "significance": "Customers of a small custodial exchange lost their balances at once and were then targeted a second time by impostors exploiting the confusion.",
+      "sources": [
+        {
+          "label": "News report on the breach and closure (13 November 2013)",
+          "url": "https://www.theregister.com/security/2013/11/13/another-day-another-bitcoin-burglary-as-bitcashcz-goes-titsup/606487",
+          "publisher": "The Register",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Site with over 4,000 wallets shut after its server was broken into on 11 November; site's own notice quoted."
+        },
+        {
+          "label": "News report on the theft (13 November 2013)",
+          "url": "https://thehackernews.com/2013/11/bitcashcz-bitcoin-exchange-hacked-money.html",
+          "publisher": "thehackernews.com",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About 4,000 wallets affected, value of about $100,000, and fraudulent emails posing as the exchange's staff."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss figure of about 484.77 BTC, valued there at about $247,422; perpetrator unknown."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Loss valued at about $100,000 (thehackernews.com) and at about $247,422 for 484.77 BTC (community list); the exchange did not publish a figure in the sources read.",
+      "archive_discrepancy": "Archive loss claim (~$0.25M) follows the community list; a contemporary press report put the value at about $100,000.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-ec01b909b6522e00",
+      "original_row": 11,
+      "original_label": "BIPS (Nov 2013)",
+      "date": "November 2013",
+      "archive_date": "2013-11-17",
+      "network": "Bitcoin",
+      "fingerprint": "ec01b909b6522e005071e694e3d865056189faff1be516c5e95812720b8cf585",
+      "original_svg_sha256": "1382259a677489264d517fbcc68c87c3d01d7215420e6425eb8bc66303ec1498",
+      "name": "BIPS payment processor theft (November 2013)",
+      "type": "Service security breach",
+      "summary": "A Danish bitcoin payment processor that also offered free web wallets was hit by a large denial-of-service attack on 15 November 2013, followed two days later by a breach in which about 1,295 BTC, roughly $1 million at the time, was taken. The company disabled its wallet service and said most of the missing coins were its own holdings, though several customer wallets were also emptied. According to a community record, affected wallet holders were not refunded.",
+      "significance": "The company treated web wallets as a convenience for small sums, while customers who had kept more there bore the loss.",
+      "sources": [
+        {
+          "label": "Security news report on the theft (26 November 2013)",
+          "url": "https://www.eset.com/blog/en/home-topics/cybersecurity-protection/bitcoin-heist-nets-cybercriminals-1-million-after-huge-ddos-smokescreen/",
+          "publisher": "ESET",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Denial-of-service attack on 15 November then theft of 1,295 BTC (about $1 million); wallets disabled; company's statements."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of 1,295 BTC in mid-November 2013 and the company's refusal to refund wallet holders."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Value given as about $1 million (ESET) and about $660,959 (community list).",
+      "archive_discrepancy": "Archive loss claim (~$0.66M) follows the community list; press at the time valued the 1,295 BTC at about $1 million.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-28c9d7b0b31c9262",
+      "original_row": 12,
+      "original_label": "PicoStocks (Nov 2013)",
+      "date": "November 2013",
+      "archive_date": "2013-11-29",
+      "network": "Bitcoin",
+      "fingerprint": "28c9d7b0b31c9262958b88c42b1703098d44574e0830173c0b5cfe2a79490881",
+      "original_svg_sha256": "5ce58a4f8ef6cd9d3d402b5f3cd9df421f5fdc49454d63208236e591893feb54",
+      "name": "PicoStocks wallet theft (November 2013)",
+      "type": "Key or credential compromise",
+      "summary": "On 29 November 2013 the operator of a bitcoin-denominated share-trading site announced that the funds in both its online and offline wallets had been taken; a community list puts the total at about 5,896 BTC. The operator said there was no sign of intrusion and suspected that the wallets had been copied by people who had access to the systems in the past. The site was taken offline for a security review, and the operator said the company would bear the loss and return user balances.",
+      "significance": "Offline storage gave no protection once copies of the keys existed outside the operator's control.",
+      "sources": [
+        {
+          "label": "Operator's forum statement (29 November 2013)",
+          "url": "https://bitcointalk.org/index.php?topic=133147.msg3769061",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Both wallets emptied, no sign of intrusion, suspected former access, company to bear the loss and return user funds."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Total of about 5,896.23 BTC and the report that the site covered the loss for its users."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The amount comes from the community list; the operator's statement gives no total. Some forum users disputed the operator's account.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-a1b887233c06490f",
+      "original_row": 13,
+      "original_label": "Flexcoin (Mar 2014)",
+      "date": "March 2014",
+      "archive_date": "2014-03-03",
+      "network": "Bitcoin",
+      "fingerprint": "a1b887233c06490fbdeb2c8779fd47e1f93a68d16928766d45879dcfc39571e2",
+      "original_svg_sha256": "67bac9176c5b20e8099aca31f46dac4ae5ef42a44eb110a19e1610dd90914d8f",
+      "name": "Flexcoin closure after theft (March 2014)",
+      "type": "Service security breach",
+      "summary": "A Canadian bitcoin storage service that styled itself a bank announced on 3 March 2014 that it had been attacked the previous day and that about 896 BTC, everything in its online wallet, had been taken. Saying it lacked the resources to recover, it closed immediately. Coins that customers had placed in offline storage were out of reach and were to be returned after identity checks, while other users were referred to the terms of service; the company attributed the loss to a flaw in how its software handled simultaneous transfers.",
+      "significance": "A software flaw in internal bookkeeping, not stolen keys, closed the service within a day, and only customers who had chosen offline storage were made whole.",
+      "sources": [
+        {
+          "label": "Company's closure statement (3-4 March 2014, archived copy)",
+          "url": "https://web.archive.org/web/20140306065445id_/http://flexcoin.com/",
+          "publisher": "Flexcoin (web.archive.org copy)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Attack on 2 March, 896 BTC taken from the online wallet, immediate closure, offline-storage coins to be returned, cause."
+        },
+        {
+          "label": "Encyclopaedia entry on the service",
+          "url": "https://en.bitcoin.it/wiki/Flexcoin",
+          "publisher": "Bitcoin Wiki",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Service based in Alberta, Canada; closure after 896 BTC was taken on 2 March 2014; offline-storage funds unaffected."
+        },
+        {
+          "label": "Community-compiled list of major Bitcoin thefts (2014)",
+          "url": "https://bitcointalk.org/index.php?topic=576337.0",
+          "publisher": "Bitcoin Forum (bitcointalk.org)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Amount of about 896.10 BTC and that ordinary account holders were not reimbursed."
+        }
+      ],
+      "confidence": "high",
+      "contested": null,
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-f5b0363f03e1ed8b",
+      "original_row": 14,
+      "original_label": "Bter",
+      "date": "February 2015",
+      "archive_date": "2015-02-14",
+      "network": "Bitcoin",
+      "fingerprint": "f5b0363f03e1ed8bb812c135361ea93590c831ce9f13a3750be1b93575baccc6",
+      "original_svg_sha256": "029f50effb0c35274706246767cbcb73e5b9b82df812c3511f5d731420f1b704",
+      "name": "Bter exchange cold wallet theft (February 2015)",
+      "type": "Exchange security breach",
+      "summary": "On 14 February 2015 a China-based exchange announced that about 7,170 BTC, roughly $1.75 million at the time, had been taken from its offline wallet system. It shut down its platform, said withdrawals of unaffected assets would be arranged later, stated that it was working with law enforcement and offered a reward of 720 BTC for recovery of the funds. The reports read did not establish how the offline wallet was reached or whether customers were repaid.",
+      "significance": "The loss came from storage described as offline, a reminder that the label says little without knowing how the keys are actually handled.",
+      "sources": [
+        {
+          "label": "News report on the theft (15 February 2015)",
+          "url": "https://www.coindesk.com/markets/2015/02/15/bter-claims-175-million-in-bitcoin-stolen-in-cold-wallet-hack",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About 7,170 BTC (about $1.75 million) taken from the cold wallet system; platform shut; 720 BTC reward; law enforcement contact."
+        },
+        {
+          "label": "Security news report (16 February 2015)",
+          "url": "https://thehackernews.com/2015/02/bter-bitcoin-exchange-hacked.html",
+          "publisher": "thehackernews.com",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exchange's announcement of 14 February, 7,170 BTC from cold wallets, wallets shut down, reward offered."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-161da349d10ea9aa",
+      "original_row": 15,
+      "original_label": "King of the Ether Throne (Feb 2016)",
+      "date": "February 2016",
+      "archive_date": "2016-02-07",
+      "network": "Ethereum",
+      "fingerprint": "161da349d10ea9aa9b4089706a5409643f62946a0769177aa244077507f25af5",
+      "original_svg_sha256": "718568dff83c85af60106a474b70379388d789269028f4af85898259274de2e5",
+      "name": "King of the Ether Throne failed payments (February 2016)",
+      "type": "Smart-contract security failure",
+      "summary": "Between 6 and 8 February 2016 an early Ethereum game contract failed to deliver several compensation and refund payments to participants who used contract-based wallets, because it did not check whether its payments had succeeded. The operators' report lists three failed payments, the largest about 42.3 ether, and says about 98.5 ether in total was affected. Nothing was stolen: the ether stayed in the contract, the operators disabled the game on 7 February and manually returned the funds on 19 February before planning a replacement contract.",
+      "significance": "One of the first published post-mortems of a contract failure, it made checking the result of every payment a standard lesson for contract authors.",
+      "sources": [
+        {
+          "label": "Operators' post-mortem investigation (February 2016)",
+          "url": "https://www.kingoftheether.com/postmortem.html",
+          "publisher": "King of the Ether",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Dates, cause, the failed payments and their amounts, the manual return of funds on 19 February and the lessons drawn."
+        },
+        {
+          "label": "Operators' contract safety checklist",
+          "url": "https://www.kingoftheether.com/contract-safety-checklist.html",
+          "publisher": "King of the Ether",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Later safeguards, listing failed payments in an earlier version as a risk the replacement contract addresses."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The report's stated total of about 98.5 ether does not exactly match the sum of the three listed failed payments (about 98.04 ether).",
+      "archive_discrepancy": "Not a theft: payments failed and the funds were later returned by the operators. The archive's ~42 ETH figure is one of three failed payments; the operators' report gives about 98.5 ether in total.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-0d5f8538d43a5e0c",
+      "original_row": 16,
+      "original_label": "ShapeShift (Mar 2016)",
+      "date": "March 2016",
+      "archive_date": "2016-03-14",
+      "network": "Bitcoin",
+      "fingerprint": "0d5f8538d43a5e0ccdd2e26536251b7fd253b62ae743faea1db7fdfd44635423",
+      "original_svg_sha256": "ed5512bfcf12f263725c4e08fcba448e1e44a3d5da0d0b01f5b7c41e333dbd00",
+      "name": "ShapeShift insider theft (March 2016)",
+      "type": "Insider theft from an exchange",
+      "summary": "On 14 March 2016 about 315 BTC went missing from the online wallet of an asset-exchange service; the company attributed it to an employee responsible for its infrastructure. By the company's account, access details that person passed on were then used by an outside party in two further thefts in April, bringing total losses to roughly $200,000, or about $230,000 in a later research summary. The company said no customer funds were lost, as it held no customer accounts, rebuilt its infrastructure and pursued civil and criminal cases against the former employee.",
+      "significance": "The losses began with a trusted insider, not an outside attacker, and the company's unusually open account became a reference case for insider risk.",
+      "sources": [
+        {
+          "label": "Company's own account of the thefts (April 2016)",
+          "url": "https://news.bitcoin.com/looting-fox-sabotage-shapeshift/",
+          "publisher": "Bitcoin.com News",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "315 BTC missing on 14 March, attribution to an employee, later April thefts, no customer funds lost, legal action, rebuild."
+        },
+        {
+          "label": "Research summary of the incident",
+          "url": "https://github.com/1712n/dn-institute/blob/main/content/research/cyberattacks/incidents/2016-03-14-ShapeShift.md",
+          "publisher": "DN Institute",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Three breaches between 14 March and 9 April 2016, about $230,000 lost in total, insider origin of the first theft."
+        }
+      ],
+      "confidence": "high",
+      "contested": "Total across the three thefts is 'nearly two-hundred thousand dollars' in the company's account and about $230,000 in the research summary. The attribution to an employee is the company's own account.",
+      "archive_discrepancy": "Archive loss claim (~$0.23M) matches the total for all three thefts, not the 14 March transfer of about 315 BTC alone.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    }
+  ]
+}

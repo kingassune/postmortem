@@ -1,0 +1,614 @@
+{
+ "schema": "postmortem-historical-narratives-v1",
+ "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+ "records": [
+  {
+   "id": "H-36fef881f7e9560d",
+   "original_row": 209,
+   "original_label": "Swaprum",
+   "date": "May 2023",
+   "archive_date": "2023-05-18",
+   "network": "Arbitrum",
+   "fingerprint": "36fef881f7e9560db466a343e541072a31a07391bcd0b9bcdb6cfe8ae4616fc0",
+   "original_svg_sha256": "cb7ec8e629808a3b27689e6a4566efbc54df1564d99475f83eb78ecbcf063a5a",
+   "name": "Swaprum liquidity withdrawal",
+   "type": "Operator withdrawal of user funds",
+   "summary": "A decentralised exchange on Arbitrum had roughly $3 million of customer liquidity removed after its reward contract was upgraded to a version that let the deploying account take users' staked positions. Security firms described the event as an apparent exit by the operators, not an outside attack. The funds were moved to Ethereum and through a mixing service, the project's social and code accounts were deleted, and its token lost nearly all of its value. The cited reports mention no recovery.",
+   "significance": "An audit of earlier code gave no protection once the operators could upgrade contracts on their own authority; unchecked upgrade rights were the real risk.",
+   "sources": [
+    {
+     "label": "News report (2023)",
+     "url": "https://cointelegraph.com/news/alleged-swaprum-rug-pull-swipes-three-million-in-customer-funds",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Alleged operator exit, about 1,628 ETH (roughly $2.95 million), deleted accounts, token collapse, audit preceding the upgrade."
+    },
+    {
+     "label": "Incident write-up (2023)",
+     "url": "https://rekt.news/swaprum-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $3 million taken after a reward-contract upgrade; funds bridged to Ethereum and mixed; audit did not cover the upgrade."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Cointelegraph cites a security firm's figure of about 1,628 ETH (roughly $2.95 million); rekt.news rounds to $3 million and counts 1,620 ETH sent to a mixer.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-fb153c572e304093",
+   "original_row": 210,
+   "original_label": "Orion Protocol",
+   "date": "February 2023",
+   "archive_date": "2023-02-02",
+   "network": "BNB Chain",
+   "fingerprint": "fb153c572e304093023b4f9694ef39135b6ed5b2515453173e81ec02df2e2104",
+   "original_svg_sha256": "2e418b7a599c0b42354784be052ed618a746848ae408576630a3a7dfbb309349",
+   "name": "Orion Protocol contract exploit",
+   "type": "Smart-contract security failure",
+   "summary": "An attacker drained about $3 million of assets held in the trading protocol's smart contracts on Ethereum and BNB Chain, using a reentrancy flaw. The team paused deposits and stated that no user lost funds because the assets taken belonged to the project itself, in an internal broker account. It attributed the weakness to third-party code libraries in one contract and said future contracts would be written in-house. Most proceeds were reported sent to a mixing service; no recovery is reported.",
+   "significance": "A weakness in borrowed library code, outside the core protocol, was enough to cost the project its own reserves on two chains.",
+   "sources": [
+    {
+     "label": "News report (2023)",
+     "url": "https://www.theblock.co/post/208394/decentralized-exchange-orion-protocol-hacked-for-3-million",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $3 million of project assets taken on Ethereum and BNB Chain via reentrancy; deposits paused; team statement that users lost nothing."
+    },
+    {
+     "label": "Incident write-up (2023)",
+     "url": "https://rekt.news/orion-protocol-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $3 million across both chains; loss confined to an internal broker account per the team; funds sent to a mixer."
+    }
+   ],
+   "confidence": "medium",
+   "contested": null,
+   "archive_discrepancy": "Sources describe losses on both Ethereum and BNB Chain; the archive lists BNB Chain only. The assets taken were the project's own, per its statement, not customer deposits.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-13d19809b19ac512",
+   "original_row": 211,
+   "original_label": "Fortress Protocol",
+   "date": "May 2022",
+   "archive_date": "2022-05-08",
+   "network": "BNB Chain",
+   "fingerprint": "13d19809b19ac512da6d110764caee75e2157ea62cb70937c8d9471afcb061bf",
+   "original_svg_sha256": "16ac48d314998ec4e65087de494e102e6a797ac375428c64d14c141613a1543e",
+   "name": "Fortress lending market drained",
+   "type": "Price-feed manipulation",
+   "summary": "A lending and stablecoin protocol on BNB Chain lost about $3 million, reported as 1,048 ETH and 400,000 DAI, when an attacker manipulated the price feed for its own token and used a governance proposal to have that token accepted as collateral. The team said it was devastated, asked users not to supply assets and disabled supply and borrowing in its app. The third-party data provider said a feed error may have contributed and issued a fix. The funds went to a mixing service and the token fell by more than 40 percent.",
+   "significance": "An openly writable price feed combined with low-turnout governance let a nearly worthless token be used as collateral to empty a lending market.",
+   "sources": [
+    {
+     "label": "News report (2022)",
+     "url": "https://therecord.media/defi-protocol-fortress-announces-3-million-hack/",
+     "publisher": "The Record",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $3 million (1,048.1 ETH and 400,000 DAI) taken; team statement; oracle and proposal cause; app features disabled; token fall."
+    },
+    {
+     "label": "Incident write-up (2022)",
+     "url": "https://rekt.news/fortress-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $3 million lost on 8 May 2022 through price-feed and governance weaknesses; interface paused; no compensation reported."
+    }
+   ],
+   "confidence": "medium",
+   "contested": null,
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-e374495036fac18a",
+   "original_row": 212,
+   "original_label": "Deus Finance (Mar 2022)",
+   "date": "March 2022",
+   "archive_date": "2022-03-15",
+   "network": "Fantom",
+   "fingerprint": "e374495036fac18aa5b1a497a17e70f256c4d3d416dd1408c026f3f5c70a3a9c",
+   "original_svg_sha256": "512bc6785d0c79aea2560edc9ebe50660cbcea2e8ca7eb54d866561929993980",
+   "name": "Deus Finance lending liquidations",
+   "type": "Price-feed manipulation",
+   "summary": "An attacker used borrowed funds to distort the price reference of a stablecoin lending contract in the Deus ecosystem, which made some users' positions appear insolvent and allowed them to be liquidated. The attacker's gain was about $3 million, and roughly 1,180 ETH was later reported sent to a mixing service. The project paused the lending contract, said its tokens were otherwise unaffected and promised to refund users who had been liquidated. Its token fell sharply before partly recovering.",
+   "significance": "Reading a collateral price from a single tradable pool meant borrowers could be liquidated by anyone able to move that pool for a moment.",
+   "sources": [
+    {
+     "label": "News report (2022)",
+     "url": "https://www.theblock.co/post/137817/deus-finance-dao-suffers-3-million-flash-loan-attack",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $3 million gained by manipulating a lending contract's price reference; users liquidated; contract paused; refund promised."
+    },
+    {
+     "label": "Incident write-up (2022)",
+     "url": "https://rekt.news/deus-dao-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Incident on Fantom dated 15 March 2022; roughly $3 million profit; reimbursement offered to affected users on conditions."
+    }
+   ],
+   "confidence": "medium",
+   "contested": null,
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-67e0200a33004ca2",
+   "original_row": 213,
+   "original_label": "Lucky Star Currency and FSL",
+   "date": "October 2023",
+   "archive_date": "2023-10-09",
+   "network": "BNB Chain",
+   "fingerprint": "67e0200a33004ca22f3df38a618389a77e35f8fe65d28d0527331a604b0a04a8",
+   "original_svg_sha256": "a6a210e4bec8dc3d0886546b188c46d8af9c00fe97162658697b7464921b91df",
+   "name": "Lucky Star Currency and FSL token withdrawals",
+   "type": "Operator withdrawal of user funds",
+   "summary": "Two unrelated token projects on BNB Chain were emptied by their own deploying accounts within about a day of each other. In the first, an astrology-themed digital-token project, about 3 million tokens were withdrawn from two project contracts through a privileged function and sold for roughly $1.1 million; a security firm classed it as an exit by the operators, while the team was reported to have called it a hack. In the second, a day-old token, pre-minted supply was sold for an estimated $1.68 million and the proceeds sent to a mixing service.",
+   "significance": "In both cases the loss came from powers the deployer held by design, so no flaw needed to be found; the privileged roles were the exposure.",
+   "sources": [
+    {
+     "label": "News report (2023)",
+     "url": "https://cointelegraph.com/news/astrology-nft-project-web3-lucky-star-currency-rugged-1m-certik",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "First project: deployer drained two contracts on 9 October 2023 and sold for about $1.1 million; classed as an exit scam by a security firm."
+    },
+    {
+     "label": "Security-firm weekly roundup (2023)",
+     "url": "https://halborn.com/blog/post/rug-pull-roundup-week-of-october-8-2023",
+     "publisher": "Halborn",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Both events: token amounts drained in the first, team's hack claim, and the second token's estimated $1.68 million proceeds."
+    },
+    {
+     "label": "Incident write-up (2023)",
+     "url": "https://rekt.news/LSC-FSL-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Combined figure of about $2.79 million for the two projects, with per-project amounts and timing."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "The first project's team reportedly described its incident as a hack; a security firm and the cited reports class it as an exit by the operators.",
+   "archive_discrepancy": "The archive's ~$2.79M is the combined total for two separate projects on consecutive days (about $1.1 million on 9 October and about $1.68 million on 10 October 2023), not a single event.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-034c1076a08091b3",
+   "original_row": 214,
+   "original_label": "Initia",
+   "date": "October 2026",
+   "archive_date": "2026-10-23",
+   "network": "Ethereum",
+   "fingerprint": "034c1076a08091b3221ef1e7bbcfb47dfeda93a6e460888f2d1bc124be17f3b6",
+   "original_svg_sha256": "b1ec00676e8bf18f9e3c49aaef41796518521bfd8d2335e0c04ae66d25a1e164",
+   "name": "Initia unbacked-balance bridge withdrawals",
+   "type": "Smart-contract security failure",
+   "summary": "A flaw in the execution layer of the Initia network let an attacker credit themselves with unbacked balances of bridged assets and withdraw real assets through bridges to Ethereum. Estimates put the amount taken at about $2.7 million, reported as roughly 1.4 million of a dollar stablecoin, 105 ETH and 1.08 million USDC. The team halted the main chain and its rollups the same day. The foundation later approved funding to restore full backing of the affected assets, and on 2 November the project said the network was operating again with backing restored.",
+   "significance": "A fault inside a chain's own virtual machine turned every outbound bridge into an exit for forged balances, and halting the chain was the only brake.",
+   "sources": [
+    {
+     "label": "Incident write-up (2026)",
+     "url": "https://rekt.news/initia-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Timing on 23 October 2026, about $2.73 million extracted to Ethereum, chain halt, foundation funding approval to restore backing."
+    },
+    {
+     "label": "News report (2026)",
+     "url": "https://forklog.com/en/hacker-steals-2-7-million-from-initia-blockchain/",
+     "publisher": "ForkLog",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.7 million taken via unbacked tokens bridged out; assets withdrawn; network and rollups suspended."
+    },
+    {
+     "label": "News report (2026)",
+     "url": "https://www.coingabbar.com/en/initia-network-recovery-bridges-exchange-transfers-back",
+     "publisher": "CoinGabbar",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Halt time on 23 October; project statement of 2 November that the chain is operating and backing is restored."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Estimates differ slightly: about $2.73 million (analytics figure cited by rekt.news and ForkLog), roughly $2.7 million (project) and $2.65 million (another analyst, cited by CoinGabbar). Restored backing is the project's own claim.",
+   "archive_discrepancy": "The fault and forged balances were on the Initia chain itself; the archive's Ethereum entry reflects only the payout side of the bridge withdrawals.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-44e637c7d85190d3",
+   "original_row": 215,
+   "original_label": "Solv",
+   "date": "March 2026",
+   "archive_date": "2026-03-05",
+   "network": "Ethereum",
+   "fingerprint": "44e637c7d85190d376a52d89ca75f2d208089bb02b7c4708ad2aaae3a97a958d",
+   "original_svg_sha256": "33927bffe93f72c0d9d548ea171b987cb389a4d90d11c35bdd45d87795254bf8",
+   "name": "Solv Protocol vault exploit",
+   "type": "Smart-contract security failure",
+   "summary": "A minting flaw in one of the protocol's bitcoin-yield vault contracts on Ethereum let an attacker inflate a small token balance and exchange it for about 38 units of the protocol's bitcoin-backed token, roughly $2.7 million at the time. The project called it a limited exploit affecting fewer than ten users, said it would cover the loss and that other vaults were unaffected, and offered a 10 percent reward for the return of funds. Later reporting said no funds were returned and the proceeds were moved through a mixing service.",
+   "significance": "One side contract, reported as unaudited and outside the bounty scope, was enough to create a loss the project had to absorb itself.",
+   "sources": [
+    {
+     "label": "News report (2026)",
+     "url": "https://www.theblock.co/post/392492/solv-protocol-says-exploit-drained-2-7-million-from-bitcoin-yield-vault",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Project statement: limited exploit, 38.0474 tokens (about $2.7 million), fewer than ten users, loss to be covered, 10 percent reward offered."
+    },
+    {
+     "label": "Incident write-up (2026)",
+     "url": "https://rekt.news/solv-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Dated 5 March 2026; about $2.73 million; contract reported unaudited; no return of funds; proceeds mixed."
+    }
+   ],
+   "confidence": "medium",
+   "contested": null,
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-16eded2553e07934",
+   "original_row": 216,
+   "original_label": "Aevo",
+   "date": "December 2025",
+   "archive_date": "2025-12-12",
+   "network": "Ethereum",
+   "fingerprint": "16eded2553e0793472a6283093738152de1dd0e2504836856fbcaf88cc4a2687",
+   "original_svg_sha256": "fc9a110c5ac10907dacc977daea187e49721200b7c8a82dea1e67dbec20a6f90",
+   "name": "Ribbon legacy vaults drained (Aevo)",
+   "type": "Configuration or operational error",
+   "summary": "Legacy options vaults from Ribbon Finance, maintained under the Aevo project, were drained of about $2.7 million on Ethereum on 12 December 2025. Reports traced the loss to a price-feed upgrade made six days earlier that left anyone able to set prices for newly added assets. The main Aevo exchange was not affected. The team stopped and decommissioned all the vaults and proposed withdrawals at a 19 percent reduction, with the project's own vault holdings forfeited to offset losses; later reporting says that plan was withdrawn and replaced.",
+   "significance": "A routine maintenance upgrade to products already wound down reopened them to loss, showing that legacy contracts still need the same care as live ones.",
+   "sources": [
+    {
+     "label": "News report (2025)",
+     "url": "https://www.theblock.co/post/382461",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.7 million drained on 12 December after a 6 December price-feed upgrade; vaults decommissioned; 19 percent reduction plan and claim window."
+    },
+    {
+     "label": "Incident write-up (2025)",
+     "url": "https://rekt.news/aevo-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.7 million from legacy vaults; exchange unaffected; initial compensation plan later replaced."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "The Block reports the first plan (withdrawals at a 19 percent reduction, claims to 12 June 2026); rekt.news reports that this plan was later withdrawn and replaced with one that protects only withdrawals already queued.",
+   "archive_discrepancy": "The archive label names Aevo; sources say the affected product was the legacy Ribbon vaults, and that Aevo's main exchange was not affected.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-c6a5a7bc31bbc9a7",
+   "original_row": 217,
+   "original_label": "OKX DEX",
+   "date": "December 2023",
+   "archive_date": "2023-12-12",
+   "network": "Ethereum",
+   "fingerprint": "c6a5a7bc31bbc9a7530189e718f7ed96789fa65c56c3a4a08079a95074e280c8",
+   "original_svg_sha256": "e52152e12a0e6a642be90f83ff584a7ae5b89a139549ce2f29e23717de04472b",
+   "name": "OKX DEX approval drain",
+   "type": "Key or credential compromise",
+   "summary": "On 12 December 2023 the administrator account of a contract used by the exchange's decentralised trading aggregator was used to upgrade it, after which tokens were taken from users who had previously granted it spending approval. Security firms put the total at about $2.7 million and suspected a leaked administrator key. The exchange said the contract was a deprecated one, that it had revoked its permissions and was working with agencies to trace the funds, and that affected users would be reimbursed.",
+   "significance": "A retired contract kept its upgrade key and its standing user approvals, so one credential was enough to reach wallets that had long stopped using it.",
+   "sources": [
+    {
+     "label": "News report (2023)",
+     "url": "https://www.theblock.co/post/267405/okx-dex-suffers-apparent-2-7-million-exploit-following-suspected-private-key-leak",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.7 million lost after a contract upgrade; suspected administrator key leak; exchange statement on deprecated contract and reimbursement."
+    },
+    {
+     "label": "News report (2023)",
+     "url": "https://cointelegraph.com/news/okx-dex-2-7-m-exploit-proxy-admin-contract-upgrade",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Timing on 12 December 2023, roughly $2.7 million per a security firm, and the exchange's pledge to bear users' losses."
+    },
+    {
+     "label": "Incident write-up (2023)",
+     "url": "https://rekt.news/okx-dex-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Early estimate of about $430,000 against a later traced total of $2.7 million; exchange's initial $370,000 reimbursement figure."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Early figures were far lower: about $430,000 (a security firm's first estimate) and about $370,000 (the exchange's initial reimbursement figure, per rekt.news), against about $2.7 million traced later by other firms. The key leak was a suspicion, not a confirmed finding.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-ef9a766c6a7a935e",
+   "original_row": 218,
+   "original_label": "Remitano",
+   "date": "September 2023",
+   "archive_date": "2023-09-14",
+   "network": "Ethereum",
+   "fingerprint": "ef9a766c6a7a935ee26f4d1e36cd7c19a14b84559c2d350be3aca217273c7891",
+   "original_svg_sha256": "0cd145f9870d000f4df8fa8551707e149f349d3dfa4b2a2df4b2425787ad2d82",
+   "name": "Remitano hot-wallet breach",
+   "type": "Exchange security breach",
+   "summary": "On 14 September 2023 about $2.7 million was withdrawn from the hot wallets of a peer-to-peer exchange to an address with no prior history. The exchange said a data breach at a third-party source had exposed sensitive information, that user funds were not affected, and that it expected to resume deposits and withdrawals within 48 hours. The stablecoin's issuer froze a large part of the proceeds, reported as about $1.4 million by one outlet and $1.9 million by another, sharply limiting what the attacker could use.",
+   "significance": "A rapid issuer freeze recovered most of the practical value, illustrating both the exposure of hot wallets and the centralised controls behind stablecoins.",
+   "sources": [
+    {
+     "label": "News report (2023)",
+     "url": "https://cointelegraph.com/news/remitano-exchange-allegedly-hacked-september-14",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.7 million drained on 14 September 2023; about $1.4 million frozen by the issuer; exchange statement on third-party data breach."
+    },
+    {
+     "label": "Incident write-up (2023)",
+     "url": "https://rekt.news/remitano-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.7 million from hot wallets on Ethereum and Tron; $1.9 million frozen; assets moved to cold storage."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Frozen amount differs: about $1.4 million (Cointelegraph) versus $1.9 million across two chains (rekt.news). Speculation about who was responsible appears in one source without official support and is omitted.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-240aeb9a8b2aabf6",
+   "original_row": 219,
+   "original_label": "Hyperbridge",
+   "date": "April 2026",
+   "archive_date": "2026-04-13",
+   "network": "Ethereum",
+   "fingerprint": "240aeb9a8b2aabf64ed8e1e480d3e7be140cf530dc1e5606cb16671029401109",
+   "original_svg_sha256": "19d1717e20fc010b151f7f75727f4624239fa2fbdecbbb43ebfdb6cc266d8ca6",
+   "name": "Hyperbridge token gateway exploit",
+   "type": "Bridge security failure",
+   "summary": "On 13 April 2026 a flaw in the bridge's proof verification allowed a forged cross-chain message to be accepted, giving an attacker control of the bridged version of a Polkadot token on Ethereum; about one billion unbacked tokens were created and sold into thin liquidity. The team first reported a loss of about $237,000, then revised it to about $2.5 million to include incentive pools on four networks. Native tokens on Polkadot were not affected. Bridging was paused, some funds were traced to an exchange, and the team said its own token would cover any shortfall.",
+   "significance": "The attacker's small profit understated the damage: the wider loss fell on liquidity pools and users, and took days to count.",
+   "sources": [
+    {
+     "label": "News report (2026)",
+     "url": "https://www.theblock.co/post/397773/polkadot-hyperbridge-exploit-losses-2-5-million-ten-times-initial-estimate",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Revision from about $237,000 to about $2.5 million; scope; bridging paused; funds traced to an exchange; shortfall plan."
+    },
+    {
+     "label": "Incident write-up (2026)",
+     "url": "https://rekt.news/hyperbridge-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Forged message and one billion bridged tokens on 13 April 2026; about $806,000 confirmed on-chain against the revised $2.5 million."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Three figures circulate: about $237,000 (attacker's profit from the minted tokens, the team's first figure), about $806,000 (on-chain total for two attacks, per rekt.news) and about $2.5 million (the team's revised total). An independent analysis cited by rekt.news attributes an earlier withdrawal to a separate actor.",
+   "archive_discrepancy": "The archive's ~$2.5M is the team's revised total across several networks; the Ethereum token-creation event it points to yielded only about $237,000 to the attacker.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-c2313c9fdb800f9c",
+   "original_row": 220,
+   "original_label": "TesseraDAO",
+   "date": "June 2026",
+   "archive_date": "2026-06-01",
+   "network": "BNB Chain",
+   "fingerprint": "c2313c9fdb800f9c66171f12e81f83e47a40c91129fce6c40bbc5e969e5cf134",
+   "original_svg_sha256": "9749c8dc8c61fcea06a2b65c49082e8c903784f056a6467e3887036400cb600e",
+   "name": "TesseraDAO administrator takeover",
+   "type": "Key or credential compromise",
+   "summary": "On 1 June 2026 an account holding the project's administrator authority on BNB Chain reassigned roles, took ownership and created about 99 million new tokens, which were sold for roughly $2.5 million in a dollar stablecoin. The token fell about 99 percent. The proceeds were moved to Ethereum and about 1,285 ETH was reported sent through a mixing service. The cited reports say the project gave no full public response, and it is not established whether the key was stolen or misused by an insider.",
+   "significance": "Authority over minting, trading and withdrawal rested with a single key, so whoever held it, outsider or insider, held the whole treasury.",
+   "sources": [
+    {
+     "label": "Incident write-up (2026)",
+     "url": "https://rekt.news/tesseradao-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Administrator takeover on 1 June 2026, about $2.49 million withdrawn, 99 percent token fall, no acknowledgement or compensation plan."
+    },
+    {
+     "label": "News report (2026)",
+     "url": "https://www.livebitcoinnews.com/2-5m-drained-from-tesseradao-after-ownership-takeover-attack/",
+     "publisher": "Live Bitcoin News",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About 99 million tokens created and sold for about $2.5 million; funds bridged and mixed; no full public response."
+    },
+    {
+     "label": "News brief (2026)",
+     "url": "https://phemex.com/news/article/tesseradao-hacked-99-million-tsr-tokens-minted-25-million-stolen-87815",
+     "publisher": "Phemex",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Unauthorised creation of 99 million tokens, about $2.5 million in stablecoin, 1,285.5 ETH sent to a mixer."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Loss is given as about $2.49 million (rekt.news), about $2.5 million and, in one cited report, about $2.4 million. Whether the administrator key was compromised or used by an insider is unknown; some reports raise the possibility of an operator exit.",
+   "archive_discrepancy": "The archive classes this as a key compromise; the sources do not establish whether the key was stolen or used by someone with legitimate access.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-25e5d9ea359be7fc",
+   "original_row": 221,
+   "original_label": "PancakeBunny (Jul 2021)",
+   "date": "July 2021",
+   "archive_date": "2021-07-16",
+   "network": "Polygon",
+   "fingerprint": "25e5d9ea359be7fc50358d18c2b6d429d27620fe665a99ba7ad0ea460e50ae55",
+   "original_svg_sha256": "6662a5d78a87add97137fd8f2bfd943485d18e75ea129142436448492c9be653",
+   "name": "PancakeBunny Polygon reward exploit",
+   "type": "Smart-contract security failure",
+   "summary": "On 16 July 2021 an attacker exploited the reward-minting logic of the yield aggregator's Polygon deployment, causing about 2.1 million reward tokens to be created and sold. After repaying a temporary loan the attacker kept roughly 1,280 ETH, about $2.4 million, and the token's price fell from about $10 to under $2. It followed a much larger exploit of the same project on another chain two months earlier. The team published a post-incident report, and a later account says it paid about $2.4 million in a token of its own as compensation.",
+   "significance": "The same class of reward-calculation flaw hit the project twice, and copies of its code elsewhere were struck within days.",
+   "sources": [
+    {
+     "label": "Incident write-up (2021)",
+     "url": "https://rekt.news/pancakebunny2-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Polygon exploit; 2.1 million reward tokens created; about 1,281.7 ETH (about $2.4 million) kept; price fall; related fork incident."
+    },
+    {
+     "label": "Explainer article (2021)",
+     "url": "https://coinmarketcap.com/academy/article/the-tragicomedy-of-pancakebunny",
+     "publisher": "CoinMarketCap Academy",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date of 16 July 2021, about $2.4 million kept, price fall below $2, and compensation of $2.4 million in project tokens."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "ETH kept by the attacker is given as about 1,281.7 (rekt.news) and 1,287.1 (CoinMarketCap Academy); both value it at about $2.4 million.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-8c3f442fc6d640a6",
+   "original_row": 222,
+   "original_label": "TempleDAO",
+   "date": "October 2022",
+   "archive_date": "2022-10-11",
+   "network": "Ethereum",
+   "fingerprint": "8c3f442fc6d640a6ff3ea0b12be64f1d4609ea94edd2966f42c01cd9bdcf04b5",
+   "original_svg_sha256": "98b8940145e2c368dd1926060e402212342290ed9f4218b6d01b1ca54c23e7a0",
+   "name": "TempleDAO staking vault exploit",
+   "type": "Smart-contract security failure",
+   "summary": "On 11 October 2022 an attacker drained a staking vault operated for the project by an affiliated product, taking liquidity tokens that were converted to about 1,830 ETH, roughly $2.3 million. Reports traced the loss to a migration function that did not check where staked funds were being moved from, a missing access-control check. The team said its core vaults shared no code with the affected contract and remained secure, and promised remediation for all affected users; the cited reports give no detail of how that was carried out.",
+   "significance": "A convenience function for migrating stakes lacked a basic caller check and sat unnoticed for more than 100 days before being used.",
+   "sources": [
+    {
+     "label": "News report (2022)",
+     "url": "https://www.theblock.co/amp/post/176299/hacker-steals-2-3-million-from-templedao",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About 1,830 ETH (roughly $2.3 million) taken on 11 October 2022; flawed migration function; core vaults unaffected; remediation promised."
+    },
+    {
+     "label": "Incident write-up (2022)",
+     "url": "https://rekt.news/templedao-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Loss of about $2.3 million in liquidity tokens; missing validation in stake migration; remediation pledge; funds unmoved at publication."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "The Block gives roughly $2.3 million; rekt.news gives $2.3 million in its header and about $2 million in its text.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-fe12c63b322d5272",
+   "original_row": 223,
+   "original_label": "SingularityNET",
+   "date": "September 2026",
+   "archive_date": "2026-09-19",
+   "network": "Ethereum",
+   "fingerprint": "fe12c63b322d52727c615f3342222138d1563400a9880cebb516a9a162ac69e2",
+   "original_svg_sha256": "77ace0811525caa9f2f4b5c6b80fb4c59da75afdbcabc841726dd3dcfa9b806e",
+   "name": "SingularityNET bridge and converter breach",
+   "type": "Key or credential compromise",
+   "summary": "On 19 September 2026 an attacker using valid signing authority drained about 8.7 million FET from an Ethereum-side conversion contract and, over the following hours, created large unbacked quantities of several partner tokens through the project's bridge infrastructure. One report says the project attributed this to unauthorised access to part of its cloud infrastructure. Analysts estimated the realised proceeds at about $2.3 million, far below early headline figures. Bridges and conversions were switched off and some token transfers paused; no compensation plan had been reported.",
+   "significance": "Converters that trusted a single authorising signature, with no transfer limits, turned one infrastructure breach into unbacked supply across several tokens.",
+   "sources": [
+    {
+     "label": "Incident write-up (2026)",
+     "url": "https://rekt.news/singularitynet-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About 8.72 million FET drained on 19 September 2026; roughly $2.29 million gross proceeds; project statement on cloud access; bridges deactivated."
+    },
+    {
+     "label": "News report (2026)",
+     "url": "https://forklog.com/en/analysts-link-fetch-ai-nunet-and-singularitynet-attacks-to-single-hacker/",
+     "publisher": "ForkLog",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Timeline of the withdrawal and unbacked token creation; about $2.25 million realised versus $16.77 million headline; bridge and conversion pauses."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Loss figures differ widely: about $16.77 million (a security firm's market valuation of the attacker's holdings) versus about $2.25 million (analytics estimate, ForkLog) or $2.29 million (rekt.news) actually realised. Sources also differ on whether the drained converter is described as the project's or its alliance partner's; the partner said its own contracts were unaffected.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-074ec9317d8336db",
+   "original_row": 224,
+   "original_label": "Aztec Connect",
+   "date": "June 2026",
+   "archive_date": "2026-06-14",
+   "network": "Ethereum",
+   "fingerprint": "074ec9317d8336db37e8c348fbdd7515573ff4088239c77ab429f522509aeeb1",
+   "original_svg_sha256": "f1d670fc1b635dfac513a4aed9394562c9c699039804f1946c69de11c44fcda9",
+   "name": "Aztec Connect deprecated contract drain",
+   "type": "Smart-contract security failure",
+   "summary": "On 14 June 2026 the contracts of a privacy rollup product that had been deprecated in March 2023 were drained of about $2.1 million to $2.2 million in ETH, DAI and other tokens on Ethereum. Analysts traced the loss to a mismatch between what the proof system verified and what the settlement logic processed, which allowed unbacked balances to be withdrawn. The developer said it held no administrator keys and could not pause or upgrade the contracts, and that the current network was unaffected. One report says a second party reused the flaw the next day for about $88,000.",
+   "significance": "Immutable contracts with no administrator could not be paused once a flaw surfaced, so funds left in a retired system stayed exposed years after shutdown.",
+   "sources": [
+    {
+     "label": "News report (2026)",
+     "url": "https://cointelegraph.com/news/aztec-connects-depreciated-smart-contract-exploited-for-2-million",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.1 million drained; verification and settlement mismatch; developer statement on no admin keys; deprecated since March 2023."
+    },
+    {
+     "label": "Incident write-up (2026)",
+     "url": "https://rekt.news/aztec-connect-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "First drain of about $2.19 million on 14 June 2026 and a second of about $88,000 on 15 June; no compensation plan reported."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Cointelegraph reports about $2.1 million; rekt.news reports about $2.19 million for the first drain plus about $88,000 from a second party the next day, about $2.28 million in total.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  }
+ ]
+}

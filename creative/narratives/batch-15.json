@@ -1,0 +1,646 @@
+{
+ "schema": "postmortem-historical-narratives-v1",
+ "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+ "records": [
+  {
+   "id": "H-ab5f6242fb073af1",
+   "original_row": 225,
+   "original_label": "Platypus Finance (Oct 2023)",
+   "date": "October 2023",
+   "archive_date": "2023-10-12",
+   "network": "Avalanche",
+   "fingerprint": "ab5f6242fb073af1bb3cd6e891bc93d247e748a69e599a3744ff070447acb20f",
+   "original_svg_sha256": "eb5d9189bb19c012d40d840fb31f8d0db5e8580222ebc60cf9fdf86707a1f76c",
+   "name": "Platypus Finance pool exploit (October 2023)",
+   "type": "Smart-contract security failure",
+   "summary": "A stablecoin and liquid-staking exchange on Avalanche was drained of about $2.2 million through flash-loan-assisted price manipulation of two of its pools, its third exploit of 2023. The project suspended all pools. Within days it said more than 90% of the assets had been returned and that it would not pursue legal action, leaving a reported net loss of roughly 18,000 AVAX.",
+   "significance": "Repeated exploits of one protocol in a single year show that audits completed before later code changes do not cover what is eventually deployed.",
+   "sources": [
+    {
+     "label": "The Block report (12 Oct 2023)",
+     "url": "https://www.theblock.co/post/256074/platypus-finance-exploit-avalanche",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, loss of over $2 million per a security firm, suspension of all pools, earlier February 2023 exploit."
+    },
+    {
+     "label": "Cointelegraph follow-up (17 Oct 2023)",
+     "url": "https://cointelegraph.com/news/platypus-finance-recovers-90-percent-assets-lost-exploit",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "$2.23 million drained in three attacks; over 90% returned; no legal action; net loss about 18,000 AVAX."
+    },
+    {
+     "label": "Rekt incident article (Oct 2023)",
+     "url": "https://rekt.news/platypus-rekt2",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.2 million loss, price-manipulation class, pools suspended, audits predating deployment."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Loss figures differ: \"over $2 million\" (The Block, citing a security firm), about $2.2 million (Rekt), $2.23 million (Cointelegraph). Rekt dates its article 13 Oct 2023; the news reports date the attack 12 Oct 2023.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-ab306cd2184d23b6",
+   "original_row": 226,
+   "original_label": "Aztec Bridge",
+   "date": "June 2026",
+   "archive_date": "2026-06-17",
+   "network": "Ethereum",
+   "fingerprint": "ab306cd2184d23b6ba3e151b10b3b9a0b81f211cc16f4f3b0c79f0b17a59c2b5",
+   "original_svg_sha256": "79230799abd026701ec73a836cb3f46a5fb052af9039f692a4c914abc84ada9f",
+   "name": "Aztec 2.0 legacy rollup contract drain",
+   "type": "Smart-contract security failure",
+   "summary": "A deprecated, immutable rollup contract from an early Aztec privacy payments product on Ethereum was emptied of about $2.2 million in ether, DAI and renBTC on 17 June 2026, with a small follow-up drain the next day. The developer company attributed it to a soundness flaw in the legacy proof system and said it held no admin keys and could not pause the contract. It said active products and the current network were unaffected and that it was working with an incident-response provider to block the funds at exchanges.",
+   "significance": "Funds left in retired, immutable contracts remain exposed indefinitely: once admin control is gone, nobody can pause or patch a flaw found years later.",
+   "sources": [
+    {
+     "label": "Aztec Labs incident report (June 2026)",
+     "url": "https://www.aztec-labs.com/blog/aztec-2-incident.html",
+     "publisher": "Aztec Labs",
+     "accessed": "2026-12-20",
+     "kind": "primary",
+     "supports": "Dates, deprecated rollup contract, about $2.2 million lost, soundness flaw, no impact on active products, work with responders."
+    },
+    {
+     "label": "The Block report (18 June 2026)",
+     "url": "https://www.theblock.co/post/405207/aztec-investigates-2-million-exploit-of-deprecated-payments-product",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.165 million estimate, assets taken, no admin keys, foundation statement, separate from the 14 June incident."
+    },
+    {
+     "label": "Rekt incident article (June 2026)",
+     "url": "https://rekt.news/aztec-bridge-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.2 million, immutable contract, no funds returned at publication, range of early estimates."
+    }
+   ],
+   "confidence": "high",
+   "contested": "Estimates range from about $2.15 million to $2.2 million (security-firm estimates quoted by The Block and Rekt versus the developer report). The developer report and The Block say the product was deprecated in 2022; Rekt says it was wound down and admin keys renounced in April 2024.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-2a65254b41b42f39",
+   "original_row": 227,
+   "original_label": "MobiusDAO",
+   "date": "May 2025",
+   "archive_date": "2025-05-11",
+   "network": "BNB Chain",
+   "fingerprint": "2a65254b41b42f39331a0bcc9f893518d6b106e80d9a476b8ca3816325f4a150",
+   "original_svg_sha256": "af2f843b65929dce73245e16c685d125a26773ea1523bc79cec12c9c39dc0de0",
+   "name": "Mobius token minting exploit",
+   "type": "Smart-contract security failure",
+   "summary": "A flaw in the minting logic of the Mobius token contracts on BNB Chain let an attacker create an enormous quantity of tokens for a negligible deposit on 11 May 2025 and sell them, draining about $2.15 million in stablecoins and collapsing the token price. Rekt reports that the project had no public audit or identifiable team and that the proceeds were moved through a mixing service.",
+   "significance": "A single arithmetic scaling mistake in unaudited, unpublished contract code was enough to erase the whole value of a token.",
+   "sources": [
+    {
+     "label": "Cointelegraph report (May 2025)",
+     "url": "https://cointelegraph.com/news/mobius-token-exploit-bnb-chain-2-1m-loss",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, BNB Chain token contracts affected, net loss of about $2.15 million, no project statement at publication."
+    },
+    {
+     "label": "Rekt incident article (May 2025)",
+     "url": "https://rekt.news/mobiusdao-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.15 million loss, scaling error in minting, token price collapse, project response, absence of audit."
+    }
+   ],
+   "confidence": "medium",
+   "contested": null,
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-2a7af282f777253a",
+   "original_row": 228,
+   "original_label": "ETHTrustFund",
+   "date": "July 2024",
+   "archive_date": "2024-07-20",
+   "network": "Base",
+   "fingerprint": "2a7af282f777253ae4aa43679ba79658a77c45502040ea14fcae4bb183f88091",
+   "original_svg_sha256": "d00427bbfa3e62f1d6e447fc6b1efe184763eae3ef6b8f11b8f0bf22155b5512",
+   "name": "ETHTrustFund treasury withdrawal",
+   "type": "Operator withdrawal of user funds",
+   "summary": "The treasury of a self-described rebasing DAO on Base was transferred to a new account on 20-21 July 2024, taking about $2 million to $2.1 million in tokens and ether. The funds were then bridged and sent through mixing services, and the project website, documentation and social accounts were taken down. Security researchers and news reporting characterised the event as an apparent exit scam by the project operator rather than an external attack.",
+   "significance": "Where one operator controls a treasury, holders depend entirely on that operator; no code flaw is needed for the funds to disappear.",
+   "sources": [
+    {
+     "label": "Cointelegraph report (July 2024)",
+     "url": "https://cointelegraph.com/news/ethtrustfund-dao-transfers-treasury-apparent-rug-pull",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Treasury moved on Base, about $2 million, mixers used, sites and accounts deleted, described as apparent rug pull."
+    },
+    {
+     "label": "Rekt incident article (July 2024)",
+     "url": "https://rekt.news/ethtrustfund-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Two transfers on 20-21 July totalling about $2.1 million, operator silence, site and docs removed."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Cointelegraph gives about $2 million; Rekt gives about $2.1 million across two transfers.",
+   "archive_discrepancy": "The archive class is \"other\"; sources describe an operator withdrawal of treasury funds (apparent exit scam), not an external exploit.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-f7c21600452939a8",
+   "original_row": 229,
+   "original_label": "Onyx Protocol (Nov 2023)",
+   "date": "November 2023",
+   "archive_date": "2023-11-01",
+   "network": "Ethereum",
+   "fingerprint": "f7c21600452939a81b599017ee24ee0dfd92aaaccd0a55d02819a7658a6ef635",
+   "original_svg_sha256": "f4890290f1f7cddf58d39f5492a532d5ffac59f9807b197482686db919b2ee1a",
+   "name": "Onyx Protocol empty-market exploit (2023)",
+   "type": "Smart-contract security failure",
+   "summary": "A lending protocol on Ethereum lost about $2.1 million when a newly added, empty lending market was used to exploit a known rounding weakness inherited from older forked lending code. Much of the proceeds was sent to a mixing service. In a forum post the project confirmed the exploit, said the DAO would sell treasury tokens to compensate affected users, and halted developer and DAO salaries.",
+   "significance": "A weakness already exploited at other forks of the same code was still live here, and a thinly attended governance vote opened the market that exposed it.",
+   "sources": [
+    {
+     "label": "Onyx community forum statement (2 Nov 2023)",
+     "url": "https://community.onyx.org/t/the-onyxprotocol-experienced-an-exploit/1125/5",
+     "publisher": "Onyx community forum",
+     "accessed": "2026-12-20",
+     "kind": "primary",
+     "supports": "Project confirms the exploit, plans treasury token sale to compensate users, salaries halted."
+    },
+    {
+     "label": "The Block report (1 Nov 2023)",
+     "url": "https://www.theblock.co/post/260348/attacker-drains-2-1-million-from-onyx-in-latest-defi-exploit",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "More than $2.1 million lost, rounding flaw from older forked code, funds sent to a mixer."
+    },
+    {
+     "label": "Rekt incident article (Nov 2023)",
+     "url": "https://rekt.news/onyx-protocol-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.1 million, empty new market, compensation plan, low-turnout governance vote, prior similar exploits."
+    }
+   ],
+   "confidence": "high",
+   "contested": "Rekt (dated 2 Nov 2023) places the exploit \"on Tuesday\", i.e. 31 Oct 2023; The Block reported it on 1 Nov 2023.",
+   "archive_discrepancy": "Minor: the archive date is 2023-11-01, while Rekt's wording implies 31 Oct 2023.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-2aec4fdb2a09ad42",
+   "original_row": 230,
+   "original_label": "Zunami Protocol",
+   "date": "August 2023",
+   "archive_date": "2023-08-13",
+   "network": "Ethereum",
+   "fingerprint": "2aec4fdb2a09ad4269a410f2c770737626fb62c54e0fa8ac25e8582d4b690cca",
+   "original_svg_sha256": "bbd5dfacafe0c5a90fbcc6a86bd8b81f1db2985718125b96f08d0c3fb882f650",
+   "name": "Zunami Protocol price manipulation",
+   "type": "Price-feed manipulation",
+   "summary": "On 13 August 2023 the pools of a yield aggregator's two synthetic assets on Curve were drained of about $2.1 million through flash-loan-assisted manipulation of a flawed price calculation. The two assets lost most of their value. The project confirmed the attack, told users not to buy the assets and said the underlying collateral was secure; the proceeds were sent to a mixing service.",
+   "significance": "A protocol that prices its own assets from balances an outsider can momentarily distort lets its token be emptied even when its collateral is untouched.",
+   "sources": [
+    {
+     "label": "Cointelegraph report (Aug 2023)",
+     "url": "https://cointelegraph.com/news/zunami-protocol-confirms-stablecoin-pools-attacked-in-exploit",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, pools affected, over $2.1 million estimate, price manipulation, project statement that collateral was secure."
+    },
+    {
+     "label": "Rekt incident article (Aug 2023)",
+     "url": "https://rekt.news/zunami-protocol-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.1 million, sharp loss of value of both assets, flawed price calculation, proceeds to a mixer."
+    }
+   ],
+   "confidence": "medium",
+   "contested": null,
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-8432c1c6613995ee",
+   "original_row": 231,
+   "original_label": "Gym Network",
+   "date": "June 2022",
+   "archive_date": "2022-06-08",
+   "network": "BNB Chain",
+   "fingerprint": "8432c1c6613995eeea8a3ae2cfeb9577913db6b7b35dbe26a8c56c02066096e6",
+   "original_svg_sha256": "29e48a82d5fb73f4a16582829a6275735bd4217c56e7a68d3400718a7c5a27d7",
+   "name": "Gym Network pool exploit",
+   "type": "Smart-contract security failure",
+   "summary": "A yield project on BNB Chain lost about $2.1 million on 8 June 2022 after a recently deployed pool contract failed to verify who was calling it, letting an attacker be credited with deposits that were never made. The stolen tokens were sold, driving the token price down sharply, and part of the proceeds went through a mixing service. The project said it had fixed the flaw and would use its treasury to support recovery.",
+   "significance": "The vulnerable code was added after the audits were finished, so the audit reports gave assurance about a version that was no longer running.",
+   "sources": [
+    {
+     "label": "web3isgoinggreat.com entry (June 2022)",
+     "url": "https://web3isgoinggreat.com/single/gym-network-exploited-for-2-1-million",
+     "publisher": "web3isgoinggreat.com",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, about $2.1 million, missing caller verification in a new contract, mixer use, treasury pledge."
+    },
+    {
+     "label": "Rekt incident article (June 2022)",
+     "url": "https://rekt.news/gymnet-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2.1 million, missing access control, token price fall, audits completed before the faulty code."
+    }
+   ],
+   "confidence": "medium",
+   "contested": null,
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-e0b0c2672b760bef",
+   "original_row": 232,
+   "original_label": "Revest Finance",
+   "date": "March 2022",
+   "archive_date": "2022-03-27",
+   "network": "Ethereum",
+   "fingerprint": "e0b0c2672b760bef4e2851e91c69c8c0ad135c6987bbf1f43f5846d89e691428",
+   "original_svg_sha256": "3786466d3fe00cb415b5f28703d9658d1af2b0273eda536cc7051e61d1bea9c7",
+   "name": "Revest Finance token vault exploit",
+   "type": "Smart-contract security failure",
+   "summary": "On 27 March 2022 about $2 million in tokens belonging to several projects was taken from the token vault of a protocol for locking assets on Ethereum, through a reentrancy flaw. The team halted transfers of its own token, preventing a further loss. It said it had no insurance and lacked the funds to reimburse victims, and later announced a fundraising plan with one affected project.",
+   "significance": "The losses fell on third-party projects that had locked tokens in the vault, and a single prior audit had not caught the flaw.",
+   "sources": [
+    {
+     "label": "The Record report (March 2022)",
+     "url": "https://therecord.media/2-million-stolen-from-defi-protocol-revest-finance-platform-unable-to-reimburse-victims",
+     "publisher": "The Record",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, token vault affected, about $2 million, missing reentrancy protection, inability to reimburse, later plan."
+    },
+    {
+     "label": "Rekt incident article (March 2022)",
+     "url": "https://rekt.news/revest-finance-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2 million across several project tokens, reentrancy, transfer halt averting further loss, audit gap."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "The article dates differ by a day (The Record: 27 March 2022; Rekt article dated 28 March). The lists of affected tokens differ slightly between the two.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-c2066e0dff1a8a04",
+   "original_row": 233,
+   "original_label": "New Gold Protocol",
+   "date": "September 2025",
+   "archive_date": "2025-09-17",
+   "network": "BNB Chain",
+   "fingerprint": "c2066e0dff1a8a042057387d7356ad7ced76ab90904baa1e0b5ecbc2434df8e1",
+   "original_svg_sha256": "9ad094bd5fcf63be777b59a6cb73e00f38a13fa0df2eb3e5ca3afb3acc9278fa",
+   "name": "New Gold Protocol price manipulation",
+   "type": "Price-feed manipulation",
+   "summary": "On 17 September 2025 the liquidity pool of a newly launched token on BNB Chain was drained of about $2 million through flash-loan-assisted manipulation of the price the token contract relied on. The token lost about 88% of its value within an hour and the proceeds were sent to a mixing service. Rekt reported that the project's public channels did not acknowledge the incident.",
+   "significance": "A token that reads its price from a single pool can be mispriced for the length of one transaction, which is long enough to empty it.",
+   "sources": [
+    {
+     "label": "The Block report (18 Sept 2025)",
+     "url": "https://www.theblock.co/post/371191/ngp-exploited-2-million",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, liquidity pool on BNB Chain, about $2 million, price oracle manipulation, 88% fall, mixer deposit."
+    },
+    {
+     "label": "Rekt incident article (Sept 2025)",
+     "url": "https://rekt.news/newgold-protocol-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2 million, flash-loan price manipulation, token fall, no acknowledgement from project channels."
+    }
+   ],
+   "confidence": "medium",
+   "contested": null,
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-725f0d65340c859e",
+   "original_row": 234,
+   "original_label": "Bedrock",
+   "date": "September 2024",
+   "archive_date": "2024-09-26",
+   "network": "Ethereum",
+   "fingerprint": "725f0d65340c859e0f64e72ca8260220c526c3e0ccde530004160809f6177940",
+   "original_svg_sha256": "b6167313700ba0fa6dad2cd6070934e42e491b3838f2be8e5849212364eec6b7",
+   "name": "Bedrock uniBTC minting flaw",
+   "type": "Smart-contract security failure",
+   "summary": "In late September 2024 a flaw in a recently upgraded, unaudited vault contract of a liquid restaking protocol let its bitcoin-pegged token be obtained for ether at a one-to-one rate. About $2 million was lost, mostly from decentralised-exchange liquidity pools, while the project said the underlying bitcoin reserves were unaffected. The project said the issue was handled, accepted responsibility and said a reimbursement plan and post-mortem were being prepared.",
+   "significance": "An unaudited upgrade to a token's minting path put every pool that trusted the token at risk, even though the reserves behind it were intact.",
+   "sources": [
+    {
+     "label": "Decrypt report (27 Sept 2024)",
+     "url": "https://decrypt.co/283440/staking-protocol-bug-let-users-swap-one-bitcoin-for-one-ethereum",
+     "publisher": "Decrypt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Time of exploit, about $2 million, mismatched rate after an upgrade, unaudited contract, promised compensation."
+    },
+    {
+     "label": "Cointelegraph report (27 Sept 2024)",
+     "url": "https://cointelegraph.com/news/liquid-restaking-protocol-bedrock-suffers-2-million-exploit",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2 million, losses mainly in exchange liquidity pools, reserves unaffected, reimbursement plan pending."
+    },
+    {
+     "label": "Rekt incident article (Sept 2024)",
+     "url": "https://rekt.news/bedrock-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2 million, vault contracts on several chains, unaudited upgrade, delay before contracts were paused."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Dates differ: Decrypt places the exploit on 26 Sept 2024 (evening UTC); Cointelegraph reports it under 27 Sept (the announcement date); Rekt ties it to a vault deployed on 25 Sept. Rekt also cites a $1.8 million liquidity shortfall alongside the roughly $2 million figure.",
+   "archive_discrepancy": "The archive lists the network as Ethereum; Rekt reports the vulnerable vault contracts were deployed on eight chains including Ethereum.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-e8b0af9a2c7a3482",
+   "original_row": 235,
+   "original_label": "Grand Base",
+   "date": "April 2024",
+   "archive_date": "2024-04-15",
+   "network": "Base",
+   "fingerprint": "e8b0af9a2c7a3482958792d620328aa780097788fc18e1b7e1328a4a459132d0",
+   "original_svg_sha256": "2ebd3a1b7d53d5c716babf72d89de2f1f0abcbc429e4bc45f8cab79ae7139819",
+   "name": "Grand Base deployer key compromise",
+   "type": "Key or credential compromise",
+   "summary": "On 15 April 2024 an attacker gained control of the deployer account of a real-world-asset tokenisation project on Base, minted a large quantity of its token without authorisation and sold it into the liquidity pools. Estimates of the loss range from about $1.7 million to about $2 million, and the token lost roughly 99% of its value. The team told users to stop interacting with the contract and said it was working with exchanges to freeze the funds.",
+   "significance": "When one private key can mint a token without limit, the security of every holder rests on the security of one device.",
+   "sources": [
+    {
+     "label": "Cointelegraph report (April 2024)",
+     "url": "https://cointelegraph.com/news/base-asset-tokenization-protocol-compromised",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, compromised private key, about $1.7 million per a security firm, unauthorised minting, 99% fall, team warnings."
+    },
+    {
+     "label": "Rekt incident article (April 2024)",
+     "url": "https://rekt.news/grand-base",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2 million, deployer key compromise, tokens minted beyond the stated cap, team response."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Loss estimates differ: about $1.7 million (security-firm figure quoted by Cointelegraph) versus about $2 million (Rekt).",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-bc08860cd0a08289",
+   "original_row": 236,
+   "original_label": "MEV Bot (Nov 2023)",
+   "date": "November 2023",
+   "archive_date": "2023-11-07",
+   "network": "Ethereum",
+   "fingerprint": "bc08860cd0a08289c41033bdc84b2bb2b0c54a51ceae59620ed9904384287a38",
+   "original_svg_sha256": "25d6335163dcc60a0682cb5dd955f25d6f16a253c88a0962c3a13d9c58c8936f",
+   "name": "Trading bot exploit (November 2023)",
+   "type": "Smart-contract security failure",
+   "summary": "An automated trading bot contract on Ethereum lost about $2 million on 7 November 2023. One of its functions could be called by anyone, and an attacker used a large flash loan to distort a Curve pool price and force the bot to trade at that price. The affected party was a private bot operator rather than a public protocol, and no recovery was reported in the sources reviewed.",
+   "significance": "Automated trading contracts that hold funds are targets too: one unprotected function cost the operator the bot's working capital.",
+   "sources": [
+    {
+     "label": "web3isgoinggreat.com entry (Nov 2023)",
+     "url": "https://www.web3isgoinggreat.com/single/mev-bot-0x05f01-exploit",
+     "publisher": "web3isgoinggreat.com",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, bot affected, 1,047 ETH (about $1.975 million) lost, publicly callable function, flash-loan price distortion."
+    },
+    {
+     "label": "Curve community newsletter (8 Nov 2023)",
+     "url": "https://curve.substack.com/p/november-8-2023-bot-on-bot-violence",
+     "publisher": "Curve newsletter (Substack)",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2 million moved from one bot to another, legacy pool price distortion, one-off fee income to the pool."
+    },
+    {
+     "label": "Rekt incident article (Nov 2023)",
+     "url": "https://rekt.news/ripmevbot2",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2 million per a security firm, missing access control on a public function, flash loan size."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Figures differ slightly: 1,047 ETH or about $1.975 million (web3isgoinggreat.com) versus about $2 million (Rekt, Curve newsletter).",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-138daa4cbeaa3db4",
+   "original_row": 237,
+   "original_label": "Dexible",
+   "date": "February 2023",
+   "archive_date": "2023-02-17",
+   "network": "Ethereum",
+   "fingerprint": "138daa4cbeaa3db42eefcec26e234fc2c89a4aa17d6b1870fc460b2856fd11a6",
+   "original_svg_sha256": "2d2705e9331bd9ea11d961cb965c38f53abdf424a7a0336b999a7b66ec1a9b75",
+   "name": "Dexible approval exploit",
+   "type": "Smart-contract security failure",
+   "summary": "On 17 February 2023 a flaw in the contracts of a decentralised-exchange aggregator let an attacker move tokens out of wallets that had previously approved the application, on Ethereum and Arbitrum. About $2 million was taken from fewer than twenty addresses, most of it from one investment firm. The team paused the contracts, urged users to revoke approvals and published a post-mortem the same day; the contracts had not been formally audited.",
+   "significance": "Standing token approvals turn a flaw in one application into a direct loss from users' own wallets, long after they last used it.",
+   "sources": [
+    {
+     "label": "CoinDesk report (17 Feb 2023)",
+     "url": "https://www.coindesk.com/tech/2023/02/17/blocktower-capital-loses-15m-in-defi-market-aggregator-dexible-exploit-blockchain-data/",
+     "publisher": "CoinDesk",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, wallets with approvals affected, about $2 million total, largest single loss about $1.5 million, contracts paused."
+    },
+    {
+     "label": "Cointelegraph report (Feb 2023)",
+     "url": "https://cointelegraph.com/news/dexibleapp-aggregator-hacked-for-2m-via-selfswap-function",
+     "publisher": "Cointelegraph",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Loss of about $2.05 million from 17 addresses, missing allowlist, same-day post-mortem, revoke advice."
+    },
+    {
+     "label": "Rekt incident article (Feb 2023)",
+     "url": "https://rekt.news/dexible-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2 million split between Ethereum and Arbitrum, unaudited contracts, delayed announcement."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Affected address counts differ: 17 (4 on Ethereum, 13 on Arbitrum) per Cointelegraph; 18 (5 and 13) per CoinDesk. The largest single loss is given as about $1.5 million (CoinDesk) or $1.4 million (Rekt).",
+   "archive_discrepancy": "The archive lists the network as Ethereum; sources report losses on both Ethereum (about $1.5 million) and Arbitrum (about $450,000).",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-dfb5b6f7698121ad",
+   "original_row": 238,
+   "original_label": "MM Finance",
+   "date": "May 2022",
+   "archive_date": "2022-05-04",
+   "network": "Cronos",
+   "fingerprint": "dfb5b6f7698121adc9510d69687f9536c1abe320287e6b053e384956cd7be0da",
+   "original_svg_sha256": "cc072284c079465a78db163c7ab6e5cbbea05cf597f976dfe8681f5c7346697a",
+   "name": "MM Finance website front-end compromise",
+   "type": "Website front-end compromise",
+   "summary": "For about three hours on 4 May 2022 the website of the largest decentralised exchange on Cronos served a tampered contract address, so that users who swapped or changed liquidity sent their output funds to an attacker. More than $2 million was lost. The project attributed it to a weakness in its domain name configuration, set up a compensation pool funded from the team's share of trading fees and said it would have its hosting set-up reviewed.",
+   "significance": "The contracts were never breached: the weak point was the website that told users which contract to call.",
+   "sources": [
+    {
+     "label": "The Record report (6 May 2022)",
+     "url": "https://therecord.media/more-than-2-million-stolen-from-defi-platform-mm-finance/",
+     "publisher": "The Record",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "More than $2 million, malicious address injected into the front end, 45-day compensation pool, review of hosting."
+    },
+    {
+     "label": "CoinDesk report (5 May 2022)",
+     "url": "https://www.coindesk.com/tech/2022/05/05/decentralized-exchange-mmfinance-suffers-2m-exploit/",
+     "publisher": "CoinDesk",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Front-end attack on the Cronos exchange, more than $2 million, project blames a domain name weakness, reimbursement pledge."
+    },
+    {
+     "label": "Rekt incident article (May 2022)",
+     "url": "https://rekt.news/madmeerkat-finance-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Start time and three-hour duration, over 600 transactions rerouted, compensation from team trading fees."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "The project described the cause as a domain name hijack; Rekt notes that how the attacker gained access to the hosted files was unclear.",
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-0b062361e16a2ea0",
+   "original_row": 239,
+   "original_label": "DODO",
+   "date": "March 2021",
+   "archive_date": "2021-03-08",
+   "network": "Ethereum",
+   "fingerprint": "0b062361e16a2ea0942cc1b4462b6584208c8c864609ff73aaa640aaa2d92428",
+   "original_svg_sha256": "ebef258330fad74e2ca3ac2d3a257d88e23ce8e98d27f4c950c270858c0d8b4c",
+   "name": "DODO crowdpool exploit",
+   "type": "Smart-contract security failure",
+   "summary": "In March 2021 several crowdfunding pools of a decentralised exchange on Ethereum were drained of about $3.8 million because a contract set-up routine could be run more than once. Two separate actors were involved. One contacted the team and offered to return funds, and about $1.9 million was reported as recovered for return to the affected projects; the remainder, roughly $2 million, was held by a second actor the team was still trying to reach.",
+   "significance": "Not everyone who takes funds through a flaw keeps them: half of this loss came back, and the half that did not sat with an automated front-runner.",
+   "sources": [
+    {
+     "label": "The Block report (9 March 2021)",
+     "url": "https://www.theblock.co/post/97734/dodo-dex-exploit-bug-attack",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Crowdpool contracts affected, $3.8 million drained, about $1.89 million recovered for return, trading unaffected."
+    },
+    {
+     "label": "Rekt incident article (March 2021)",
+     "url": "https://rekt.news/au-dodo-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Pools affected, repeatable initialisation, two actors, about $1.88 million expected back, remainder unreturned."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "The amount returned is given as about $1.89 million (The Block) and $1.88 million (Rekt). Rekt dates the incident 9 March 2021; the archive uses 8 March.",
+   "archive_discrepancy": "The archive loss claim is about $2M; sources report about $3.8 million drained in total, of which about $1.9 million was recovered, so roughly $2 million is the unreturned portion.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-e1f375a47172b561",
+   "original_row": 240,
+   "original_label": "Akropolis",
+   "date": "November 2020",
+   "archive_date": "2020-11-12",
+   "network": "Ethereum",
+   "fingerprint": "e1f375a47172b5612d96496a4599247049f07c9a7d518929fbe296b0c281e04d",
+   "original_svg_sha256": "b920bc90bffa56aa7b8e95f78d5c1e9f99b54bf2445e0ea6eb60d23a80281d8e",
+   "name": "Akropolis savings pool exploit",
+   "type": "Smart-contract security failure",
+   "summary": "On 12 November 2020 about $2 million in DAI was drained from two stablecoin savings pools of a yield protocol on Ethereum through a reentrancy flaw, funded by a flash loan. The project paused its stablecoin pools, notified exchanges and said its other pools were unaffected. It stated that two earlier audits had not identified the weakness and that it was exploring ways to reimburse affected users.",
+   "significance": "An early flash-loan-era case showing that a deposit routine accepting arbitrary tokens can be re-entered, and that two audits may still miss it.",
+   "sources": [
+    {
+     "label": "The Block report (12 Nov 2020)",
+     "url": "https://www.theblock.co/post/84490/defi-project-akropolis-exploited-for-over-2-million",
+     "publisher": "The Block",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Date, two savings pools affected, about $2 million in DAI, reentrancy with flash loan, pools paused."
+    },
+    {
+     "label": "Decrypt report (13 Nov 2020)",
+     "url": "https://decrypt.co/48081/defi-platform-akropolis-admits-to-being-hacked-for-2-million",
+     "publisher": "Decrypt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "Roughly 2 million DAI lost, project statement, audits did not identify the weakness, reimbursement being explored."
+    },
+    {
+     "label": "Rekt incident article (Nov 2020)",
+     "url": "https://rekt.news/akropolis-rekt",
+     "publisher": "Rekt",
+     "accessed": "2026-12-20",
+     "kind": "independent",
+     "supports": "About $2 million in DAI, reentrancy combined with flash loans, prior audits by two firms."
+    }
+   ],
+   "confidence": "medium",
+   "contested": null,
+   "archive_discrepancy": null,
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  }
+ ]
+}

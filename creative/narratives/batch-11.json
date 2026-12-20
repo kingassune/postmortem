@@ -1,0 +1,694 @@
+{
+  "schema": "postmortem-historical-narratives-v1",
+  "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+  "records": [
+    {
+      "id": "H-26a83db7e28838dd",
+      "original_row": 161,
+      "original_label": "Abracadabra (January 2024)",
+      "date": "January 2024",
+      "archive_date": "2024-01-30",
+      "network": "Ethereum",
+      "fingerprint": "26a83db7e28838dd9fee6fb7314ae58dcc6aee9a20bf224c386ff5e80f7e4cf2",
+      "original_svg_sha256": "aa5f4892cbe1a33e61c2fed4474f2fdf0476804efe759ad20ead3f7552688852",
+      "name": "Abracadabra lending markets exploit",
+      "type": "Smart-contract security failure",
+      "summary": "On 30 January 2024 an attacker drained about $6.5 million from certain lending markets of the Abracadabra protocol on Ethereum; press reports cite figures between about $6.4 million and $6.49 million. Security firms attributed the loss to a rounding flaw in the borrowing logic. The protocol's stablecoin briefly lost its dollar peg, falling to roughly $0.77 before partly recovering, and the project said its treasury would buy back and burn the stablecoin.",
+      "significance": "A small arithmetic flaw in lending logic was enough to drain funds and shake confidence in a stablecoin that depended on those markets.",
+      "sources": [
+        {
+          "label": "Rekt incident article (January 2024)",
+          "url": "https://rekt.news/abra-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about $6.5M loss on Ethereum, rounding flaw, depeg and the treasury buyback statement."
+        },
+        {
+          "label": "Cointelegraph news report (30 January 2024)",
+          "url": "https://cointelegraph.com/news/abracadabra-s-6-49m-loss-leads-to-mim-stablecoin-destabilization",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of $6.49M, affected Ethereum lending markets, fall to $0.77 and the buyback-and-burn plan."
+        },
+        {
+          "label": "The Block news report (30 January 2024)",
+          "url": "https://www.theblock.co/post/275072/abracadabra-finance-drained-of-estimated-6-4-million-in-apparent-security-attack",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Security-firm estimate of over $6.4M and the project's acknowledgement of the exploit."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Loss figures differ slightly: about $6.5M (Rekt), $6.49M (Cointelegraph), over $6.4M (The Block). The low point of the stablecoin is given as $0.77 by one report and below $0.70 by another.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-b1141785b7b94eb3",
+      "original_row": 162,
+      "original_label": "Deus DAO (May 2023)",
+      "date": "May 2023",
+      "archive_date": "2023-05-05",
+      "network": "Arbitrum",
+      "fingerprint": "b1141785b7b94eb37c39c37f0272744c6e79ca1517529fec3f4af59d4c3c37ef",
+      "original_svg_sha256": "9440cafb1fef08f28cee09cfd146dc64553a2e7868d57b498ab68f52bf7dcf08",
+      "name": "Deus DAO stablecoin exploit",
+      "type": "Smart-contract security failure",
+      "summary": "In early May 2023 a flaw introduced by an upgrade to the token contract of the Deus stablecoin let attackers take holders' funds on Arbitrum, BNB Chain and Ethereum. Reports put the loss at about $6.5 million, most of it on Arbitrum, and the stablecoin lost most of its dollar value. The project paused its contracts and said it would prepare a recovery and redemption plan; some funds taken by third parties acting defensively were returned to a recovery wallet.",
+      "significance": "An error in a routine contract upgrade exposed every holder at once, showing how upgrades can introduce risks that the original code did not have.",
+      "sources": [
+        {
+          "label": "Rekt incident article (May 2023)",
+          "url": "https://rekt.news/deus-dao-r3kt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $6.5M total across three chains, faulty upgrade, depeg, partial returns to a recovery wallet."
+        },
+        {
+          "label": "Cointelegraph news report (6 May 2023)",
+          "url": "https://cointelegraph.com/news/deus-finance-loses-6m-following-stablecoin-hack",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Incident on 5 May 2023, loss of over $6M, contracts paused, planned recovery and redemption plan."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Rekt gives about $6.5M; Cointelegraph says over $6M. Rekt reports over $600,000 returned at the time of writing; the final recovered amount was not confirmed in the pages read.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-c523c6307b025ebd",
+      "original_row": 163,
+      "original_label": "Lodestar Finance",
+      "date": "December 2022",
+      "archive_date": "2022-12-10",
+      "network": "Arbitrum",
+      "fingerprint": "c523c6307b025ebd9aef155ba792d1ba18d5d83f97c7a846f267d3d9a3004e8c",
+      "original_svg_sha256": "0f8e493ab3e8e34b2937bcfcf7a121b81cf4219bf45e01e7c267e546ca76847f",
+      "name": "Lodestar Finance price-feed exploit",
+      "type": "Price-feed manipulation",
+      "summary": "On 10 December 2022 the lending protocol Lodestar Finance on Arbitrum was drained after an attacker manipulated the valuation of one collateral asset and borrowed against the inflated value. Reports put the loss at about $6.5 million. The project said deposits had been drained, set interest rates to zero, and stated that about $2.4 million of the collateral was recoverable while it sought to negotiate with the attacker.",
+      "significance": "Pricing one collateral asset by a ratio that anyone could move left an entire lending market exposed to a single manipulation.",
+      "sources": [
+        {
+          "label": "Rekt incident article (December 2022)",
+          "url": "https://rekt.news/lodestar-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about $6.5M loss, manipulated collateral valuation and the project's appeal to the attacker."
+        },
+        {
+          "label": "The Block news report (11 December 2022)",
+          "url": "https://www.theblock.co/post/193910/lodestar-finance-exploited",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $6.5M loss, project statement that deposits were drained, about $2.4M recoverable."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Both pages read give about $6.5M; search results indicated that other firms published figures from about $5.8M to $6.9M, which were not read in full.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-9f3712672be7a120",
+      "original_row": 164,
+      "original_label": "Seneca Protocol",
+      "date": "February 2024",
+      "archive_date": "2024-02-28",
+      "network": "Ethereum",
+      "fingerprint": "9f3712672be7a120757d42fbe15ceefe9578914946bacbd0f3531e7fb7305576",
+      "original_svg_sha256": "adc1d6478eff2aceca837b91a6320bbe21a549f807b9ff994825c39078ee7496",
+      "name": "Seneca Protocol approval exploit",
+      "type": "Smart-contract security failure",
+      "summary": "On 28 February 2024 a flaw in the contracts of the stablecoin project Seneca allowed an attacker to move tokens out of the wallets of users who had granted the contracts spending approval, on Ethereum and Arbitrum. Reports put the loss at about $6.4 million, or over 1,900 ether. The project offered a 20 percent reward for the return of funds, and within a day about 1,537 ether, roughly $5.3 million, was returned while about 300 ether was kept.",
+      "significance": "Standing token approvals meant that a flaw in a project's contract reached directly into users' own wallets, not only into pooled deposits.",
+      "sources": [
+        {
+          "label": "Rekt incident article (February 2024)",
+          "url": "https://rekt.news/seneca-protocol-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about $6.4M loss, approval-related flaw, roughly 80 percent returned and the reward offer."
+        },
+        {
+          "label": "Cointelegraph news report (29 February 2024)",
+          "url": "https://cointelegraph.com/news/seneca-hacker-returns-stolen-funds-exploit",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Over 1,900 ether (about $6.4M) taken, about 1,537 ether returned, 300 ether kept as the reward."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Cointelegraph notes an initial estimate of about $3M that was later revised to about $6.4M.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-cdc0b6dfacbefe4a",
+      "original_row": 165,
+      "original_label": "Duelbits (September 2026)",
+      "date": "September 2026",
+      "archive_date": "2026-09-24",
+      "network": "Ethereum",
+      "fingerprint": "cdc0b6dfacbefe4aef640be1538c9081bbf401ca9ad9784e1b0cfc044523182d",
+      "original_svg_sha256": "efee12998e805d54234f7f8a9f29c50ae5fd85e60caaad200ada85807888082f",
+      "name": "Duelbits hot-wallet breach (2026)",
+      "type": "Exchange security breach",
+      "summary": "On 24 September 2026 the operational wallets of the online crypto casino Duelbits were drained on several networks, including Ethereum, BNB Chain, Tron and Bitcoin. A co-founder described the loss as roughly $7 million, while one on-chain tally found about $6.1 million. The site went offline, the company said user funds were safe, and it reopened on 27 September after refilling its wallets. Security firms suspected a key compromise, but no confirmed cause had been published in the reports read.",
+      "significance": "A second hot-wallet loss at the same operator, without a published cause, shows how custodial platforms can restore service faster than they restore transparency.",
+      "sources": [
+        {
+          "label": "CoinDesk news report (24 September 2026)",
+          "url": "https://www.coindesk.com/business/2026/09/24/crypto-casino-duelbits-goes-offline-after-usd7m-hot-wallet-hack",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Roughly $7M drained from hot wallets, site offline, company statement that user funds are safe."
+        },
+        {
+          "label": "ForkLog news report (27 September 2026)",
+          "url": "https://forklog.com/en/crypto-casino-duelbits-resumes-operations-after-7m-hack/",
+          "publisher": "ForkLog",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Reopening on 27 September 2026, about $7M confirmed loss, no root-cause report published."
+        },
+        {
+          "label": "Rekt incident article (2026)",
+          "url": "https://rekt.news/duelbits-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Traced total of about $6.07M across five networks, unconfirmed cause, earlier 2024 breach."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Amounts differ: the co-founder said roughly $7M (CoinDesk, ForkLog); Rekt traced about $6.07M; early security-firm estimates were $4.2M to $4.9M. Rekt also lists Solana among the affected networks; CoinDesk and ForkLog do not.",
+      "archive_discrepancy": "The archive's loss claim (about $6.1M) follows one on-chain tally; the company's own figure was roughly $7M. The archive class 'key compromise' is a suspicion by security firms, not a confirmed cause.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-0db528c44f23fc7f",
+      "original_row": 166,
+      "original_label": "Summer Finance",
+      "date": "July 2026",
+      "archive_date": "2026-07-06",
+      "network": "Ethereum",
+      "fingerprint": "0db528c44f23fc7fa4544684a2fab81096450a14aae8bc89f42cd0592d43da12",
+      "original_svg_sha256": "afb888558fb3fdbded047bf3ec7e867ee61e1949eb53e44dacfe9422cfe751af",
+      "name": "Summer.fi vault exploit",
+      "type": "Smart-contract security failure",
+      "summary": "On 6 July 2026 an attacker drained about $6.04 million from two stablecoin vaults of the Lazy Summer Protocol, operated under the Summer.fi name, by manipulating the vaults' reported asset value in a single transaction. According to press accounts of the project's post-incident report, the cause was an incompletely retired component that still counted toward the share price, not a stolen key. All vaults were paused, and the team later announced it would cease operations, leaving compensation to governance.",
+      "significance": "An asset left half-removed from a vault's accounting became the opening, showing that unfinished decommissioning is itself a security risk.",
+      "sources": [
+        {
+          "label": "Rekt incident article (July 2026)",
+          "url": "https://rekt.news/summer-finance-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about $6.04M loss across two vaults, incomplete offboarding, pause and open reimbursement question."
+        },
+        {
+          "label": "AMBCrypto news report (7 July 2026)",
+          "url": "https://ambcrypto.com/summer-fi-reveals-months-long-preparation-behind-6m-defi-exploit/",
+          "publisher": "AMBCrypto",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Summary of the project's post-mortem: about $6.04M, two vaults, cause described as incomplete offboarding."
+        },
+        {
+          "label": "ForkLog news report (16 July 2026)",
+          "url": "https://forklog.com/en/news/summer-fi-to-shut-down-interface-following-6-million-hack",
+          "publisher": "ForkLog",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Team's announcement that it would cease operations, with the interface available until 31 August."
+        },
+        {
+          "label": "The Block news report (6 July 2026)",
+          "url": "https://www.theblock.co/post/407198/summer-finance-exploited",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Initial report of an about $6M exploit of the protocol's vaults on 6 July 2026."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": "The archive classes this as oracle manipulation; the sources describe manipulation of the vault's own asset accounting through an incompletely retired component. Date and amount agree.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-4227bca8ed4b8915",
+      "original_row": 167,
+      "original_label": "Audius Governance",
+      "date": "July 2022",
+      "archive_date": "2022-07-23",
+      "network": "Ethereum",
+      "fingerprint": "4227bca8ed4b8915c7eec0e14ad3748a88c4371d4176e716e8007249b9980dc9",
+      "original_svg_sha256": "c3ebfeab92e383ba7fdea943ef4a647522113d833e695f202e335418cc0ed871",
+      "name": "Audius governance takeover",
+      "type": "Governance failure",
+      "summary": "On 23 July 2022 a flaw in the initialisation of the governance contracts of the music-streaming project Audius let an attacker take control of governance and transfer about 18.5 million of the project's tokens out of its community treasury. The tokens were valued at more than $6 million but were sold for about $1.1 million because of the size of the sale. The team regained control, patched and redeployed the contracts, and said recovery options would be discussed through governance.",
+      "significance": "The contracts had been audited twice, yet an overlooked interaction in upgradeable contract storage allowed governance itself to be seized.",
+      "sources": [
+        {
+          "label": "Audius post-mortem (24 July 2022)",
+          "url": "https://blog.audius.co/posts/audius-governance-takeover-post-mortem-7-23-22",
+          "publisher": "Audius",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Date, cause, about 18.56 million tokens moved from the community treasury, remediation steps."
+        },
+        {
+          "label": "The Block news report (24 July 2022)",
+          "url": "https://www.theblock.co/post/159308/hacker-pockets-1-1-million-after-stealing-from-music-streaming-protocol-audius",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Tokens valued at more than $6M and sold for about 705 ether, roughly $1.1M."
+        },
+        {
+          "label": "Rekt incident article (July 2022)",
+          "url": "https://rekt.news/audius-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Treasury loss rather than user funds, sale for about $1M, two prior audits."
+        }
+      ],
+      "confidence": "high",
+      "contested": "Sale proceeds are given as about $1.1M (705 ether, The Block) and about $1M (704 ether, Rekt).",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-28a9b62fbfc375eb",
+      "original_row": 168,
+      "original_label": "DeltaPrime (September 2024)",
+      "date": "September 2024",
+      "archive_date": "2024-09-16",
+      "network": "Arbitrum",
+      "fingerprint": "28a9b62fbfc375ebb3f5321d80baac9c2a225a6ec2f140cbfae5bff95fc80b1e",
+      "original_svg_sha256": "7a2b45dcc69cae30d07c2cf8f8fbf1676ffe1a2a665672e3ea31e40c2067460b",
+      "name": "DeltaPrime admin key compromise",
+      "type": "Key or credential compromise",
+      "summary": "In mid-September 2024 an attacker who had obtained an administrative private key for the Arbitrum deployment of the lending project DeltaPrime replaced its contracts with malicious versions and withdrew about $6 million; one account gives $5.98 million. The project confirmed a compromised private key, said its Avalanche deployment was unaffected, and stated that its insurance pool would cover losses where possible.",
+      "significance": "A single key with power to upgrade contracts made audited code irrelevant, a common pattern in losses from upgradeable systems.",
+      "sources": [
+        {
+          "label": "The Block news report (16 September 2024)",
+          "url": "https://www.theblock.co/post/316625/defi-protocol-delta-prime-suffers-6-million-exploit-after-admin-lost-control-of-private-key",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $6M loss on Arbitrum, compromised admin key, project statements on insurance pool."
+        },
+        {
+          "label": "Halborn incident explainer (17 September 2024)",
+          "url": "https://www.halborn.com/blog/post/explained-the-deltaprime-hack-september-2024",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Nearly $6M loss, compromised upgrade key, lesson on key management for upgradeable contracts."
+        },
+        {
+          "label": "Rekt incident article (September 2024)",
+          "url": "https://rekt.news/deltaprime-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of $5.98M, project confirmation of a private key compromise, unaffected Avalanche deployment."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-cd77423f1bfa362c",
+      "original_row": 169,
+      "original_label": "Wasabi Protocol",
+      "date": "April 2026",
+      "archive_date": "2026-04-30",
+      "network": "Ethereum",
+      "fingerprint": "cd77423f1bfa362c43f98356360c1f6c6e5fe989f18036e874884e9ad4a70116",
+      "original_svg_sha256": "46a783d38f695afdeadf49a4944a73c2091b73149173c132654afacabef18ef5",
+      "name": "Wasabi Protocol admin key compromise",
+      "type": "Key or credential compromise",
+      "summary": "On 30 April 2026 an attacker used a compromised deployer key, the sole administrator of the trading project Wasabi Protocol, to take over its vaults and pools on Ethereum, Base and other networks. Estimates of the loss range from about $4.55 million in early reports to about $5.9 million in a later tally. The project paused its contracts and told users not to interact with them; no compensation plan or post-incident report was found in the pages read.",
+      "significance": "With no second signer and no delay on administrative actions, one compromised key was enough to empty the protocol on every network at once.",
+      "sources": [
+        {
+          "label": "CoinDesk news report (30 April 2026)",
+          "url": "https://www.coindesk.com/tech/2026/04/30/wasabi-protocol-drained-for-usd4-5-million-in-apparent-admin-key-compromise",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $4.55M drained on Ethereum and Base in an apparent admin key compromise on 30 April 2026."
+        },
+        {
+          "label": "Hypernative incident analysis (1 May 2026)",
+          "url": "https://www.hypernative.io/blog/when-the-deployer-key-is-the-only-admin-how-one-compromised-wallet-drained-5m-from-wasabi-perp-across-three-chains",
+          "publisher": "Hypernative",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5M across three networks; single deployer key with full admin control and no delay."
+        },
+        {
+          "label": "Rekt incident article (2026)",
+          "url": "https://rekt.news/wasabi-protocol-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5.9M across four networks, contracts paused, no compensation plan at time of writing."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Loss estimates differ: about $4.55M (CoinDesk, early count), about $5M (Hypernative), about $5.9M (Rekt, citing an audit firm). The number of affected networks is given as two, three or four.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-c5c61b3ac39d8547",
+      "original_row": 170,
+      "original_label": "TrustedVolumes",
+      "date": "May 2026",
+      "archive_date": "2026-05-07",
+      "network": "Ethereum",
+      "fingerprint": "c5c61b3ac39d854773b9dc34bd0cdbc8b5bbf75f18551802a0b5881fcb990513",
+      "original_svg_sha256": "84e998aa8a892580a8d9d938bfa4bbed0aa0ac140525d8ea85bfc60b288d3057",
+      "name": "TrustedVolumes trading contract exploit",
+      "type": "Smart-contract security failure",
+      "summary": "On 7 May 2026 an attacker drained the inventory of TrustedVolumes, a market-making firm that fills orders in the 1inch ecosystem, through a flaw in the authorisation checks of the firm's own order-settlement contract. Analysts valued the loss at about $5.87 million in four assets taken in a single transaction; the firm's own accounting was reported as about $6.7 million. The firm acknowledged the incident and offered a reward for constructive contact.",
+      "significance": "A custom contract holding unlimited spending rights over a firm's inventory turned one missing authorisation check into a total loss.",
+      "sources": [
+        {
+          "label": "Rekt incident article (May 2026)",
+          "url": "https://rekt.news/trustedvolumes-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about $5.87M on-chain value versus the firm's about $6.7M figure, firm's acknowledgement."
+        },
+        {
+          "label": "QuillAudits incident analysis (May 2026)",
+          "url": "https://www.quillaudits.com/blog/hack-analysis/trustedvolumes-rfq-hack",
+          "publisher": "QuillAudits",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5.87M in four assets in one transaction; authorisation flaw in the firm's own contract."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Amounts differ: about $5.87M at on-chain prices (QuillAudits, Rekt) versus about $6.7M by the firm's own accounting as reported by Rekt.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-958236266991bc3f",
+      "original_row": 171,
+      "original_label": "Inverse Finance (June 2022)",
+      "date": "June 2022",
+      "archive_date": "2022-06-16",
+      "network": "Ethereum",
+      "fingerprint": "958236266991bc3fe3b77feaacea120f172c0708ad01c7a715b255f218f9313c",
+      "original_svg_sha256": "1df700b8efe641feb24624966096f18f245a902c45bd0de7222183eb199b015d",
+      "name": "Inverse Finance price-feed exploit (June 2022)",
+      "type": "Price-feed manipulation",
+      "summary": "On 16 June 2022 an attacker manipulated the price feed for a collateral asset on the lending market of Inverse Finance and borrowed far more of the project's stablecoin than the collateral supported. Reports put the attacker's gain at about $1.2 million, while one account puts the total loss to the protocol at about $5.8 million in unbacked debt. The project paused borrowing, said no user funds were taken, and offered a reward for the return of funds. It was the project's second such incident in about two months.",
+      "significance": "The gap between what the attacker gained and what the protocol lost shows how a price manipulation can leave lasting bad debt well beyond the theft itself.",
+      "sources": [
+        {
+          "label": "CoinDesk news report (16 June 2022)",
+          "url": "https://www.coindesk.com/tech/2022/06/16/defi-protocol-inverse-finance-exploited-for-12m/",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, more than $1.2M taken, borrowing paused, project statement that no user funds were taken."
+        },
+        {
+          "label": "Cointelegraph news report (17 June 2022)",
+          "url": "https://cointelegraph.com/news/inverse-finance-exploited-again-for-1-2m-in-flashloan-oracle-attack",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $1.26M gain, price-feed manipulation, reward offered, earlier April 2022 incident."
+        },
+        {
+          "label": "Rekt incident article (June 2022)",
+          "url": "https://rekt.news/inverse-rekt2",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Attacker gain of about $1.2M against total losses put at about $5.8M."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Attacker gain is about $1.2M (CoinDesk, Rekt) or $1.26M (Cointelegraph). Rekt puts total protocol losses at about $5.8M and also cites a third-party dashboard showing about $10.6M of bad debt.",
+      "archive_discrepancy": "The archive's about $5.8M is the protocol's reported loss in unbacked debt; the attacker's gain was about $1.2M according to the news reports read.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-b4afba99752a7991",
+      "original_row": 172,
+      "original_label": "POTS Money",
+      "date": "November 2026",
+      "archive_date": "2026-11-29",
+      "network": "BNB Chain",
+      "fingerprint": "b4afba99752a799184c642046d9a9ef950c27f5204790f477901b83550136cd6",
+      "original_svg_sha256": "385d32041d418027129f076bab5572ae38920533140617073337adb8553c7e3a",
+      "name": "POTS Money token mint and pool drain",
+      "type": "Key or credential compromise",
+      "summary": "In late November 2026 a privileged account of the BNB Chain project POTS Money created a very large quantity of the project's token and sold it into the main trading pool, removing about $5.72 million in stablecoins and leaving the token with almost no value. Reports say it is not established whether the account was compromised from outside or misused by someone with access. No recovery or reimbursement plan from the project was found in the reports read.",
+      "significance": "A token promoted as having a protected minimum value could still be created without limit by one account, so the protection depended on that single key.",
+      "sources": [
+        {
+          "label": "Bitcoin.com News report (29 November 2026)",
+          "url": "https://news.bitcoin.com/security/ibs-token-crashes-to-zero-after-5-72m-pots-money-exploit/",
+          "publisher": "Bitcoin.com News",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5.72M drained through a privileged minting account; no recovery plan disclosed."
+        },
+        {
+          "label": "NewsBTC news report (29 November 2026)",
+          "url": "https://www.newsbtc.com/crypto-news/bnb-chain-exploit-pots-money-ibs-token/",
+          "publisher": "NewsBTC",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5.7M loss on BNB Chain, privileged account used to mint, no official project response."
+        },
+        {
+          "label": "Rekt incident article (2026)",
+          "url": "https://rekt.news/pots-money-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5.72M, single key able to mint without limit, unconfirmed whether stolen or misused."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Date: Bitcoin.com News says Saturday 28 November 2026; NewsBTC and Rekt say 29 November 2026. Quantity minted: about 101 billion tokens (Bitcoin.com News, Rekt) versus one billion (NewsBTC). Amount: $5.72M versus about $5.7M.",
+      "archive_discrepancy": "One source dates the incident to 28 November 2026 rather than the archive's 29 November. The archive class 'key compromise' is not established; sources leave open misuse by an insider.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-fa36e3169bea7f56",
+      "original_row": 173,
+      "original_label": "Roll",
+      "date": "March 2021",
+      "archive_date": "2021-03-14",
+      "network": "Ethereum",
+      "fingerprint": "fa36e3169bea7f56065a65ab1ccf47d340a68b374278fadfc43e926d4163f94f",
+      "original_svg_sha256": "1abe9ff40b4173a8334740a0aef35602b691162e539175d4c4a5d728019c1ea2",
+      "name": "Roll hot-wallet key compromise",
+      "type": "Key or credential compromise",
+      "summary": "On 14 March 2021 an attacker who had obtained the private key to the operational wallet of Roll, a platform for issuing creator-branded tokens on Ethereum, took the tokens it held and sold them for about $5.7 million in ether. Prices of the affected tokens fell sharply. The company said the breach was a key compromise and not a contract flaw, suspended withdrawals while it moved to a new wallet, and announced a $500,000 fund for affected creators.",
+      "significance": "Hundreds of independent creator tokens shared one custodial wallet, so a single key loss damaged all of their markets at once.",
+      "sources": [
+        {
+          "label": "TechCrunch news report (16 March 2021)",
+          "url": "https://techcrunch.com/2021/03/16/5-7m-stolen-in-roll-crypto-heist-after-hot-wallet-hacked",
+          "publisher": "TechCrunch",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5.7M taken after a hot-wallet key compromise; withdrawals disabled; $500,000 creator fund."
+        },
+        {
+          "label": "The Block news report (14 March 2021)",
+          "url": "https://www.theblock.co/linked/98261/roll-social-token-platform-exploit",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Incident on 14 March 2021, almost 3,000 ether in proceeds, token price declines."
+        },
+        {
+          "label": "Rekt incident article (March 2021)",
+          "url": "https://rekt.news/roll-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of about $5.7M from the platform's hot wallet and the effect on creator tokens."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-fce883a8f9a4f347",
+      "original_row": 174,
+      "original_label": "Gravity Bridge",
+      "date": "May 2026",
+      "archive_date": "2026-05-30",
+      "network": "Ethereum",
+      "fingerprint": "fce883a8f9a4f3479cce1368b99287973ab40451ac092f5a41e1e09eecab5044",
+      "original_svg_sha256": "8e5d8f0d2d53d87f06e59e4f1633939f0a722d3f5bcba9531f046b7a4ef475c5",
+      "name": "Gravity Bridge custody drain",
+      "type": "Bridge security failure",
+      "summary": "At the end of May 2026 about $5.4 million in stablecoins, wrapped ether and a gold-backed token was drained from the Ethereum custody contract of Gravity Bridge, which moves assets between Ethereum and the Cosmos ecosystem. Early reports suspected a compromised signing key; a later security-firm analysis instead described a validation flaw in how the bridge registered tokens. The project acknowledged an incident and validators halted the bridge; no post-incident report or compensation plan was found in the pages read.",
+      "significance": "The first public explanation of a bridge loss proved unreliable, a reminder that early attributions of cause should be treated as provisional.",
+      "sources": [
+        {
+          "label": "The Block news report (30 May 2026)",
+          "url": "https://www.theblock.co/post/403108/cosmos-based-gravity-bridge-drained-of-5-4-million-in-suspected-key-compromise-researchers-say",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5.4M drained, suspected key compromise, project acknowledgement, bridge halted."
+        },
+        {
+          "label": "Cointelegraph news report (31 May 2026)",
+          "url": "https://cointelegraph.com/news/cosmos-based-gravity-bridge-halts-bridge-after-reported-54m-exploit",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Roughly $5.4M loss by asset, bridge halted, project did not state the cause."
+        },
+        {
+          "label": "QuillAudits incident analysis (3 June 2026)",
+          "url": "https://www.quillaudits.com/blog/hack-analysis/gravity-bridge-demon-mapping-poisoning",
+          "publisher": "QuillAudits",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5.4M in four assets; cause described as a validation flaw, not a key compromise."
+        },
+        {
+          "label": "Rekt incident article (2026)",
+          "url": "https://rekt.news/gravity-bridge-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5.4M, bridge halted, no post-incident report or compensation plan announced."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Date: Rekt places the drain on 29 May 2026; The Block and QuillAudits say 30 May 2026. Cause: early reports (The Block, Cointelegraph) cite a suspected key compromise; QuillAudits and Rekt describe a token-registration validation flaw.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-9c7237a00fa276c5",
+      "original_row": 175,
+      "original_label": "BetterBank",
+      "date": "August 2025",
+      "archive_date": "2025-08-26",
+      "network": "PulseChain",
+      "fingerprint": "9c7237a00fa276c5f10ca1c61d6821869a7fdcd1ade8059729cdc35c9ff7689a",
+      "original_svg_sha256": "a516c14425591c3c74d7349cbb51016584d9fff5b80f12fde1a770b4ae4286d3",
+      "name": "BetterBank reward-minting exploit",
+      "type": "Smart-contract security failure",
+      "summary": "In late August 2025 an attacker exploited the reward-issuing logic of BetterBank, a lending project on PulseChain, and drained about $5 million in assets. After the team paused the system and negotiated, the attacker returned about 550 million units of a stablecoin-derived token, valued at roughly $2.7 million, leaving a net loss of about $1.4 million by one analysis. An earlier audit had flagged the weakness, but the finding had been downgraded and not fully fixed.",
+      "significance": "A weakness that auditors had already reported was later exploited, showing the cost of downgrading a finding instead of fixing it.",
+      "sources": [
+        {
+          "label": "Securelist incident analysis (22 October 2025)",
+          "url": "https://securelist.com/betterbank-defi-protocol-esteem-token-bonus-minting/117822/",
+          "publisher": "Securelist",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5M drained on 26-27 August 2025, about $2.7M returned, net loss about $1.4M, prior audit finding."
+        },
+        {
+          "label": "Halborn incident explainer (1 September 2025)",
+          "url": "https://www.halborn.com/blog/post/explained-the-betterbank-hack-august-2025",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "$5M loss on PulseChain, trading frozen, returned funds, audit finding downgraded."
+        },
+        {
+          "label": "Rekt incident article (August 2025)",
+          "url": "https://rekt.news/betterbank-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5M loss, emergency pause, 550 million units returned, dispute over the audit finding."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Date: Securelist gives 26-27 August 2025; Rekt describes it as occurring on a Monday morning, which would be 25 August 2025. Rekt notes reports differ on the ether the attacker converted (309 versus 215).",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-c69b4c8029c70ae4",
+      "original_row": 176,
+      "original_label": "1inch Fusion v1 resolver",
+      "date": "March 2025",
+      "archive_date": "2025-03-05",
+      "network": "Ethereum",
+      "fingerprint": "c69b4c8029c70ae468e92af31120ac6b01bb89c6e35d34818413e9942aedebb6",
+      "original_svg_sha256": "76544e72b7060308b93bfaf2f5373ee1fa2ef0b20d738ebe8a09b8ac1065e20c",
+      "name": "1inch legacy resolver contract exploit",
+      "type": "Smart-contract security failure",
+      "summary": "On 5 March 2025 a flaw in an obsolete version of 1inch settlement code, still used by some independent order-filling firms, allowed an attacker to drain about $5 million from such firms' contracts, chiefly one market maker. The project stated that no end-user funds were affected and redeployed the relevant contract. After negotiation, most of the funds were returned by the following day, with the attacker keeping a portion as a reward.",
+      "significance": "Deprecated code that integrators still relied on remained a live risk, and the loss fell on professional intermediaries, not on ordinary users.",
+      "sources": [
+        {
+          "label": "1inch vulnerability disclosure (7 March 2025)",
+          "url": "https://1inch.com/blog/post/vulnerability-discovered-in-resolver-contract",
+          "publisher": "1inch",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Incident on 5 March 2025 affecting resolver contracts with obsolete code; no end-user funds affected."
+        },
+        {
+          "label": "Decurity post-mortem (7 March 2025)",
+          "url": "https://www.decurity.io/research/yul-calldata-corruption-1inch-postmortem",
+          "publisher": "Decurity",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Market maker lost funds on 5 March 2025; most were returned by 6 March apart from a reward."
+        },
+        {
+          "label": "Rekt incident article (March 2025)",
+          "url": "https://rekt.news/1inch-rekt",
+          "publisher": "Rekt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $5M loss, negotiated return of most funds, attacker kept roughly $450,000."
+        }
+      ],
+      "confidence": "high",
+      "contested": "The dollar total (about $5M) comes from Rekt, which also cites $4.5M for the main affected firm; the project's own report gives no amount. Time of day differs slightly (about 5 pm versus about 6 pm UTC).",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    }
+  ]
+}

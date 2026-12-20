@@ -1,0 +1,662 @@
+{
+  "schema": "postmortem-historical-narratives-v1",
+  "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+  "records": [
+    {
+      "id": "H-33bf669d125d11c4",
+      "original_row": 145,
+      "original_label": "Zoth (Mar 2025)",
+      "date": "March 2025",
+      "archive_date": "2025-03-21",
+      "network": "Ethereum",
+      "fingerprint": "33bf669d125d11c432ac9b52b9d56161101c072fd8b0ac2aa390f5760fb50ca4",
+      "original_svg_sha256": "c0f6103c2a7f55f6b2be252d419324eba82c4dffa82423798968b75ff80a74c2",
+      "name": "Zoth vault drain",
+      "type": "Key or credential compromise",
+      "summary": "A real-world-asset restaking protocol lost about $8.4 million when control of a privileged deployer key was used to replace one of its vault contracts and withdraw the assets held there. It was the protocol's second incident that month, after a smaller loss of about $285,000. The project put its site into maintenance mode, promised a detailed report and, with a partner, offered a $500,000 bounty for help tracing the funds; the cited reports do not record a recovery.",
+      "significance": "A single privileged key with no multi-party approval or delay let one compromise bypass every contract-level safeguard.",
+      "sources": [
+        {
+          "label": "Incident write-up (2025)",
+          "url": "https://rekt.news/zoth-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, loss of about $8.4 million, key-compromise cause, earlier March incident, bounty and investigation."
+        },
+        {
+          "label": "News report on the exploit (2025)",
+          "url": "https://cointelegraph.com/news/zoth-exploit-admin-leak-causes-8m-losses",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of over $8.4 million on 21 March 2025, compromised deployer wallet, maintenance mode and promised report."
+        },
+        {
+          "label": "Security-firm explainer (2025)",
+          "url": "https://www.halborn.com/blog/post/explained-the-zoth-hack-march-2025",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Two incidents in March 2025, compromised key behind the larger one, $500,000 bounty, single-key lesson."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-69272d8c84d67d1d",
+      "original_row": 146,
+      "original_label": "Visor Finance",
+      "date": "December 2021",
+      "archive_date": "2021-12-21",
+      "network": "Ethereum",
+      "fingerprint": "69272d8c84d67d1da2f6425b339192fa472898dce936f24818fda415c1c1ff3f",
+      "original_svg_sha256": "e9c13d00499c1078289bab5f005296705eb111f64cb8d8e3f650e25f1f5260e4",
+      "name": "Visor Finance staking contract exploit",
+      "type": "Smart-contract security failure",
+      "summary": "A flaw in the staking contract of a liquidity-management protocol allowed an attacker to mint staking shares without backing and withdraw more than 8.8 million of the project's tokens, valued at about $8.2 million at pre-incident prices. The tokens were sold and the market price fell by roughly 95 percent. The project said managed liquidity positions were not at risk and announced a token migration based on a snapshot taken before the exploit so that affected stakers could be restored.",
+      "significance": "An unaudited rewards contract undid an otherwise separate product, and the remedy was a full token migration from a pre-exploit snapshot.",
+      "sources": [
+        {
+          "label": "Incident write-up (2021)",
+          "url": "https://rekt.news/visor-finance-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date of 21 December 2021, 8.8 million tokens worth about $8.2 million, migration plan and planned audits."
+        },
+        {
+          "label": "News report on the exploit (2021)",
+          "url": "https://forklog.com/en/hackers-drained-more-than-8-8-million-visr-tokens-from-the-visor-defi-protocol/",
+          "publisher": "ForkLog",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "More than 8.8 million tokens withdrawn on 21 December 2021, price fall near 95 percent, snapshot-based migration."
+        },
+        {
+          "label": "News report on the exploit (2021)",
+          "url": "https://cryptopotato.com/liquidity-management-protocol-visor-gets-hacked-price-plummets-95/",
+          "publisher": "CryptoPotato",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Staking contract targeted, price fall, project statement that positions were safe and stakers would be restored."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Sources describe the flaw differently: one as a faulty check that let an outside contract mint shares, two as a reentrancy flaw. Only one source gives a dollar value (about $8.2 million).",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-10352e6ec052771a",
+      "original_row": 147,
+      "original_label": "THORChain (Jul 2021, second)",
+      "date": "July 2021",
+      "archive_date": "2021-07-22",
+      "network": "Ethereum",
+      "fingerprint": "10352e6ec052771a92f05f93e037e066873f64bb502d4488726697987f054595",
+      "original_svg_sha256": "93129bdc206fa0ffd7061a954a92e522f5f847cc9bee40a525f1b3297207b6ab",
+      "name": "THORChain second July 2021 exploit",
+      "type": "Bridge security failure",
+      "summary": "A cross-chain liquidity network was tricked into treating a fake deposit as real and refunding genuine assets, losing about $8 million across several tokens. It was the network's second exploit in roughly a week, following an earlier loss of about 4,000 ether. The project called the attack sophisticated, said the attacker appeared to have deliberately limited the damage, halted its Ethereum operations pending review with audit partners and said liquidity providers in the affected pools would be subsidised.",
+      "significance": "Two losses in quick succession showed how hard it is to verify events on one chain from another, even after external audits.",
+      "sources": [
+        {
+          "label": "Incident write-up (2021)",
+          "url": "https://rekt.news/thorchain-rekt2",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Attack first seen 22 July 2021, about $8 million in several tokens, second strike after an earlier incident."
+        },
+        {
+          "label": "News report with project confirmation (2021)",
+          "url": "https://www.coindesk.com/markets/2021/07/23/blockchain-protocol-thorchain-suffers-8m-hack",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Project confirmed about $8 million lost, halted Ethereum operations, planned subsidy for liquidity providers."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "One source says the project at first believed only about $800,000 had been lost before the figure of about $8 million was established.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-e9eefff04322a1e9",
+      "original_row": 148,
+      "original_label": "HTX (Huobi) hot wallet",
+      "date": "September 2023",
+      "archive_date": "2023-09-24",
+      "network": "Ethereum",
+      "fingerprint": "e9eefff04322a1e9262aad139e7b03954709a7c2ffea5ba9d1026a24fb58c029",
+      "original_svg_sha256": "8447e1a3d6e6f8d18a4845e5a1369d34c117b99d34cffec28e2fb66253a09af5",
+      "name": "HTX hot wallet theft and return",
+      "type": "Exchange security breach",
+      "summary": "About 5,000 ether, worth roughly $8 million at the time, was taken from a hot wallet of a centralised exchange in late September 2023. The exchange said it had covered the loss, publicly offered a 5 percent reward and no legal action if the funds came back, and warned it would otherwise go to law enforcement. About two weeks later the funds were returned and the exchange paid a reward of 250 ether; the cause of the breach was not published.",
+      "significance": "A theft that ended in a negotiated return shows how exchanges came to treat public bounty offers as a recovery tool, while leaving the root cause undisclosed.",
+      "sources": [
+        {
+          "label": "News report on the return of funds (2023)",
+          "url": "https://www.theblock.co/post/255372/htx-hacker-returns-funds-justin-sun-confirms-250-eth-whitehat-bonus",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Theft of about 5,000 ether on 24 September, return of funds in two transfers, 250 ether reward, losses covered."
+        },
+        {
+          "label": "News report on the return of funds (2023)",
+          "url": "https://cointelegraph.com/news/htx-claws-back-stolen-funds-issues-250-eth-bounty",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Hot wallet drained of 5,000 ether, 5 percent bounty terms with a deadline, return of funds and reward paid."
+        },
+        {
+          "label": "Incident write-up (2023)",
+          "url": "https://rekt.news/htx-huobi-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "4,999 ether (about $7.9 million) drained, no cause disclosed, bounty offer with a seven-day deadline."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The theft is dated 24 September by two sources and 25 September by one. One source cites an analyst's count of 4,997 ether returned; the exchange said all funds were returned.",
+      "archive_discrepancy": "The archive records a loss of about $7.9 million; the cited reports say the funds were returned in October 2023 and a 250 ether reward was paid, so the net loss was the reward.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-ecaaf8b57b658741",
+      "original_row": 149,
+      "original_label": "Anyswap",
+      "date": "July 2021",
+      "archive_date": "2021-07-10",
+      "network": "Ethereum",
+      "fingerprint": "ecaaf8b57b6587412242fdc040bd6cc084077a07f4def24b4adae6fbe8254ae3",
+      "original_svg_sha256": "7eed8d81f84d1b3315c7f09f21270bb74a41d2a5d4e4c8f17667cb43bc9f970a",
+      "name": "Anyswap router exploit",
+      "type": "Bridge security failure",
+      "summary": "A newly launched version of a cross-chain router lost about $7.9 million in stablecoins after a weakness in how its signing system produced signatures allowed an attacker to derive the key controlling its liquidity. The project said only the new liquidity pools were affected and that earlier bridge versions were safe. It stated that it would replenish the stolen liquidity so providers could withdraw without loss, changed the signing code and planned to restart the router after about 48 hours.",
+      "significance": "A long-known class of signature mistake surfaced in a new multi-party signing system, showing that sound cryptography still depends on careful implementation.",
+      "sources": [
+        {
+          "label": "Incident write-up (2021)",
+          "url": "https://rekt.news/anyswap-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $7.9 million in two stablecoins, only the new router affected, signature-reuse cause, patch and timelock."
+        },
+        {
+          "label": "News report quoting the project's statement (2021)",
+          "url": "https://chaincatcher.com/en/article/2063348",
+          "publisher": "ChainCatcher",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss above $7.87 million, earlier versions unaffected, pledge to replenish liquidity within 48 hours, code change."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The start is given as the early hours of 11 July 2021 Beijing time by one source (10 July in UTC); the other source's write-up is dated 13 July. Totals are given as about $7.9 million and over $7.87 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-8bb8dc5c7c830bac",
+      "original_row": 150,
+      "original_label": "Warp Finance",
+      "date": "December 2020",
+      "archive_date": "2020-12-17",
+      "network": "Ethereum",
+      "fingerprint": "8bb8dc5c7c830bac85fa48acad2505e9300a91c3ff239c9517d0cae33b595090",
+      "original_svg_sha256": "4337d060616952c8a301921d9ec9ffc08ba29368a6a6fd6b82baa42c456f22df",
+      "name": "Warp Finance flash-loan exploit",
+      "type": "Price-feed manipulation",
+      "summary": "A lending protocol lost about $7.7 million in stablecoins when an attacker used very large short-term loans to distort the price source it relied on and borrowed far more than the collateral was worth. The collateral the attacker left behind stayed locked in the protocol, and days later the team recovered it, worth about $5.85 million or roughly 75 percent of the loss. The project said it would distribute the recovered funds to affected depositors pro rata and issue claim tokens for the remainder.",
+      "significance": "An early and widely cited case of a manipulable price source, and of a team recovering most of a loss because the attacker's collateral remained in the protocol.",
+      "sources": [
+        {
+          "label": "Incident write-up (2020)",
+          "url": "https://rekt.news/warp-finance-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Attack on 17 December 2020, about $7.8 million drained, price-source manipulation, collateral left locked."
+        },
+        {
+          "label": "News report on the recovery (2020)",
+          "url": "https://www.theblock.co/post/88645/defi-protocol-warp-finance-recovered-funds-flash-loan-attack",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $7.7 million lost, roughly $5.85 million (75 percent) recovered, pro-rata distribution and claim tokens."
+        },
+        {
+          "label": "News report on the recovery (2020)",
+          "url": "https://decrypt.co/52125/warp-finance-recovers-5-8-million-days-after-hack",
+          "publisher": "Decrypt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Recovery announced 20 December 2020, project figure of $7.76 million lost, compensation plan for depositors."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The loss is given as about $7.7 million, $7.76 million (the project's figure as quoted) and about $7.8 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-a1f1e65c1cea4dba",
+      "original_row": 151,
+      "original_label": "VerusCoin Ethereum Bridge (Jul 2026)",
+      "date": "July 2026",
+      "archive_date": "2026-07-23",
+      "network": "Ethereum",
+      "fingerprint": "a1f1e65c1cea4dba4ae439cd4dcdba6cc2dbda0ed1228e61f29ae9c9324eb099",
+      "original_svg_sha256": "1d1442abcc10e7461788aec4ce903863eece1425b723dded86ef49b72335f16c",
+      "name": "Verus-Ethereum bridge second exploit",
+      "type": "Bridge security failure",
+      "summary": "A bridge linking a proof-of-work network to Ethereum was drained of about $7.5 million in several assets when it paid out on withdrawals that were not backed by value on the other chain. It was the bridge's second loss in about two months, after an exploit of about $11.6 million in May 2026 that ended with most funds returned for a bounty. The proceeds of the July incident were converted to ether and sent through a mixing service, and the cited reports record no public response from the project at the time.",
+      "significance": "A repeat loss at the same trust boundary weeks after a negotiated recovery shows that returning funds does not by itself close the underlying gap.",
+      "sources": [
+        {
+          "label": "Incident write-up (2026)",
+          "url": "https://rekt.news/veruscoin-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $7.54 million drained on 23 July 2026, unbacked-payout cause, May incident and bounty, no project statement."
+        },
+        {
+          "label": "News report on the exploit (2026)",
+          "url": "https://www.theblock.co/post/409489/new-verus-ethereum-bridge-attack",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Roughly $7.54 million drained, security-firm estimates, link to the May exploit of about $11.6 million."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Security firms' estimates differ slightly ($7.54 million and $7.53 million). One source places the attack on 23 July 2026 and the other on the day before; one firm calls it the same vulnerability class as May, the other source a different gap.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-ae4e9b708ecef134",
+      "original_row": 152,
+      "original_label": "TAC",
+      "date": "August 2026",
+      "archive_date": "2026-08-22",
+      "network": "TAC",
+      "fingerprint": "ae4e9b708ecef134a18aef8a1da9b4d24aa2a0e87f98d02695beae588cda46fc",
+      "original_svg_sha256": "94d96f6aafc3192bef09190dde327e7d664aaaf4e30fec3f9e1f973c4f12dde9",
+      "name": "TAC staking pool drain",
+      "type": "Protocol software security failure",
+      "summary": "An arithmetic flaw in shared software used by several networks let an attacker move about 2.99 billion tokens out of this network's staking pool on 22 August 2026 without changing total supply. One security firm valued the tokens at roughly $7.5 million, although the maintainers' report says only part was sold, for about $950,000. The network halted roughly four hours after the attack began; some tokens were frozen by the halt and exchange accounts used by the attackers were frozen. The same flaw affected other networks in the same week.",
+      "significance": "A fix shipped quietly upstream without an urgent warning left downstream networks exposed, a lesson the maintainers themselves drew in their review.",
+      "sources": [
+        {
+          "label": "Software maintainers' post-mortem (2026)",
+          "url": "https://github.com/cosmos/security/blob/main/communications/cosmos_evm_GHSA-7g4w-cg88-2cq2_post_mortem.md",
+          "publisher": "Cosmos Labs",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Timeline of 20 to 25 August 2026, about 2.99 billion tokens withdrawn, sale proceeds, halt, frozen funds, lessons."
+        },
+        {
+          "label": "Security-firm incident review (2026)",
+          "url": "https://blocksec.com/blog/defi-security-incidents-cosmos-evm-moonwell",
+          "publisher": "BlockSec",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Three named networks affected, staking pool loss of about 2.986 billion tokens worth roughly $7.5 million."
+        },
+        {
+          "label": "Incident write-up (2026)",
+          "url": "https://rekt.news/tac-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Attack and halt times on 22 August 2026, valuation of about $7.5 million, unsold and frozen balances."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The dollar figure depends on method: about $7.5 million at market value of the tokens taken, against roughly $1 million actually realised from sales according to the maintainers' report.",
+      "archive_discrepancy": "The archive's loss claim of about $7.5 million is a valuation of the tokens moved; sources indicate that most were never sold and that realised proceeds were far lower.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-3c6e053faecd3318",
+      "original_row": 153,
+      "original_label": "Jimbos Protocol",
+      "date": "May 2023",
+      "archive_date": "2023-05-28",
+      "network": "Arbitrum",
+      "fingerprint": "3c6e053faecd331883641c1d23c9d9d37d065e4f9c4086e94a3c34bf8702618a",
+      "original_svg_sha256": "e5f69d5cdb5c158475e763f1938ac3f3dae7865f1c7a5f32d64b0a32aadb68f8",
+      "name": "Jimbos Protocol exploit",
+      "type": "Smart-contract security failure",
+      "summary": "A liquidity protocol on a layer-two network lost about 4,000 ether, worth roughly $7.5 million, three days after relaunching a second version. An attacker used a large short-term loan to distort the token's price and exploit the absence of price-movement limits when the protocol rebalanced its own liquidity. The team offered a 10 percent bounty for the return of funds and said it was in contact with law enforcement; the cited reports record no response from the attacker, and the token's price collapsed.",
+      "significance": "A relaunch with unaudited contracts and no limit on price movement during rebalancing lost the treasury within days.",
+      "sources": [
+        {
+          "label": "Incident write-up (2023)",
+          "url": "https://rekt.news/jimbo-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exploit on 28 May 2023, about $7.5 million, missing price-movement control, 10 percent bounty and ultimatum."
+        },
+        {
+          "label": "News report on the exploit (2023)",
+          "url": "https://www.theblock.co/post/232419/jimbos-protocol-exploited-for-7-5-million-three-days-after-v2-launch",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "4,090 ether (about $7.5 million) taken three days after relaunch, unaudited contracts, law-enforcement contact."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The amount is given as roughly 4,000 ether by one source and 4,090 ether by the other; both value it at about $7.5 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-6b378c84aa57097f",
+      "original_row": 154,
+      "original_label": "KiloEx",
+      "date": "April 2025",
+      "archive_date": "2025-04-14",
+      "network": "Base",
+      "fingerprint": "6b378c84aa57097fb5845f285476e33d6832b8090d36d02fe0e1aed909228edd",
+      "original_svg_sha256": "8d14ab6e9db0aa962aa257129437899fa45b134495c96abcf29a3e030f568e9a",
+      "name": "KiloEx price-feed exploit and return",
+      "type": "Price-feed manipulation",
+      "summary": "A perpetual-futures exchange operating on several networks lost about $7.5 million in April 2025 when missing access controls allowed an outsider to set the prices its contracts relied on. The project suspended the platform, reported the matter to police and offered the attacker a 10 percent bounty for returning the rest. Within four days funds were sent back and the project announced a full recovery, said it would pay the bounty and stated that it would not pursue charges.",
+      "significance": "A price source that anyone could write to made audited trading logic irrelevant; the loss was reversed only through negotiation.",
+      "sources": [
+        {
+          "label": "Incident write-up (2025)",
+          "url": "https://rekt.news/kiloex-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "First alert 14 April 2025, about $7.5 million across several networks, access-control cause, bounty offer, police report."
+        },
+        {
+          "label": "News report on the return of funds (2025)",
+          "url": "https://cointelegraph.com/news/kiloex-exploiter-returns-5-5-m-7-5-m-dex-exploit",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Funds returned on 18 April 2025, project announced full recovery, 10 percent bounty, case closed."
+        },
+        {
+          "label": "Security-firm explainer (2025)",
+          "url": "https://www.halborn.com/blog/post/explained-the-kiloex-hack-april-2025",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $7.5 million, price manipulation rooted in an access-control weakness, $750,000 bounty offer."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "One report cites a security firm's count of about $5.5 million returned at the time of writing, while the project announced that all funds were recovered.",
+      "archive_discrepancy": "The archive records a loss of about $7.5 million; the cited reports say the funds were returned within days in exchange for a 10 percent bounty.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-6e9ebcdebbabda04",
+      "original_row": 155,
+      "original_label": "Hundred Finance (April 2023)",
+      "date": "April 2023",
+      "archive_date": "2023-04-15",
+      "network": "Optimism",
+      "fingerprint": "6e9ebcdebbabda04fa9f2e3bc21ea8b2e4fb4bf4f4670cb8483e2f0b2604f451",
+      "original_svg_sha256": "41ca66fbe799c1ead714e4013bbe868d9db94a2a0c1ca5feb6bfb9115067721d",
+      "name": "Hundred Finance exploit on Optimism",
+      "type": "Smart-contract security failure",
+      "summary": "A lending protocol built on widely copied code lost about $7.4 million on a layer-two network on 15 April 2023. An attacker used a large short-term loan to distort the exchange rate of an empty lending market and then drained the other pools. The project said it had contacted the attacker and was working with security teams, warned other projects using the same code base, and later announced a $500,000 bounty for information; the cited reports do not record a recovery.",
+      "significance": "A weakness inherited from forked lending code, exposed by an empty market, became a recurring pattern across many copies of that code.",
+      "sources": [
+        {
+          "label": "Incident write-up (2023)",
+          "url": "https://rekt.news/hundred-rekt2",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exploit on 15 April 2023, about $7.4 million, exchange-rate manipulation of an empty market, $500,000 bounty."
+        },
+        {
+          "label": "News report on the exploit (2023)",
+          "url": "https://cointelegraph.com/news/hundred-finance-loses-7-million-in-optimism-hack",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Project put losses at $7.4 million, contacted the attacker, earlier 2022 incident on another network."
+        },
+        {
+          "label": "Security-firm explainer (2023)",
+          "url": "https://www.halborn.com/blog/post/explained-the-hundred-finance-hack-april-2023",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of $7.4 million, exchange-rate manipulation and rounding weakness inherited from forked code."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-b107f19af1a8ff90",
+      "original_row": 156,
+      "original_label": "DxSale",
+      "date": "May 2026",
+      "archive_date": "2026-05-27",
+      "network": "BNB Chain",
+      "fingerprint": "b107f19af1a8ff90d19cbb40d935f8be5d79f5fb9b497824e4ed28b9e7555fe9",
+      "original_svg_sha256": "324bb8f235756642682e6c3c41eee59cb472112ec456fe887c25e9d5eb4aba32",
+      "name": "DxSale legacy locker drain",
+      "type": "Key or credential compromise",
+      "summary": "An old liquidity-locking contract belonging to a token launch platform was emptied in late May 2026 after its owner privileges passed to a new wallet, releasing deposits that were meant to stay locked. About $7.3 million was taken, affecting roughly 1,400 pools or liquidity providers, many dating from 2021. One security firm classed the cause as a leaked owner key, while other analysts described a privileged function acting as a backdoor; whether an insider was involved is unconfirmed. No recovery or compensation plan was reported.",
+      "significance": "A years-old contract with a live owner key kept old deposits exposed long after the projects that made them had moved on.",
+      "sources": [
+        {
+          "label": "Incident write-up (2026)",
+          "url": "https://rekt.news/dxsale-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Owner transfer on 26 May and drain from 27 May 2026, about $7.3 million, over 1,400 pools, key-leak classification."
+        },
+        {
+          "label": "News report on the exploit (2026)",
+          "url": "https://cointelegraph.com/news/memecoin-platform-dxsale-drained-73m-1400-lps",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $7.3 million drained, around 1,400 liquidity providers affected, analyst accounts of the cause, no recovery."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Sources differ on cause (leaked owner key versus a privileged-function backdoor after an earlier ownership transfer) and on timing: one dates the ownership change to 26 May 2026, the other cites an analyst placing it about 269 days earlier.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-3d6367de5c191204",
+      "original_row": 157,
+      "original_label": "Exactly Protocol",
+      "date": "August 2023",
+      "archive_date": "2023-08-18",
+      "network": "Optimism",
+      "fingerprint": "3d6367de5c191204b44b8a5cf975f257472087a9aadc59b5d744ffdef33a520e",
+      "original_svg_sha256": "853ad65aafcf2f3a8853300a9fa0b372c3813fff212ef0439532d05545181628",
+      "name": "Exactly Protocol exploit",
+      "type": "Smart-contract security failure",
+      "summary": "A lending protocol on a layer-two network lost user collateral on 18 August 2023 because a helper contract did not properly check which market it was being asked to act on. The loss is put at about $7.2 million to $7.6 million; the project's own incident report, as summarised in the press, counted about $7.6 million across 117 accounts. The project paused the protocol, filed police reports, worked with a tracing firm, offered a $700,000 reward for information and commissioned a further audit before restoring the affected features.",
+      "significance": "The flaw sat in a peripheral contract added after the core audits, showing that audit coverage must follow every later addition.",
+      "sources": [
+        {
+          "label": "Incident write-up (2023)",
+          "url": "https://rekt.news/exactly-protocol-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exploit on 18 August 2023, about $7.2 million, weak validation in a helper contract, pause, no audit of that contract."
+        },
+        {
+          "label": "News report on the theft (2023)",
+          "url": "https://therecord.media/millions-stolen-exactly-harbor-protocol-defi-cryptocurrency",
+          "publisher": "The Record",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Project figure of $7.3 million, protocol paused, police reports, tracing firm engaged, $700,000 reward."
+        },
+        {
+          "label": "News summary of the project's incident report (2023)",
+          "url": "https://chaincatcher.com/en/article/2100630",
+          "publisher": "ChainCatcher",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Incident report figure of about $7.6 million and 117 accounts, planned formal audit before features return."
+        },
+        {
+          "label": "Security-firm explainer (2023)",
+          "url": "https://www.halborn.com/blog/post/explained-the-exactly-protocol-hack-august-2023",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $7.3 million lost through weak validation in a peripheral contract despite earlier audits."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Loss figures differ: about $7.2 million, $7.3 million (the project's early figure) and about $7.6 million (the project's later incident report); one source notes early press estimates above $12 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-46a03488247425f8",
+      "original_row": 158,
+      "original_label": "Value DeFi (Nov 2020)",
+      "date": "November 2020",
+      "archive_date": "2020-11-14",
+      "network": "Ethereum",
+      "fingerprint": "46a03488247425f845e444b9c10b52ba3c14927c687d38287c0faddc7471150a",
+      "original_svg_sha256": "a88a601566893b0d85b92ed28cfc33b19ca0dfe16941d9c39f1b7b0b0ae0c748",
+      "name": "Value DeFi vault exploit",
+      "type": "Price-feed manipulation",
+      "summary": "A yield protocol's stablecoin vault was drained on 14 November 2020 by an attacker who used very large short-term loans to distort the price source the vault used when paying withdrawals. Reports put the amount taken at about $7 million to $7.4 million, of which the attacker sent back about $2 million; the project described a net loss of about $6 million. The team said it was preparing a post-mortem and looking at ways to reduce the impact on users, and the project's token fell by more than a quarter.",
+      "significance": "One of a cluster of late-2020 incidents that made reliance on a manipulable spot price a standard warning for vault designers.",
+      "sources": [
+        {
+          "label": "Incident write-up (2020)",
+          "url": "https://rekt.news/value-defi-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exploit on 14 November 2020, $7 million removed, $2 million returned, spot-price manipulation, token fall."
+        },
+        {
+          "label": "News report on the exploit (2020)",
+          "url": "https://www.theblock.co/post/84653/value-defi-exploit-dai-attack-protocol",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "$7.4 million taken, $2 million returned, project statement of a $6 million net loss and promised post-mortem."
+        },
+        {
+          "label": "News report on the exploit (2020)",
+          "url": "https://www.coindesk.com/markets/2020/11/14/value-defi-suffers-6m-flash-loan-attack/",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $6 million net loss in the stablecoin vault, project statement, token fall of about 28 percent."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Gross amounts differ ($7 million and $7.4 million) and do not reconcile exactly with the $2 million returned and the project's stated net loss of about $6 million.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-5db6d90a17a44bed",
+      "original_row": 159,
+      "original_label": "Ionic Money",
+      "date": "February 2025",
+      "archive_date": "2025-02-04",
+      "network": "Mode",
+      "fingerprint": "5db6d90a17a44bed6d9ed9ca73d800df2661751fa1a273e71fc2174ad3b6944f",
+      "original_svg_sha256": "543833cd9ea7eb7614d9e865dc1928ad65488cf90247fdf73eeaf4b8ea240f08",
+      "name": "Ionic Money counterfeit collateral incident",
+      "type": "Social-engineering fraud against a lending protocol",
+      "summary": "A lending protocol on a layer-two network was deceived in February 2025 by people posing as the team of another project into listing a counterfeit version of that project's token as collateral. The impostors then borrowed real assets against the worthless token and left. Losses are reported at about $6.9 million to $8.6 million, and other lending protocols holding a related asset were also left with losses. The team attributed the incident to social engineering, and the cited reports record no recovery or compensation.",
+      "significance": "No code was broken: the failure was a listing process that trusted an unverified counterpart, a reminder that operational checks are part of security.",
+      "sources": [
+        {
+          "label": "Incident write-up (2025)",
+          "url": "https://rekt.news/ionic-money-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Announced 4 February 2025, $6.9 million headline loss, impersonation and fake collateral, knock-on losses elsewhere."
+        },
+        {
+          "label": "Security-firm explainer (2025)",
+          "url": "https://www.halborn.com/blog/post/explained-the-ionic-money-hack-february-2025",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $8.6 million lost after impostors had a counterfeit token listed, effects on other protocols, lesson."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The loss is given as $6.9 million by one source and about $8.6 million by the other.",
+      "archive_discrepancy": "The archive classes the event as other and claims about $6.9 million; one cited source puts the loss at about $8.6 million, and both describe deception of the team, not a code flaw.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-ed11d5b013bf3296",
+      "original_row": 160,
+      "original_label": "Velocore",
+      "date": "June 2024",
+      "archive_date": "2024-06-01",
+      "network": "Linea",
+      "fingerprint": "ed11d5b013bf3296b1507da38b7bcb97845dd037d33d3d1b0c5e763889cdbed1",
+      "original_svg_sha256": "d50e34f25f22b351468fdfce3c7ceeaf051b04f9adb037f7b43f0148eaf675ab",
+      "name": "Velocore exploit and Linea halt",
+      "type": "Smart-contract security failure",
+      "summary": "A decentralised exchange on two layer-two networks lost about $6.8 million, mostly in ether, on 2 June 2024 through a flaw in how its pool contracts calculated fees and checked who could call them. The operators of one of the networks halted block production to slow the outflow, a step that drew criticism because it showed a single party could stop the chain. The exchange offered the attacker a 10 percent bounty, and the cited reports record no response or recovery.",
+      "significance": "The emergency halt of a whole network to contain one application's loss made the centralisation of young layer-two networks plainly visible.",
+      "sources": [
+        {
+          "label": "Incident write-up (2024)",
+          "url": "https://rekt.news/velocore-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Exploit on 2 June 2024, over $6.8 million on two networks, fee-logic and permission flaws, bounty offer, chain halt."
+        },
+        {
+          "label": "Timeline entry on the exploit (2024)",
+          "url": "https://www.web3isgoinggreat.com/web1?cursor=2024-06-04-0&direction=next#velocore-hack",
+          "publisher": "web3isgoinggreat.com",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $6.8 million in ether on 2 June 2024, fee-calculation bug, network operators halted the chain."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": "The archive date is 2024-06-01; both cited sources date the exploit to 2 June 2024.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    }
+  ]
+}

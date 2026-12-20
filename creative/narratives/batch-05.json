@@ -1,0 +1,670 @@
+{
+  "schema": "postmortem-historical-narratives-v1",
+  "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+  "records": [
+    {
+      "id": "H-a84aa065ce61dbb1",
+      "original_row": 65,
+      "original_label": "Curve Pools (Vyper Compiler)",
+      "date": "July 2023",
+      "archive_date": "2023-07-30",
+      "network": "Ethereum",
+      "fingerprint": "a84aa065ce61dbb1eb50ab6ae67fc31a9da50dd2c74eefd561661bfce2f1620c",
+      "original_svg_sha256": "bf328afbfe40c6ad93638b2e6e78cc52992ee9be02a882e234258c7a57536a32",
+      "name": "Curve pools and the Vyper compiler flaw",
+      "type": "Smart-contract security failure",
+      "summary": "On 30 July 2023 several Curve liquidity pools holding ether-pegged assets were drained after a flaw in older versions of the Vyper compiler left a reentrancy protection ineffective. One independent account put the total at about $69 million across the affected pools and projects, and part of the funds was intercepted by a third party and returned. The compiler's maintainers published a post-mortem and announced audits, bug bounties and a review of earlier releases.",
+      "significance": "The fault lay in the compiler rather than in the reviewed contract code, showing that the toolchain beneath a contract is part of its security.",
+      "sources": [
+        {
+          "label": "Vyper compiler post-mortem report (2023)",
+          "url": "https://hackmd.io/@vyperlang/HJUgNMhs2",
+          "publisher": "Vyper language team",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Date, the affected compiler versions, the failed reentrancy protection, and the follow-up audits and bounties."
+        },
+        {
+          "label": "Curve pool exploit post-mortem (2023)",
+          "url": "https://hackmd.io/@LlamaRisk/BJzSKHNjn",
+          "publisher": "LlamaRisk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "The pools affected on 30 July 2023, per-pool amounts, and the return of part of the funds by a third party."
+        },
+        {
+          "label": "rekt.news incident article (2023)",
+          "url": "https://rekt.news/curve-vyper-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Total of about $69 million across affected pools and projects, and the cause."
+        }
+      ],
+      "confidence": "high",
+      "contested": "rekt.news gives about $69M in total. The LlamaRisk post-mortem lists per-pool figures (roughly $11M, $3.4M, $22.6M and $24.7M, valued at different times) without stating a total, and the Vyper report gives no amount.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-9a7e4d16ed15b036",
+      "original_row": 66,
+      "original_label": "Munchables",
+      "date": "March 2024",
+      "archive_date": "2024-03-26",
+      "network": "Blast",
+      "fingerprint": "9a7e4d16ed15b0367b8ad677eaf1db6a2a54663610696d69e1b4aa1a08f55c95",
+      "original_svg_sha256": "c3e385e79da4ef98e7abe161f2625e2756292dba664ce81a43c383ec89e03d31",
+      "name": "Munchables insider withdrawal",
+      "type": "Insider withdrawal of user funds",
+      "summary": "In late March 2024 about $62.5 million in ether was withdrawn from Munchables, a game on the Blast network, by a developer who had worked on the project and controlled its upgradeable contract. Shortly afterwards the keys were handed over and roughly $60.5 million was restored to a multi-signature wallet. Security analyses described the event as an insider action rather than an outside intrusion.",
+      "significance": "Nearly all funds came back, yet the event showed how much trust an upgradeable contract places in whoever holds the upgrade rights.",
+      "sources": [
+        {
+          "label": "rekt.news incident article (2024)",
+          "url": "https://rekt.news/munchables-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date of 26 March 2024, about $62.5 million taken by a developer, and about $60.5 million returned to a multi-signature wallet."
+        },
+        {
+          "label": "Analysis of the Munchables incident (2024)",
+          "url": "https://beosin.com/resources/analysis-of-blast-defi-project-munchables-hack",
+          "publisher": "Beosin",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of over $62 million in ether on Blast through a contract upgrade, and return of the ether to a multi-signature wallet."
+        },
+        {
+          "label": "Explainer on the Munchables incident (2024)",
+          "url": "https://halborn.com/blog/post/explained-the-munchables-hack-march-2024",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $62.5 million taken by an insider developer and $60.5 million restored after keys were handed over."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "rekt.news dates the event to 26 March 2024; Beosin gives 27 March (printed with the year 2022, apparently a typo). Beosin says all of roughly 17,000 ether was returned; rekt.news and Halborn give about $60.5M returned of $62.5M.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-d77012e22dbf51ac",
+      "original_row": 67,
+      "original_label": "AlphaPo Hot Wallets",
+      "date": "July 2023",
+      "archive_date": "2023-07-22",
+      "network": "Ethereum",
+      "fingerprint": "d77012e22dbf51aceb4b759db83ef767af165c258d1c423187a6f10324d1d064",
+      "original_svg_sha256": "f4e58263d68c77e53f50f63942e9efcc50647a5f09d206a0814426065dfb0fa9",
+      "name": "Alphapo hot wallet theft",
+      "type": "Key or credential compromise",
+      "summary": "In July 2023 hot wallets of Alphapo, a payment processor serving online gambling platforms, were drained across several networks. An independent account put the loss at about $60 million after an initial estimate of about $23 million was revised upward, and a client platform suspended deposits. The theft was attributed by U.S. law enforcement to a North Korean state-linked group.",
+      "significance": "A back-office payment processor proved to be a single point of failure for the platforms relying on it, and the case became part of a wider official attribution.",
+      "sources": [
+        {
+          "label": "FBI press release on tracked stolen cryptocurrency (August 2023)",
+          "url": "https://web.archive.org/web/20260128103248/https://www.fbi.gov/news/press-releases/fbi-identifies-cryptocurrency-funds-stolen-by-dprk",
+          "publisher": "Federal Bureau of Investigation (archived copy)",
+          "accessed": "2026-12-20",
+          "kind": "official",
+          "supports": "Theft of $60 million from Alphapo, attributed by the FBI to a North Korean state-linked group."
+        },
+        {
+          "label": "FBI press release on the Stake.com theft (September 2023)",
+          "url": "https://web.archive.org/web/20260128024743/https://www.fbi.gov/news/press-releases/fbi-identifies-lazarus-group-cyber-actors-as-responsible-for-theft-of-41-million-from-stakecom",
+          "publisher": "Federal Bureau of Investigation (archived copy)",
+          "accessed": "2026-12-20",
+          "kind": "official",
+          "supports": "About $60 million taken from Alphapo and CoinsPaid on or about 22 July 2023, per the FBI."
+        },
+        {
+          "label": "rekt.news incident article (2023)",
+          "url": "https://rekt.news/alphapo-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Hot wallet drain across several networks, the $23 million estimate revised to $60 million, and a client platform suspending deposits."
+        }
+      ],
+      "confidence": "high",
+      "contested": "The FBI's August 2023 release gives $60M from Alphapo dated 22 June 2023; its September 2023 release gives about $60M from Alphapo and CoinsPaid together on or about 22 July 2023. rekt.news describes a late-July drain of $60M (first reported as $23M).",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-5a504fe72ef7fc76",
+      "original_row": 68,
+      "original_label": "Uranium Finance",
+      "date": "April 2021",
+      "archive_date": "2021-04-28",
+      "network": "BNB Chain",
+      "fingerprint": "5a504fe72ef7fc76dfeb4d979e533af4e23fe37e90b5516186d5787893c37991",
+      "original_svg_sha256": "5850aeac03a14686df579a1fe22c221563d3a47d9c55d7010334a751702ee817",
+      "name": "Uranium Finance pool drain",
+      "type": "Smart-contract security failure",
+      "summary": "On 28 April 2021 the liquidity pools of Uranium Finance, a decentralised exchange on BNB Chain, were drained through an arithmetic error in its recently migrated trading contracts. Two independent accounts put the loss at about $57 million in several assets. According to one of them, the project's own post-mortem said the error had been missed in audits and flagged shortly before the drain, and the contract repository was later removed.",
+      "significance": "A small arithmetic change in adapted code removed a core safety check, showing that modified copies of proven contracts need their own review.",
+      "sources": [
+        {
+          "label": "rekt.news incident article (2021)",
+          "url": "https://rekt.news/uranium-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, network, loss of at least $57 million and the arithmetic error in contracts adapted from another exchange."
+        },
+        {
+          "label": "Incident record: Uranium Finance (2021)",
+          "url": "https://dn.institute/research/cyberattacks/incidents/2021-04-28-uranium-finance/",
+          "publisher": "DN Institute",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of $57.2 million on 28 April 2021, the calculation error, the project's post-mortem and removal of the repository."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": "The archive's loss claim is about $50M; both sources read in this pass give about $57M ($57.2M). A U.S. prosecutor's page on a later seizure could not be loaded, so later recovery is not described.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-f70042bf3ae7c22f",
+      "original_row": 69,
+      "original_label": "Maker Vault Phishing (August 2024)",
+      "date": "August 2024",
+      "archive_date": "2024-08-20",
+      "network": "Ethereum",
+      "fingerprint": "f70042bf3ae7c22f0680f8afa078c38989ed475dfbe5c8d8f30a50d4d2f45dc4",
+      "original_svg_sha256": "56c8091aa595e17c9314ea6118838db99aa99824e7487713e0ecca1d28175543",
+      "name": "Maker vault phishing loss",
+      "type": "Phishing of an individual holder",
+      "summary": "On 20 August 2024 an individual holder of a large Maker vault was deceived into signing a transaction that transferred control of the vault to another party. About 55.47 million Dai was then withdrawn, and reports at the time said roughly half had already been exchanged for ether. No flaw in the lending protocol itself was reported.",
+      "significance": "One signature was enough to hand over a very large position, showing that the holder's own approval step can be the weakest part of a sound system.",
+      "sources": [
+        {
+          "label": "News report on the Dai phishing loss (2024)",
+          "url": "https://www.theblock.co/post/312326/hacking-55-million-dai-inferno-drainer",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "An unnamed holder lost about $55.4 million in Dai after signing away ownership of a Maker vault."
+        },
+        {
+          "label": "News report on the phishing loss (2024)",
+          "url": "https://cointelegraph.com/news/crypto-whale-loses-55m-phishing-attack",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date of 20 August 2024, 55.47 million Dai affected, and 27.5 million Dai exchanged for ether."
+        },
+        {
+          "label": "rekt.news incident article (2024)",
+          "url": "https://rekt.news/whale-hunters-payday",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Phishing of one vault holder, 55.47 million Dai withdrawn, and the uncertain outlook for recovery."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The Block's report gives 21 August 2024 and about $55.4M; Cointelegraph and rekt.news give 20 August 2024 and 55.47 million Dai.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-ffb56ebef55a9bd4",
+      "original_row": 70,
+      "original_label": "bZx (November 2021)",
+      "date": "November 2021",
+      "archive_date": "2021-11-05",
+      "network": "Ethereum",
+      "fingerprint": "ffb56ebef55a9bd4e963557bcc97594ceff97207b2aa680f7d2b9c9615cedcba",
+      "original_svg_sha256": "0a13d340b3e374d5c67f1902bbc7d220973feece2f4096ff4bae5a53f6c2f622",
+      "name": "bZx developer key compromise",
+      "type": "Key or credential compromise",
+      "summary": "On 5 November 2021 the Polygon and BNB Chain deployments of the bZx lending protocol were drained after a developer's keys were compromised through a phishing email. A security firm's running estimate put the loss at more than $55 million, including funds of users who had granted the contracts unlimited spending approval. The project disabled its interface, asked exchanges and token issuers to freeze funds, and publicly offered a bounty for their return.",
+      "significance": "Control of two deployments rested on keys held on one developer's computer, so an ordinary phishing email became a protocol-wide loss.",
+      "sources": [
+        {
+          "label": "News report on the bZx theft (2021)",
+          "url": "https://therecord.media/hacker-steals-55-million-from-bzx-defi-platform/",
+          "publisher": "The Record",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Estimated $55 million taken on Polygon and BNB Chain after a phishing email compromised a developer, and the project's response."
+        },
+        {
+          "label": "Explainer on the bZx incident (2021)",
+          "url": "https://halborn.com/explained-the-bzx-hack-november-2021/",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date of 5 November 2021, over $55 million in tokens, and compromised keys as the cause."
+        },
+        {
+          "label": "rekt.news incident article (2021)",
+          "url": "https://rekt.news/bzx-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Running estimate of up to about $55 million, the affected networks, frozen funds and later use of stolen tokens on Ethereum."
+        }
+      ],
+      "confidence": "medium",
+      "contested": null,
+      "archive_discrepancy": "The archive lists the network as Ethereum. The sources describe the compromise as affecting the Polygon and BNB Chain deployments; Ethereum appears only in the later use of stolen tokens, as the archive's own note also says.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-b6a07c2c591e43ab",
+      "original_row": 71,
+      "original_label": "CoinEx Hot Wallets",
+      "date": "September 2023",
+      "archive_date": "2023-09-12",
+      "network": "Ethereum",
+      "fingerprint": "b6a07c2c591e43abc63add833aaf4d6ab47e66f05cf6b49a9dda7c2317b2d61c",
+      "original_svg_sha256": "582fb02d885bec0ab53d7da0347b1a11854baa445f3f438d2229b7e358df3f06",
+      "name": "CoinEx hot wallet breach",
+      "type": "Exchange security breach",
+      "summary": "On 12 September 2023 the exchange CoinEx detected unauthorised withdrawals from several of its hot wallets across multiple networks. Early estimates were about $27 million to $31 million; later accounts put the loss at about $54 million, and one report a week later at an estimated $70 million. The exchange suspended deposits and withdrawals, said a compromised hot-wallet key was the cause, and promised affected users full compensation.",
+      "significance": "The loss estimate more than doubled within a week, showing how slowly the true scale of a multi-network exchange breach becomes visible.",
+      "sources": [
+        {
+          "label": "News report on the CoinEx breach (2023)",
+          "url": "https://therecord.media/coinex-confirms-hack-after-31-million-allegedly-stolen",
+          "publisher": "The Record",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Detection on 12 September 2023, about $31 million per security firms, suspension of services and the compensation pledge."
+        },
+        {
+          "label": "News report on the exchange's statement (2023)",
+          "url": "https://www.theblock.co/post/250472/coinex-assures-users-that-funds-are-safe-following-exploit",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Initial figure near $28 million, the exchange's statement and its promise of full compensation."
+        },
+        {
+          "label": "News report on the cause of the breach (2023)",
+          "url": "https://cointelegraph.com/news/coinex-compromised-private-keys-behind-70-million-hack",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Estimated $70 million, a compromised hot-wallet key as the stated cause, and plans to resume withdrawals."
+        },
+        {
+          "label": "rekt.news incident article (2023)",
+          "url": "https://rekt.news/coinex-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of $54.3 million across thirteen networks and suspension of deposits and withdrawals."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Amounts differ: about $27-28M (The Block), about $31M (The Record), $54.3M (rekt.news) and an estimated $70M (Cointelegraph, a week later). rekt.news dates the drain to 13 September 2023; the other sources give 12 September.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-7856552db409fe51",
+      "original_row": 72,
+      "original_label": "Radiant Capital (October 2024)",
+      "date": "October 2024",
+      "archive_date": "2024-10-16",
+      "network": "Arbitrum",
+      "fingerprint": "7856552db409fe51e17339ab1e0e1ce9c85d68bf0f4de4c110fc4e372ea02fb1",
+      "original_svg_sha256": "78f293c2de1c28fa28dc9932dab0bc0cfcdac891e12b5504d7a0ee22413668ab",
+      "name": "Radiant Capital signer compromise",
+      "type": "Key or credential compromise",
+      "summary": "On 16 October 2024 the lending protocol Radiant Capital lost more than $50 million on Arbitrum and BNB Chain after the devices of several of its developers were compromised with malware, allowing control of the protocol's contracts to be changed. According to reporting on the project's post-mortem, the signers were shown legitimate-looking transactions while different ones were approved. Markets on other networks were paused and users were urged to revoke their approvals.",
+      "significance": "Hardware wallets and a multi-signature scheme did not help once the signers' computers were compromised; what a signer sees is itself a point of trust.",
+      "sources": [
+        {
+          "label": "News report on the Radiant Capital post-mortem (2024)",
+          "url": "https://cointelegraph.com/news/radiant-capital-attacker-compromised-multiple-developers-devices-post-mortem",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date of 16 October 2024, over $50 million lost on two networks, and the post-mortem's finding of malware on developers' devices."
+        },
+        {
+          "label": "rekt.news incident article (2024)",
+          "url": "https://rekt.news/radiant-capital-rekt2",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of over $53 million on Arbitrum and BNB Chain, compromised signer keys, and the pausing of other markets."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Cointelegraph gives over $50M and 16 October 2024; rekt.news gives over $53M in an article dated 17 October 2024.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-ecb31ff694c0e6c5",
+      "original_row": 73,
+      "original_label": "Infini",
+      "date": "February 2025",
+      "archive_date": "2025-02-24",
+      "network": "Ethereum",
+      "fingerprint": "ecb31ff694c0e6c5e5b225c261854c0749ecf5d53c698fcda61f2d8e3db8f9fc",
+      "original_svg_sha256": "04c91fdf1055aad2a3224c2a8afd5f85b375edc9b6203d67a62b144a392c93e4",
+      "name": "Infini vault withdrawal",
+      "type": "Key or credential compromise",
+      "summary": "In February 2025 about $49.5 million in stablecoins was withdrawn from a vault used by Infini, a crypto payment and savings service, through an administrative role that had not been removed after development work ended. A security firm described the cause as compromised access and privilege escalation. The founder acknowledged negligence in an earlier transfer of authority, said losses would be covered in full, and offered a share of the funds as a reward for their return.",
+      "significance": "An administrative permission left in place after a handover stayed dormant for months, showing that access reviews matter as much as code reviews.",
+      "sources": [
+        {
+          "label": "News report on the Infini loss (2025)",
+          "url": "https://decrypt.co/307513/crypto-neo-bank-infini-50-million-exploit",
+          "publisher": "Decrypt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of $49.5 million in two withdrawals, the retained administrative rights, and the founder's statements on compensation."
+        },
+        {
+          "label": "rekt.news incident article (2025)",
+          "url": "https://rekt.news/infini-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About $49.5 million withdrawn using a retained administrative role, the founder's pledge to cover losses and the reward offer."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Decrypt dates the event to 24 February 2025; rekt.news, published that day, places it late on the preceding Sunday evening.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-f447ad5114dd01d7",
+      "original_row": 74,
+      "original_label": "Mercado Bitcoin Hot Wallets",
+      "date": "November 2026",
+      "archive_date": "2026-11-02",
+      "network": "Ethereum",
+      "fingerprint": "f447ad5114dd01d78847799bf82b34f9b2ac04b97bbc5a81370eb753fa81ff68",
+      "original_svg_sha256": "613c9a23c034b93c2ed57418d2933dd96f368357d533b2033eb01a9098a64b20",
+      "name": "Mercado Bitcoin hot wallet breach",
+      "type": "Exchange security breach",
+      "summary": "On 2 November 2026 Mercado Bitcoin, described in reports as Brazil's largest crypto exchange, suspended deposits and withdrawals after its hot wallets on multiple networks were drained and customer deposit addresses were then emptied. Independent estimates ranged from more than $46 million to about $49 million, while the exchange was reported as citing about $38 million still involved after roughly $11 million had been blocked by token issuers. The exchange said customers would not lose assets; the cause was not disclosed in the sources reviewed.",
+      "significance": "Token issuers froze a sizeable share within hours, while the exchange's and analysts' loss figures diverged, illustrating both the reach and limits of rapid response.",
+      "sources": [
+        {
+          "label": "News report on the Mercado Bitcoin incident (2026)",
+          "url": "https://therecord.media/mercado-bitcoin-brazil-cryptocurrency-heist",
+          "publisher": "The Record",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Suspension of deposits and withdrawals, more than $46 million in outflows, the exchange's statement and the dispute over customer funds."
+        },
+        {
+          "label": "Incident response note (2026)",
+          "url": "https://www.chainalysis.com/blog/chainalysis-response-mercado-bitcoin/",
+          "publisher": "Chainalysis",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Approximately $49 million taken on 2 November 2026 across many networks, and freezes of stolen stablecoins."
+        },
+        {
+          "label": "On-chain investigation report (2026)",
+          "url": "https://bitquery.io/investigations/mercado-bitcoin-hack",
+          "publisher": "Bitquery",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Count of $48.6 million on eleven networks, emptied deposit addresses, frozen amounts and the exchange's own figures."
+        },
+        {
+          "label": "rekt.news incident article (2026)",
+          "url": "https://rekt.news/mercado-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Timeline of the drain, the differing loss figures, the exchange's statements and its promise to replace customer assets."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Figures differ: more than $46M (The Record), about $49M on 17 networks (Chainalysis), $48.6M on 11 networks (Bitquery), and about $36-38M involved per the exchange as reported. The exchange's statement that customers were not harmed was disputed by analysts who pointed to emptied deposit addresses.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-485e08dc2b6a4b3a",
+      "original_row": 75,
+      "original_label": "KyberSwap Elastic",
+      "date": "November 2023",
+      "archive_date": "2023-11-22",
+      "network": "Ethereum",
+      "fingerprint": "485e08dc2b6a4b3aeadcb89c3d18a37666dc7d9424961a2091d6b3696792f0f3",
+      "original_svg_sha256": "6b11decf0501abe0706cad71d160a9d4d0086a20697385ee76c2243e33a61fc0",
+      "name": "KyberSwap Elastic pool drain",
+      "type": "Smart-contract security failure",
+      "summary": "On 22 November 2023 liquidity pools of KyberSwap Elastic were drained on several networks through a precision error in its swap calculations. Early independent estimates put the loss at about $48 million, while the project's later post-mortem counted about $55.2 million taken from affected pools. The project reported recovering part of the funds and said grants covering affected users' losses had been distributed through a treasury grant programme.",
+      "significance": "A rounding discrepancy far too small to notice in normal use was enough to empty audited pools, a lesson in how unforgiving financial arithmetic is.",
+      "sources": [
+        {
+          "label": "Project post-mortem of the Elastic incident (2024)",
+          "url": "https://blog.kyberswap.com/post-mortem-kyberswap-elastic-exploit/",
+          "publisher": "KyberSwap",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Date, about $55.2 million taken from affected pools, the rounding cause, partial recovery and the treasury grant programme."
+        },
+        {
+          "label": "rekt.news incident article (2023)",
+          "url": "https://rekt.news/kyberswap-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of over $48 million across six networks and the project's prompt confirmation and advice to withdraw."
+        },
+        {
+          "label": "Explainer on the KyberSwap incident (2023)",
+          "url": "https://halborn.com/blog/post/explained-the-kyberswap-hack-november-2023",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Estimated $48 million taken from the concentrated liquidity product through an arithmetic precision error."
+        }
+      ],
+      "confidence": "high",
+      "contested": "rekt.news and Halborn give about $48M (rekt.news: six networks); the project's own post-mortem gives about $55.2M taken from affected pools and about $56.2M in affected assets overall.",
+      "archive_discrepancy": "The archive's loss claim of about $48M matches early estimates; the project's later post-mortem gives about $55.2M.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-897c2de73dd55d77",
+      "original_row": 76,
+      "original_label": "PancakeBunny",
+      "date": "May 2021",
+      "archive_date": "2021-05-19",
+      "network": "BNB Chain",
+      "fingerprint": "897c2de73dd55d7701e1b69ffb3a17b0f4801ced88b0c75fe1551c5fcce6a979",
+      "original_svg_sha256": "4d3185564aaddaa37a824e19c52f5f46e02a04266706b7f4e547c4f8dbc22478",
+      "name": "PancakeBunny price manipulation",
+      "type": "Price-feed manipulation",
+      "summary": "In May 2021 the yield aggregator PancakeBunny on BNB Chain was hit by a price manipulation carried out with flash loans, which caused a large quantity of its token to be issued and sold. Independent accounts put the proceeds at about $45 million, and one reported the token's price falling from about $146 to about $6. The team said it would stop calculating prices internally and rely on an external price feed.",
+      "significance": "Valuing assets from prices that can be moved within one transaction proved unsafe, and the event became a standard example of that risk.",
+      "sources": [
+        {
+          "label": "rekt.news incident article (2021)",
+          "url": "https://rekt.news/pancakebunny-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of $45 million, manipulation of pool prices with flash loans, and the fall in the token's price."
+        },
+        {
+          "label": "Explainer on the PancakeBunny incident (2021)",
+          "url": "https://halborn.com/blog/post/explained-the-pancakebunny-protocol-hack-may-2021",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date of 19 May 2021, proceeds worth approximately $45 million, and the team's move to an external price feed."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Halborn dates the event to 19 May 2021; the rekt.news article is dated 20 May 2021.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-a17fdb804728f226",
+      "original_row": 77,
+      "original_label": "Hedgey Finance",
+      "date": "April 2024",
+      "archive_date": "2024-04-19",
+      "network": "Ethereum",
+      "fingerprint": "a17fdb804728f226fcd10e78eae5247abd984e0f03301312315b89cae25aa517",
+      "original_svg_sha256": "f16fc71a7d094bf6771f8b255e5601902d65fcbdb61b588b19855915b5aa0426",
+      "name": "Hedgey Finance approval flaw",
+      "type": "Smart-contract security failure",
+      "summary": "On 19 April 2024 the token vesting and lockup platform Hedgey Finance lost funds on Ethereum and Arbitrum through a flaw in how one of its contracts handled token approvals. One account put the loss at about $44.7 million, of which roughly $2.1 million was on Ethereum and about $42.6 million was in a single token on Arbitrum; another gave an estimated $45 million. The project urged users with active claims to cancel them.",
+      "significance": "A permission granted during a routine step was never withdrawn, showing that leftover approvals can be as dangerous as direct transfers.",
+      "sources": [
+        {
+          "label": "Analysis of the Hedgey Finance incident (2024)",
+          "url": "https://blog.verichains.io/p/approval-error-vulnerability-analyzing",
+          "publisher": "Verichains",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date of 19 April 2024, estimated loss of $45 million and the approval-handling flaw."
+        },
+        {
+          "label": "rekt.news incident article (2024)",
+          "url": "https://rekt.news/hedgey-finance-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Losses of just over $2.1 million on Ethereum and roughly $42.6 million on Arbitrum, and the project's advice to users."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "rekt.news gives about $44.7M in total ($2.1M on Ethereum, $42.6M on Arbitrum); Verichains gives an estimated $45M.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-03182d3f0956a91c",
+      "original_row": 78,
+      "original_label": "GMX V1",
+      "date": "July 2025",
+      "archive_date": "2025-07-09",
+      "network": "Arbitrum",
+      "fingerprint": "03182d3f0956a91c4e4c8f225bbc7975f9434fab042228c7acdc5ec9a32626ef",
+      "original_svg_sha256": "459da76f537371978913d0047df3dd1f28ea9822f2b87dc9a20cf1eb06af5ebd",
+      "name": "GMX V1 pool drain and return",
+      "type": "Smart-contract security failure",
+      "summary": "On 9 July 2025 about $42 million was drained from the liquidity pool of GMX V1 on Arbitrum through a reentrancy flaw. The project paused trading and token issuance on that version and offered a bounty with a promise of no legal action. The funds were subsequently returned, with about $5 million kept as the bounty.",
+      "significance": "A negotiated bounty brought back most of the funds within days, an outcome that depended on the taker's choice rather than on any safeguard.",
+      "sources": [
+        {
+          "label": "rekt.news incident article (2025)",
+          "url": "https://rekt.news/gmx-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, network, loss of about $42 million, the pause of the first version, the bounty offer and the return of funds."
+        },
+        {
+          "label": "Explainer on the GMX incident (2025)",
+          "url": "https://halborn.com/blog/post/explained-the-gmx-hack-july-2025",
+          "publisher": "Halborn",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of $42 million through a reentrancy flaw, a $5 million bounty and return of the remaining funds."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The project's first statement cited approximately $40M, later accounts $42M; the bounty was first offered at 10 percent (about $4M) and reported as $5M when paid, per rekt.news.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-98610e0a20b5ebb0",
+      "original_row": 79,
+      "original_label": "Stake Hot Wallet",
+      "date": "September 2023",
+      "archive_date": "2023-09-04",
+      "network": "Ethereum",
+      "fingerprint": "98610e0a20b5ebb08c40e78b4d2271ae1fbd4fc3b8783b1bb7a5687918fad54e",
+      "original_svg_sha256": "63149c498049763515e4cf7e0bc867522a31a0a7c6d99c10a66589602d0d8793",
+      "name": "Stake hot wallet theft",
+      "type": "Key or credential compromise",
+      "summary": "In early September 2023 about $41 million was taken from hot wallets of the online casino and betting platform Stake on Ethereum, BNB Chain and Polygon. Deposits and withdrawals were reported to have resumed within hours, and the platform reportedly said customer funds would not be affected. The theft was attributed by U.S. law enforcement to a North Korean state-linked group.",
+      "significance": "Official attribution came within two days, placing the theft in a documented series of hot-wallet compromises during 2023.",
+      "sources": [
+        {
+          "label": "FBI press release on the Stake.com theft (September 2023)",
+          "url": "https://web.archive.org/web/20260128024743/https://www.fbi.gov/news/press-releases/fbi-identifies-lazarus-group-cyber-actors-as-responsible-for-theft-of-41-million-from-stakecom",
+          "publisher": "Federal Bureau of Investigation (archived copy)",
+          "accessed": "2026-12-20",
+          "kind": "official",
+          "supports": "Theft of approximately $41 million on or about 4 September 2023 on three networks, attributed by the FBI to a North Korean state-linked group."
+        },
+        {
+          "label": "rekt.news incident article (2023)",
+          "url": "https://rekt.news/stake-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of over $41 million from hot wallets on three networks and the resumption of deposits and withdrawals."
+        }
+      ],
+      "confidence": "high",
+      "contested": "The FBI dates the theft to on or about 4 September 2023; the rekt.news article, dated 4 September 2023, describes the losses as having occurred the day before.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-c6e91f9e07e4989a",
+      "original_row": 80,
+      "original_label": "UXLink Multisig",
+      "date": "September 2025",
+      "archive_date": "2025-09-22",
+      "network": "Ethereum",
+      "fingerprint": "c6e91f9e07e4989a65c9842937f1a66527dd3a1cb0eaaed54dd58a966cc0775b",
+      "original_svg_sha256": "e859de01080ad6d11cea8ef6c9554d4d9516dd6c9e6c3a2d6f8047fba734dc03",
+      "name": "UXLINK treasury wallet takeover",
+      "type": "Key or credential compromise",
+      "summary": "On 22 September 2025 control of a multi-signature treasury wallet of the UXLINK project was taken over, after which assets were withdrawn and very large quantities of the project's token were issued without authorisation on Arbitrum. A forensic report put the realised proceeds at more than $41 million, while other estimates ranged from about $11 million to about $45 million, and the token's price fell by about 70 percent. The project announced a swap to a new token contract with a fixed supply.",
+      "significance": "Losing control of one administrative wallet exposed both the treasury and the token supply, showing how far a single privileged account can reach.",
+      "sources": [
+        {
+          "label": "Forensic report on the UXLINK incident (2025)",
+          "url": "https://research.blockscope.co/uxlink-exploit-analysis",
+          "publisher": "Blockscope",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Over $41 million in realised proceeds, the wallet takeover, unauthorised token issuance and the range of other estimates."
+        },
+        {
+          "label": "News report on the UXLINK token swap (2025)",
+          "url": "https://crypto.news/uxlink-token-swap-hacker-continues-minting-tokens-2025/",
+          "publisher": "crypto.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Disclosure on 22 September 2025, the fall of more than 70 percent in the token's price, and the planned token swap."
+        },
+        {
+          "label": "rekt.news incident article (2025)",
+          "url": "https://rekt.news/uxlink-rekt",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Headline figure of about $41 million, the takeover of the multi-signature wallet and the swap to a fixed-supply contract."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Amounts differ: more than $41M in realised proceeds (Blockscope, rekt.news), about $11.3M initially withdrawn plus about $28.1M from sold tokens (crypto.news), and industry estimates from about $11.6M to about $45M. How access to the wallet was obtained is not established in these sources.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    }
+  ]
+}

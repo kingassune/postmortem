@@ -1,0 +1,522 @@
+{
+  "schema": "postmortem-historical-narratives-v1",
+  "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+  "records": [
+    {
+      "id": "H-4a1b96b166de3786",
+      "original_row": 17,
+      "original_label": "Gatecoin",
+      "date": "May 2016",
+      "archive_date": "2016-05-09",
+      "network": "Bitcoin",
+      "fingerprint": "4a1b96b166de37860195af37b6396a0516b009536e0f332006ca61b4fab0cd08",
+      "original_svg_sha256": "312540707e7f8cf4aa2f4f5e36ca68f06c21f9fdab1cd4cef58606e585aba015",
+      "name": "Gatecoin hot wallet breach",
+      "type": "Exchange security breach",
+      "summary": "A Hong Kong exchange confirmed that an outside party breached its systems between 9 and 12 May 2016, so that deposits bypassed its multi-signature cold storage and went to hot wallets. It reported losing about 185,000 ETH and 250 BTC, roughly USD 2 million and about 15% of its crypto-asset deposits. Services were suspended, and the exchange said it was raising funds in the hope of reimbursing affected customers.",
+      "significance": "An early case showing that cold-storage policies protect customers only if the systems routing deposits into them cannot be altered.",
+      "sources": [
+        {
+          "label": "Exchange official statement on the hot wallet breach (archived copy, May 2016)",
+          "url": "https://web.archive.org/web/20160514153212/https://gatecoin.com/",
+          "publisher": "Gatecoin (archived copy)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Breach period, bypass of cold storage, loss of 185,000 ETH and 250 BTC (about USD 2 million, 15% of deposits), suspension, reimbursement intent."
+        },
+        {
+          "label": "News report on the breach (May 2016)",
+          "url": "https://www.coindesk.com/markets/2016/05/16/gatecoin-claims-2-million-in-bitcoins-and-ethers-lost-in-security-breach",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Corroborates the amounts, the 9 May start, the bypass of cold storage and the planned withdrawal portal; values loss at about USD 2.14 million."
+        }
+      ],
+      "confidence": "high",
+      "contested": "The exchange's statement gives about USD 2 million; the news report valued the same assets at about USD 2.14 million at press time.",
+      "archive_discrepancy": "The archive files this row under Bitcoin, but the exchange's statement shows most of the loss was ether (185,000 ETH against 250 BTC), and the breach ran over several days from 9 May rather than a single day.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-9dbf0326a03a2a37",
+      "original_row": 20,
+      "original_label": "Parity Multisig Wallet (July 2017)",
+      "date": "July 2017",
+      "archive_date": "2017-07-19",
+      "network": "Ethereum",
+      "fingerprint": "9dbf0326a03a2a3719c27be4fa69aacc9857fd231a8d9dcaede4bb083def75ec",
+      "original_svg_sha256": "09466549ee09ce3490875b415f159ca2a11b9afe56de59c6baca79d0aa084615",
+      "name": "Parity multi-signature wallet theft (July 2017)",
+      "type": "Smart-contract security failure",
+      "summary": "On 19 July 2017 a flaw in the multi-signature wallet code shipped with a widely used Ethereum client was exploited, and three wallets holding large balances were emptied. Reports put the loss at about 150,000 ETH, roughly USD 30 million at the time. A self-described white-hat group used the same flaw to take control of the other vulnerable wallets, out of 596 in total, with the stated aim of returning them to their owners. The vendor disabled the faulty code and published a postmortem the next day.",
+      "significance": "The vendor traced the flaw to a contract restructuring that was mislabelled as a user-interface change and so received lighter review, a lasting lesson in change control for contract code.",
+      "sources": [
+        {
+          "label": "Vendor postmortem (archived copy, 20 July 2017)",
+          "url": "https://web.archive.org/web/20170904203340/https://blog.parity.io/the-multi-sig-hack-a-postmortem/",
+          "publisher": "Parity Technologies (archived copy)",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Date, three wallets compromised out of 596 vulnerable, white-hat group securing the rest, unguarded set-up logic, review failure, code disabled."
+        },
+        {
+          "label": "News report on the theft (19 July 2017)",
+          "url": "https://www.coindesk.com/markets/2017/07/19/30-million-ether-reported-stolen-due-to-parity-wallet-breach",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About 150,000 ETH (roughly USD 30 million) taken; about 377,000 ETH reported secured by white-hat actors; vendor rated the bug critical."
+        },
+        {
+          "label": "Security-firm technical analysis (July 2017)",
+          "url": "https://www.openzeppelin.com/news/on-the-parity-wallet-multisig-hack-405a8c12e8f7",
+          "publisher": "OpenZeppelin",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Gives 153,037 ETH (about USD 30 million) and describes the cause as a missing access restriction on wallet set-up logic."
+        }
+      ],
+      "confidence": "high",
+      "contested": "Loss figures differ slightly: about 150,000 ETH in the news report citing the vendor, 153,037 ETH in the security-firm analysis.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-9e2093f9effac889",
+      "original_row": 22,
+      "original_label": "Tether treasury",
+      "date": "November 2017",
+      "archive_date": "2017-11-19",
+      "network": "Bitcoin",
+      "fingerprint": "9e2093f9effac889cca5c232932c8eec9a8d4cf6c3ab8c0e9e9304c63565e4dd",
+      "original_svg_sha256": "7dc044f3b338c64b0973799a0c2f6c30f30ce37d0eddc4b4d606436f34b4a70f",
+      "name": "Tether treasury wallet theft",
+      "type": "Key or credential compromise",
+      "summary": "The stablecoin issuer announced that 30,950,010 USDT, about USD 31 million, had been removed from its treasury wallet on 19 November 2017 by an external attacker. It said it would not redeem the taken tokens, suspended its back-end wallet service, and issued new builds of the underlying token-layer software, in effect a temporary hard fork, to stop the tokens moving from the attacker's address. Some exchanges paused services for the token after the announcement. The issuer did not publish how the wallet was accessed.",
+      "significance": "The response showed that an issuer of a centrally managed token can refuse redemption and change network rules to strand taken funds, a power absent from bearer assets.",
+      "sources": [
+        {
+          "label": "Issuer's critical announcement (21 November 2017)",
+          "url": "https://tether.io/news/tether-critical-announcement/",
+          "publisher": "Tether",
+          "accessed": "2026-12-20",
+          "kind": "primary",
+          "supports": "Amount (30,950,010 USDT), date of removal, refusal to redeem, suspension of wallet service, new software builds described as a temporary hard fork."
+        },
+        {
+          "label": "News report on the announcement (November 2017)",
+          "url": "https://www.coindesk.com/markets/2017/11/21/tether-claims-30-million-in-us-dollar-token-stolen/",
+          "publisher": "CoinDesk",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Corroborates the amount and date, the planned blacklisting through an emergency fork, and exchanges pausing services for the token."
+        }
+      ],
+      "confidence": "high",
+      "contested": null,
+      "archive_discrepancy": "The archive class is key compromise, but the issuer's announcement does not state how the treasury wallet was accessed; the cause is unconfirmed in the sources read.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-b08fb4ec0b3c7ed1",
+      "original_row": 23,
+      "original_label": "Proof of Weak Hands Coin",
+      "date": "February 2018",
+      "archive_date": "2018-02-01",
+      "network": "Ethereum",
+      "fingerprint": "b08fb4ec0b3c7ed15579fa65c84778296f858d48e51b86e140f5ce5350ce029f",
+      "original_svg_sha256": "aa58ec15fe2537bd24158e5fea0443b649f0ed832c58c816b77d153c21371447",
+      "name": "Proof of Weak Hands Coin contract drain",
+      "type": "Smart-contract security failure",
+      "summary": "A token contract that openly presented itself as a pyramid-style game was drained through an arithmetic flaw in its token accounting. Published write-ups put the loss at about 866 ETH, described in one as roughly USD 800,000. The flaw let an account acquire an enormous token balance and, because payouts were proportional to holdings, claim the ether held by the contract. The write-ups treat the flaw as a coding error rather than a deliberate backdoor; no recovery is reported in the sources read.",
+      "significance": "A small, heavily copied contract showed how one unchecked arithmetic operation can empty a pool, before safe-arithmetic defaults became standard.",
+      "sources": [
+        {
+          "label": "Contemporary community write-up of the incident",
+          "url": "https://steemit.com/cryptocurrency/@bitburner/proof-of-weak-hands-powh-coin-hacked-866-eth-stolen",
+          "publisher": "Steemit (individual author)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Loss of just over 866 ether, the contract's self-description, arithmetic flaw inflating a token balance, view that it was not deliberate."
+        },
+        {
+          "label": "Security-vendor retrospective analysis",
+          "url": "https://blog.solidityscan.com/?p=11",
+          "publisher": "SolidityScan",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Corroborates 866 ether taken (headline about USD 800,000) and attributes it to an unsigned integer underflow in token transfer logic."
+        }
+      ],
+      "confidence": "low",
+      "contested": "The sources label the flaw differently: the contemporary write-up says integer overflow, the later analysis says unsigned integer underflow. Neither page gives an exact date.",
+      "archive_discrepancy": "Neither source read states the incident date, so the archive date of 2018-02-01 is not confirmed by this review; one source's context points to early 2018.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-7a06d9f11e650fbb",
+      "original_row": 24,
+      "original_label": "Fomo3D round one block stuffing",
+      "date": "August 2018",
+      "archive_date": "2018-08-22",
+      "network": "Ethereum",
+      "fingerprint": "7a06d9f11e650fbb2061b320442e26b4a704e1277547e943d73e5b67eb49c349",
+      "original_svg_sha256": "fdadd66a1c335c961e5dadaa11e395ff99ac0e59cbdbe68f75e919a81bedd3ed",
+      "name": "Fomo3D first-round ending",
+      "type": "Transaction-inclusion manipulation of an on-chain game",
+      "summary": "The first round of an Ethereum countdown game, in which the last buyer before the timer expired took the jackpot, ended on 22 August 2018 with a prize of about 10,469 ETH, reported as just under USD 3 million. Analysts concluded that the winner crowded blocks with high-fee transactions so that rival purchases could not be included until the timer ran out. The payout followed the contract's rules; the game's developers described the tactic as part of the game, and commentators debated whether it was cheating.",
+      "significance": "It became the reference case for block stuffing: any contract whose outcome depends on a deadline can be decided by whoever can afford to keep others out of blocks.",
+      "sources": [
+        {
+          "label": "Independent technical analysis of the round ending (October 2018)",
+          "url": "https://solmaz.io/2018/10/18/anatomy-block-stuffing/",
+          "publisher": "Individual researcher's site",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "End date, prize of 10,469 ETH, crowding of blocks with high-fee transactions, later rounds ending the same way."
+        },
+        {
+          "label": "News report on the win (August 2018)",
+          "url": "https://www.vice.com/en/article/fomo3d-winner-clogged-ethereum-blockchain",
+          "publisher": "Vice (Motherboard)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Game rules, prize of over 10,000 ETH (just under USD 3 million), developers' estimate of the winner's cost and their view that it was not cheating."
+        },
+        {
+          "label": "News report on the payout (August 2018)",
+          "url": "https://thenextweb.com/news/exit-scam-ethereum-jackpot",
+          "publisher": "The Next Web",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Prize of 10,469 ETH valued at about USD 2.8 million; notes contemporaneous, unproven allegations of unfair play."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Dollar value of the prize differs by source: just under USD 3 million in one report, about USD 2.8 million in another.",
+      "archive_discrepancy": "The sources describe a prize paid out under the game's own rules after other players' transactions were crowded out, not a theft of deposited funds; the 10,469 ETH is the winner's prize, not a loss figure.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-adb315e110c7d2cf",
+      "original_row": 25,
+      "original_label": "Pure Bit ICO exit",
+      "date": "November 2018",
+      "archive_date": "2018-11-09",
+      "network": "Ethereum",
+      "fingerprint": "adb315e110c7d2cf63dd597c86742ae10f198852e527e435382973f1513e3056",
+      "original_svg_sha256": "172305e44ab74dfb18f9f92179aac42ec4a8f65e725b02ac50606d9457b902dd",
+      "name": "Pure Bit token-sale exit",
+      "type": "Operator withdrawal of user funds",
+      "summary": "A South Korean exchange project that had been raising ether through a token sale abruptly closed its website and chat channels on 9 November 2018 and moved the collected funds out. Reports put the amount at about 13,000 ETH, roughly USD 2.8 million. A later report says the operator issued an apology through local media, that an exchange froze accounts linked to the funds, and that partial refunds began with a promise to return all the ether; the amounts actually refunded are not given.",
+      "significance": "An anonymous team, a referral-driven sale and a single collection wallet were all visible beforehand, a pattern that recurs in operator-exit cases.",
+      "sources": [
+        {
+          "label": "News report on the closure (9 November 2018)",
+          "url": "https://techcrunch.com/2018/11/09/pure-bit-a-south-korean-exchange-pulls-a-2-8-million-exit-scam",
+          "publisher": "TechCrunch",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Abrupt shutdown, about 13,000 ETH (about USD 2.8 million) moved from the collection wallet, anonymous team."
+        },
+        {
+          "label": "Follow-up report on apology and refunds (November 2018)",
+          "url": "https://coingeek.com/purebit-exchange-operator-repents-issues-refunds-after-exit-scam",
+          "publisher": "CoinGeek",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Operator's public apology, frozen accounts at another exchange, partial refunds begun and promise to return all ether."
+        },
+        {
+          "label": "Research repository incident entry",
+          "url": "https://github.com/1712n/dn-institute/blob/main/content/research/cyberattacks/incidents/2018-11-09-Pure-Bit.md",
+          "publisher": "DN Institute (open research repository)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Gives 13,678 ETH (about USD 2.8 million) withdrawn in two movements on 9 November 2018 after a sale that opened on 5 November."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Amounts differ: about 13,000 ETH in news reports, 13,678 ETH in the research entry, and 16,000 ETH in the operator's own statement as reported. One report also mentions a figure of about USD 30 million that the other sources do not support.",
+      "archive_discrepancy": "The archive loss claim does not reflect the reported apology and start of refunds; how much was ultimately returned is not established in the sources read.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-25b17ec7e8eff423",
+      "original_row": 26,
+      "original_label": "CoinBene",
+      "date": "March 2019",
+      "archive_date": "2019-03-25",
+      "network": "Ethereum",
+      "fingerprint": "25b17ec7e8eff42387698f67d7a9482ab175b416cc6ea999041f8b652cd1579c",
+      "original_svg_sha256": "8591c930a3bfef662b2cc2b41a73484a5c35ed2f98f0a1a8d09e47da838b0f45",
+      "name": "CoinBene unexplained hot-wallet outflows",
+      "type": "Suspected exchange security breach (denied by the exchange)",
+      "summary": "On 25 March 2019 large transfers left the exchange's hot wallet for a newly created address, and the tokens were then sold and moved to other exchanges. A blockchain analytics firm estimated the outflow at about USD 105 million across more than a hundred tokens and said it bore the hallmarks of a breach. The exchange said it was carrying out wallet maintenance, denied being hacked and said customer funds were safe. One affected token project disputed that account and said it was considering legal action.",
+      "significance": "The case shows how public ledger data lets outsiders question an exchange's account of events, while leaving the cause unconfirmed when the operator stays silent.",
+      "sources": [
+        {
+          "label": "Investigative news feature (April 2019)",
+          "url": "https://cointelegraph.com/news/over-100-million-missing-coinbene-claims-maintenance-a-month-of-questions-point-toward-a-hack",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Outflows on 25 March 2019, analytics-firm estimate of about USD 105 million, exchange's maintenance explanation and denial, token project's dispute."
+        },
+        {
+          "label": "Research repository incident entry",
+          "url": "https://github.com/1712n/dn-institute/blob/main/content/research/cyberattacks/incidents/2019-03-25-CoinBene.md",
+          "publisher": "DN Institute (open research repository)",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Timeline of the outflows and public statements, estimate of about USD 105.15 million, no official incident statement, cause unconfirmed."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The exchange denied any breach and attributed the disruption to maintenance; the loss figure of about USD 105 million is an outside analytics estimate, and the feature article notes disagreement among analysts about which tokens were taken.",
+      "archive_discrepancy": "The archive class of key compromise is not confirmed: no source read establishes the cause, and the exchange never acknowledged a breach.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-e8b406091959700d",
+      "original_row": 27,
+      "original_label": "Binance (May 2019)",
+      "date": "May 2019",
+      "archive_date": "2019-05-07",
+      "network": "Bitcoin",
+      "fingerprint": "e8b406091959700dbffcff30a60b190133721e5c39e89bb5fe23c5a554ab05ea",
+      "original_svg_sha256": "d2d9c986d57c703240f3c23a501cb74b8f7bcd97543f662b9e2635a2d673d44c",
+      "name": "Binance hot wallet breach (May 2019)",
+      "type": "Exchange security breach",
+      "summary": "On 7 May 2019 the exchange disclosed a large-scale security breach in which about 7,000 BTC, roughly USD 40 million at the time, was withdrawn from its hot wallet in a single transaction. It said the attackers had obtained user access credentials through a variety of techniques including phishing and malware, and that the wallet held about 2% of its bitcoin holdings. Deposits and withdrawals were paused for about a week while systems were reviewed, and the exchange said its emergency fund would cover the loss in full.",
+      "significance": "A widely cited case of an exchange absorbing a breach from a pre-funded reserve, and of the exposure created by user credentials collected patiently over time.",
+      "sources": [
+        {
+          "label": "Security news report on the breach (May 2019)",
+          "url": "https://securityaffairs.com/85157/cyber-crime/binance-exchange-hacked.html",
+          "publisher": "Security Affairs",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About 7,000 BTC (about USD 41 million) in one withdrawal, credentials obtained by phishing and malware, 2% of holdings, week-long pause, emergency fund cover."
+        },
+        {
+          "label": "Encyclopaedia article on the exchange",
+          "url": "https://en.wikipedia.org/wiki/Binance",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Breach announced 7 May 2019, roughly 7,000 bitcoin worth about USD 40 million, transactions halted for a week, pledge to repay from an emergency fund."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Valuation differs slightly: about USD 41 million in the security news report, about USD 40 million in the encyclopaedia article.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-b5c8bd9430b6cc87",
+      "original_row": 28,
+      "original_label": "bZx (February 2020)",
+      "date": "February 2020",
+      "archive_date": "2020-02-15",
+      "network": "Ethereum",
+      "fingerprint": "b5c8bd9430b6cc87a0e2fe110ece6bf527fa4f170a4bc8cd032f768fc5219838",
+      "original_svg_sha256": "b312c912fa10171abba2ddd8b3d8de1d7474a86ceb0789b31a5126c1acc56b1d",
+      "name": "bZx first incident (February 2020)",
+      "type": "Smart-contract security failure",
+      "summary": "On 15 February 2020 (UTC) a decentralised lending protocol was exploited in a single transaction that used a large uncollateralised loan to open a leveraged position its safety check should have rejected. The project's post-mortem, as reported, put the loss at about 1,193 ETH, then roughly USD 300,000 to 350,000; an independent analysis estimated about USD 620,000 of lost equity for the lending pool. The team paused the affected contract, took its trading front end offline, said remaining funds were safe and later reported the flaw patched.",
+      "significance": "Widely treated as the first prominent flash-loan exploit, it showed that capital is no barrier once a logic flaw can be reached within one transaction.",
+      "sources": [
+        {
+          "label": "News report on the exploit (15-17 February 2020)",
+          "url": "https://www.theblock.co/post/56134/defi-lending-protocol-bzx-exploited-a-portion-of-eth-lost",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Disclosure date, contract paused and front end taken offline, statement that remaining funds were safe, loss estimates."
+        },
+        {
+          "label": "Independent technical analysis of both incidents",
+          "url": "https://www.palkeo.com/en/projets/ethereum/bzx.html",
+          "publisher": "Individual researcher's site",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Time of the transaction, attacker profit of about USD 370,000, pool equity loss of about USD 620,000, logic flaw in the collateral check."
+        },
+        {
+          "label": "News report on the second incident citing the project's post-mortem",
+          "url": "https://www.theblock.co/post/56207/bzx-exploit-flash-loan",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "States the project's post-mortem reported 1,193 ETH (about USD 298,000) lost in the first incident."
+        },
+        {
+          "label": "News report on both incidents (February 2020)",
+          "url": "https://cointelegraph.com/news/decentralized-lending-protocol-bzx-hacked-twice-in-a-matter-of-days",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About 1,193 ETH profit (nearly USD 318,000), safety checks not triggered because of a contract bug, team said the bug was patched."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Figures differ: 1,193 ETH valued at about USD 298,000, USD 318,000 or USD 350,000 depending on the report; one analysis puts attacker profit near USD 370,000 and the pool's equity loss near USD 620,000. One report dates the incident 14 February, others 15 February (UTC).",
+      "archive_discrepancy": "The archive class is flash loan; the independent analysis attributes the loss to a logic flaw in a collateral check, with the uncollateralised loan only supplying capital.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-762881b07feb63c4",
+      "original_row": 29,
+      "original_label": "bZx (Feb 18 2020)",
+      "date": "February 2020",
+      "archive_date": "2020-02-18",
+      "network": "Ethereum",
+      "fingerprint": "762881b07feb63c436dee38edd4ff1f7a74c33091e534af56c9f7d49b5ecac15",
+      "original_svg_sha256": "e558ab5343897e3a87f42e56597c8514bc419192458a0df8fdc31b2cdf8d1381",
+      "name": "bZx second incident (February 2020)",
+      "type": "Price-feed manipulation",
+      "summary": "On 18 February 2020, three days after its first incident, the same lending protocol was exploited again. Reports estimated the loss at about 2,388 ETH, roughly USD 640,000. The project's co-founder described it as an apparent oracle manipulation: the reported price of a synthetic dollar token used as collateral was pushed up within one transaction, allowing more ether to be borrowed than the collateral supported. The protocol was paused again and the team said it would adopt a different price-oracle design.",
+      "significance": "Coming days after the first incident, it made price-feed design a central concern for lending protocols that rely on thin on-chain markets.",
+      "sources": [
+        {
+          "label": "News report on the second incident (18 February 2020)",
+          "url": "https://www.theblock.co/post/56207/bzx-exploit-flash-loan",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, estimated 2,388 ETH (nearly USD 645,000) lost, co-founder's oracle manipulation description, protocol paused, planned oracle change."
+        },
+        {
+          "label": "Independent technical analysis of both incidents",
+          "url": "https://www.palkeo.com/en/projets/ethereum/bzx.html",
+          "publisher": "Individual researcher's site",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Time of the transaction, about 2,378 ETH held by the attacker afterwards, protocol loss of about USD 600,000, manipulated collateral price."
+        },
+        {
+          "label": "News report on both incidents (February 2020)",
+          "url": "https://cointelegraph.com/news/decentralized-lending-protocol-bzx-hacked-twice-in-a-matter-of-days",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Second incident on 18 February, estimated 2,388 ETH (nearly USD 636,000), team's statement on preventing user losses and changing oracles."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Amounts differ: 2,388 ETH (about USD 645,000 or USD 636,000) in news reports, 2,378 ETH and a protocol loss of about USD 600,000 in the independent analysis.",
+      "archive_discrepancy": "The archive records no loss amount for this row; the sources read estimate about 2,378 to 2,388 ETH.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-9743677ccf9a95f0",
+      "original_row": 30,
+      "original_label": "Lendf.Me",
+      "date": "April 2020",
+      "archive_date": "2020-04-19",
+      "network": "Ethereum",
+      "fingerprint": "9743677ccf9a95f0a0521558d1bf853226f3a87c077d40cf3df73199ba211102",
+      "original_svg_sha256": "0db14e920380f5680990f84cdd429e28f915aa552ef3616deebab0a8eea44ec4",
+      "name": "Lendf.Me lending market drain",
+      "type": "Smart-contract security failure",
+      "summary": "On 18-19 April 2020 a lending market operated by a decentralised-finance project was drained of nearly USD 25 million in assets through a reentrancy flaw arising from the interaction between the market and a token standard with transfer callbacks. The project paused its contracts, contacted law enforcement and asked exchanges to block the funds. Within days almost all of the assets were sent back, reportedly after the person responsible exposed identifying data, and the project said the funds would be redistributed to users.",
+      "significance": "It showed that a lending market can be safe with ordinary tokens and unsafe with one whose standard adds callbacks, so every listed asset is part of the attack surface.",
+      "sources": [
+        {
+          "label": "Security-firm analysis of the incident (April 2020)",
+          "url": "https://quantstamp.com/blog/how-the-dforce-hacker-used-reentrancy-to-steal-25-million",
+          "publisher": "Quantstamp",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, nearly USD 25 million across twelve markets, reentrancy via a callback token, contracts paused, return of almost all funds, redistribution plan."
+        },
+        {
+          "label": "News report on the return of funds (April 2020)",
+          "url": "https://cointelegraph.com/news/dforce-hacker-returns-stolen-money-as-criticism-of-the-project-continues",
+          "publisher": "Cointelegraph",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "About USD 25 million taken on 19 April, funds returned by 21 April after an apparent identity leak, redistribution to owners planned."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "Dates differ by time zone: the security-firm analysis gives the evening of 18 April (U.S. Eastern), the news report 19 April.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-dba03739b4a29594",
+      "original_row": 31,
+      "original_label": "Bancor (Jun 2020)",
+      "date": "June 2020",
+      "archive_date": "2020-06-18",
+      "network": "Ethereum",
+      "fingerprint": "dba03739b4a29594fd3c89881caffa1862ce4bd630ed5f849b9f22707332e59e",
+      "original_svg_sha256": "f8b6497a59502669a820351b9cbbc15eae4b49f084ec6f010bd9f6d6114444e1",
+      "name": "Bancor approval flaw and self-rescue (June 2020)",
+      "type": "Smart-contract security failure",
+      "summary": "On 18 June 2020 a flaw was found in a contract version the exchange protocol had deployed two days earlier: tokens that users had approved to the contract could be moved by anyone. The project's own team used the flaw first, moving user funds to a safe wallet; it gave the figure as about USD 455,000, while an outside analysis counted about USD 410,000. Two automated front-running bots copied the transactions and took about USD 135,000. The project deployed a corrected contract, told users to revoke approvals and sought the return of the bots' takings.",
+      "significance": "A rare case of a project draining its own users to protect them, and an early public lesson in the standing risk of unlimited token approvals.",
+      "sources": [
+        {
+          "label": "Third-party investigation of the incident (June 2020)",
+          "url": "https://1inch.com/blog/post/bancor-network-hack-2020-3c71444fd59d",
+          "publisher": "1inch",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Timeline on 18 June, about USD 410,000 moved by the project team, about USD 135,000 taken by two front-runners, about USD 545,000 in total."
+        },
+        {
+          "label": "News report on the vulnerability (18 June 2020)",
+          "url": "https://www.theblock.co/post/68791/dex-protocol-bancor-suffered-security-vulnerability-migrated-455k-worth-of-user-funds",
+          "publisher": "The Block",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Project's figure of USD 455,349 migrated to a safe wallet, bots' USD 135,229, new contract deployed, approach to bot operators."
+        },
+        {
+          "label": "News report on the incident (18 June 2020)",
+          "url": "https://decrypt.co/32720/a-cryptocurrency-bug-put-545000-of-defi-funds-at-risk",
+          "publisher": "Decrypt",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Contract deployed 16 June, about USD 545,000 moved in total, project's advice to revoke approvals, returns by front-runners not yet confirmed."
+        }
+      ],
+      "confidence": "medium",
+      "contested": "The project said it migrated USD 455,349; the outside investigation counted about USD 410,000 moved by the team plus about USD 135,000 by front-runners. One report dates the event late on 17 June, others 18 June.",
+      "archive_discrepancy": null,
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    },
+    {
+      "id": "H-3503253131644dd9",
+      "original_row": 32,
+      "original_label": "Eminence",
+      "date": "September 2020",
+      "archive_date": "2020-09-29",
+      "network": "Ethereum",
+      "fingerprint": "3503253131644dd9f52802d071de74e456570374d586ddd640159cf6fb9b8ad8",
+      "original_svg_sha256": "e1975f2742af40b589f0ac59d03e2d09fd2da2cbaef5ef15f7db15a73c2149bf",
+      "name": "Eminence unreleased contract drain",
+      "type": "Smart-contract security failure",
+      "summary": "On 29 September 2020 contracts for an unreleased project associated with a well-known decentralised-finance developer, into which users had already deposited funds, were exploited for about USD 15 million. According to the one source read, about USD 8 million was sent back by the exploiter minutes later, and that sum was then redistributed to depositors through a snapshot-based refund process organised by contributors to a related protocol. The source notes debate over whether the contracts were unfinished test code.",
+      "significance": "Users deposited millions into unannounced, unaudited contracts on the strength of a developer's reputation, illustrating the hazard of treating deployment as endorsement.",
+      "sources": [
+        {
+          "label": "Incident write-up on the exploit and refund (October 2020)",
+          "url": "https://rekt.news/eminence-refund-do-or-dai",
+          "publisher": "rekt.news",
+          "accessed": "2026-12-20",
+          "kind": "independent",
+          "supports": "Date, about USD 15 million taken, about USD 8 million sent back, snapshot-based refund to depositors, debate over unfinished code."
+        }
+      ],
+      "confidence": "low",
+      "contested": null,
+      "archive_discrepancy": "The archive class is flash loan; the single source read does not describe the mechanism, so the class is not confirmed by this review.",
+      "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+    }
+  ]
+}

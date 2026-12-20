@@ -11,6 +11,24 @@ import {Renderer} from "../src/Renderer.sol";
 import {IncidentData} from "../src/IncidentData.sol";
 import {Incident, IRenderer} from "../src/Types.sol";
 
+/// @dev Measures a call from a fresh frame, the way an eth_call runs it, so the caller's own
+/// memory growth over a long test loop is not counted. Returns the gas and the SHA-256 of the art.
+contract GasProbe {
+    function render(IRenderer r, Incident calldata inc, uint8 edition) external view returns (uint256 g, bytes32 d) {
+        g = gasleft();
+        string memory svg = r.render(inc, edition);
+        g -= gasleft();
+        d = sha256(bytes(svg));
+    }
+
+    function tokenURI(Postmortem p, uint256 id) external view returns (uint256 g, uint256 len) {
+        g = gasleft();
+        string memory uri = p.tokenURI(id);
+        g -= gasleft();
+        len = bytes(uri).length;
+    }
+}
+
 contract Rejector {
     function withdraw(Postmortem p) external {
         p.withdraw();
@@ -399,9 +417,78 @@ contract MintTest is Base {
 }
 
 contract MetadataTest is Base {
+    /// @dev SHA-256 of the reference artwork per token id, written by tools/gen_art_vectors.js
+    /// from art/reference/rawglitch.js and incidents/verified.json.
+    string constant VECTORS = "test/vectors/art-digests.json";
+
     function setUp() public {
         deploy();
         seedAndLock();
+    }
+
+    function _referenceDigests() private view returns (bytes32[] memory d) {
+        d = vm.parseJsonBytes32Array(vm.readFile(VECTORS), ".digests");
+        assertEq(d.length, 2048, "digest file must cover every token id");
+    }
+
+    /// The acceptance test for the art: for all 256 incidents x 8 editions the contract returns
+    /// byte-for-byte what the JavaScript reference returns (compared by SHA-256). Also reports
+    /// the gas of render and tokenURI as an eth_call would see them.
+    function test_artMatchesReference_all2048() public {
+        bytes32[] memory want = _referenceDigests();
+        mintOut();
+        GasProbe probe = new GasProbe();
+        uint256[] memory rg = new uint256[](2048);
+        uint256[] memory ug = new uint256[](2048);
+        uint256 same;
+        uint256 maxUri;
+        for (uint256 id; id < 2048; ++id) {
+            bytes32 got;
+            (rg[id], got) = probe.render(renderer, registry.get(id / 8), uint8(id % 8));
+            if (got == want[id]) ++same;
+            else emit log_named_uint("art differs from the reference for token", id);
+            uint256 len;
+            (ug[id], len) = probe.tokenURI(nft, id);
+            if (len > maxUri) maxUri = len;
+        }
+        emit log_named_uint("byte-identical to the reference (of 2048)", same);
+        emit log_named_uint("largest tokenURI (bytes)", maxUri);
+        assertEq(same, 2048, "renderer does not match art/reference/rawglitch.js");
+        assertLt(_reportGas("render", rg), 15_000_000, "render too expensive");
+        assertLt(_reportGas("tokenURI", ug), 15_000_000, "tokenURI too expensive");
+    }
+
+    function _reportGas(string memory what, uint256[] memory g) private returns (uint256 max) {
+        g = vm.sort(g);
+        max = g[g.length - 1];
+        emit log_named_uint(string.concat(what, " gas, median"), g[g.length / 2]);
+        emit log_named_uint(string.concat(what, " gas, max"), max);
+    }
+
+    function test_readingNames() public view {
+        string[8] memory names =
+            ["Integrity", "Anomaly", "Fracture", "Absence", "Residue", "Echo", "Reconstruction", "Memory"];
+        string[8] memory printed = [
+            "INTEGRITY 1/8",
+            "ANOMALY 2/8",
+            "FRACTURE 3/8",
+            "ABSENCE 4/8",
+            "RESIDUE 5/8",
+            "ECHO 6/8",
+            "RECONSTRUCTION 7/8",
+            "MEMORY 8/8"
+        ];
+        Incident memory inc = registry.get(17);
+        for (uint8 e; e < 8; ++e) {
+            assertEq(nft.readingName(e), names[e]);
+            // the art prints the same word, in capitals, with the edition number
+            assertTrue(
+                _contains(
+                    bytes(renderer.render(inc, e)),
+                    bytes(string.concat('<text class="n" x="48" y="1034">', printed[e], "</text>"))
+                )
+            );
+        }
     }
 
     function test_tokenURIUnmintedReverts() public {
@@ -435,7 +522,7 @@ contract MetadataTest is Base {
         assertEq(nft.chainName(999), "Chain 999");
     }
 
-    function test_classNamesAndPalettes() public view {
+    function test_classNames() public view {
         string[8] memory names = [
             "Reentrancy",
             "Oracle Manipulation",
@@ -446,13 +533,20 @@ contract MetadataTest is Base {
             "Flash Loan",
             "Other"
         ];
-        string[8] memory accents =
-            ["#ff3b3b", "#ffb000", "#b388ff", "#29b6f6", "#39ff14", "#ff4fa3", "#00e5c7", "#d0d0d0"];
         for (uint8 c; c < 8; ++c) {
             assertEq(renderer.className(c), names[c]);
-            Incident memory inc = Incident(keccak256(abi.encode(c)), 2020, c, 3, 1, "X");
-            assertTrue(_contains(bytes(renderer.render(inc, 0)), bytes(accents[c])));
         }
+    }
+
+    /// The art is drawn from the hash, the year and the chain id only. Class, tier and label
+    /// are metadata attributes and must not change a single byte of the image.
+    function testFuzz_artIgnoresClassTierAndLabel(Incident memory inc, uint8 e) public view {
+        e = e % 8;
+        string memory a = renderer.render(inc, e);
+        inc.vulnClass = uint8(~inc.vulnClass);
+        inc.lossTier = uint8(~inc.lossTier);
+        inc.label = "Another label";
+        assertEq(a, renderer.render(inc, e));
     }
 
     function test_editionOutOfRangeReverts() public {
@@ -466,14 +560,25 @@ contract MetadataTest is Base {
         assertEq(btc.chainId, 0);
         assertEq(btc.label, "Mt. Gox (March 2011)");
         bytes memory a = bytes(renderer.render(btc, 0));
-        assertTrue(_contains(a, bytes("&gt; e67a0550...16850114</text>")));
-        assertFalse(_contains(a, bytes("&gt; 0x")));
-        assertTrue(_contains(a, bytes(">2011</text>")));
+        // the footer prints the whole id, lowercase, and the art prints the year
+        assertTrue(
+            _contains(
+                a,
+                bytes(
+                    '<text class="n" x="48" y="1062">e67a0550848b7932d7796aeea16ab0e48a5cfe81c4e8cca2c5b03e0416850114</text>'
+                )
+            )
+        );
+        assertFalse(_contains(a, bytes(">0x")));
+        assertEq(_count(a, bytes(">2011</text>")), 1);
         uint256 n;
         for (uint256 i; i < 256; ++i) {
             Incident memory inc = registry.get(i);
-            bool has0x = _contains(bytes(renderer.render(inc, 0)), bytes("&gt; 0x"));
-            assertEq(has0x, inc.chainId != 0);
+            bytes memory svg = bytes(renderer.render(inc, 0));
+            bytes memory hexId = _slice(bytes(vm.toString(inc.txHash)), 2, 66); // lowercase, no prefix
+            assertEq(_count(svg, bytes.concat('y="1062">0x', hexId, "</text></svg>")), inc.chainId != 0 ? 1 : 0);
+            assertEq(_count(svg, bytes.concat('y="1062">', hexId, "</text></svg>")), inc.chainId == 0 ? 1 : 0);
+            assertEq(_count(svg, bytes.concat(">", bytes(vm.toString(uint256(inc.year))), "</text>")), 1);
             if (inc.chainId == 0) ++n;
         }
         assertGt(n, 1);
@@ -491,13 +596,26 @@ contract MetadataTest is Base {
         assertEq(nft.tokenURI(0), nft.tokenURI(0));
     }
 
-    function test_editionsShareFractureAndDifferInGlyphs() public view {
+    /// All 8 editions of an incident carry the same fracture line and the same field rotation,
+    /// and no two of them are the same image.
+    function test_editionsShareFractureAndDiffer() public view {
         for (uint256 i; i < 256; ++i) {
             Incident memory inc = registry.get(i);
-            string memory a = renderer.render(inc, 0);
-            string memory b = renderer.render(inc, 1);
-            assertTrue(keccak256(bytes(a)) != keccak256(bytes(b)));
-            assertEq(_fracture(bytes(a)), _fracture(bytes(b)));
+            bytes32[8] memory whole;
+            bytes32 fracture;
+            bytes32 rotation;
+            for (uint8 e; e < 8; ++e) {
+                bytes memory svg = bytes(renderer.render(inc, e));
+                whole[e] = keccak256(svg);
+                for (uint8 k; k < e; ++k) {
+                    assertTrue(whole[k] != whole[e], "two editions are identical");
+                }
+                bytes32 f = keccak256(_element(svg, '<path class="f" d="'));
+                bytes32 r = keccak256(_element(svg, '<g transform="rotate('));
+                if (e == 0) (fracture, rotation) = (f, r);
+                assertEq(f, fracture, "fracture differs between editions");
+                assertEq(r, rotation, "rotation differs between editions");
+            }
         }
     }
 
@@ -513,6 +631,7 @@ contract MetadataTest is Base {
         bytes memory svg = bytes(renderer.render(inc, e % 8));
         assertLt(svg.length, 12_000);
         _assertWellFormed(svg);
+        _assertSelfContained(svg);
     }
 
     /// Every one of the 2,048 ids, in 8 slices to bound memory: valid JSON, expected
@@ -551,6 +670,7 @@ contract MetadataTest is Base {
     }
 
     function _checkRange(uint256 from, uint256 to) private {
+        bytes32[] memory want = _referenceDigests();
         mintOut();
         uint256 maxUri;
         uint256 maxSvg;
@@ -576,19 +696,17 @@ contract MetadataTest is Base {
             assertEq(vm.parseJsonString(json, ".attributes[4].value"), nft.chainName(inc.chainId));
             assertEq(vm.parseJsonString(json, ".attributes[5].trait_type"), "Edition");
             assertEq(vm.parseJsonString(json, ".attributes[5].value"), vm.toString(id % 8 + 1));
+            assertEq(vm.parseJsonString(json, ".attributes[6].trait_type"), "Reading");
+            assertEq(vm.parseJsonString(json, ".attributes[6].value"), nft.readingName(id % 8));
 
             bytes memory img = bytes(vm.parseJsonString(json, ".image"));
             assertTrue(_startsWith(img, "data:image/svg+xml;base64,"));
             bytes memory svg = _b64decode(_slice(img, 26, img.length));
             if (svg.length > maxSvg) maxSvg = svg.length;
             assertEq(keccak256(svg), keccak256(bytes(renderer.render(inc, uint8(id % 8)))));
+            assertEq(sha256(svg), want[id], "embedded image is not the reference artwork");
             assertLt(svg.length, 12_000, "SVG over 12 KB");
-            assertTrue(_startsWith(svg, '<svg xmlns="http://www.w3.org/2000/svg"'));
-            assertFalse(_contains(svg, "<script"));
-            assertFalse(_contains(svg, "<image"));
-            assertFalse(_contains(svg, "font-face"));
-            assertFalse(_contains(svg, "http://") && _count(svg, "http") > 1); // only the xmlns
-            assertFalse(_contains(svg, "https://"));
+            _assertSelfContained(svg);
             _assertWellFormed(svg);
         }
         emit log_named_uint("largest SVG (bytes)", maxSvg);
@@ -600,14 +718,48 @@ contract MetadataTest is Base {
 
     // ---------------------------------------------------------------- helpers
 
-    function _fracture(bytes memory svg) private pure returns (bytes32) {
-        // from the last '<path d="' (the break line) to the end of the document: line + footer
+    /// The one element that starts with `open`, up to and including its closing '>'.
+    function _element(bytes memory svg, bytes memory open) private pure returns (bytes memory) {
+        require(_count(svg, open) == 1, "element not found exactly once");
         uint256 at;
-        bytes memory k = '<path d="';
-        for (uint256 i; i + k.length <= svg.length; ++i) {
-            if (_matchAt(svg, k, i)) at = i;
+        while (!_matchAt(svg, open, at)) ++at;
+        uint256 end = at;
+        while (svg[end] != ">") ++end;
+        return _slice(svg, at, end + 1);
+    }
+
+    /// Nothing in the image can load, link to or run anything outside the image itself.
+    /// The art does use <style>, <filter>, <animate> and <use>; what is checked is that every
+    /// reference they make is to an id inside the same document.
+    function _assertSelfContained(bytes memory svg) private pure {
+        // the only URL is the SVG namespace declaration on the root element
+        assertTrue(_startsWith(svg, '<svg xmlns="http://www.w3.org/2000/svg" '));
+        assertEq(_count(svg, "http"), 1, "URL other than the SVG namespace");
+        assertEq(_count(svg, "//"), 1, "URL other than the SVG namespace");
+        assertEq(_count(svg, "xmlns"), 1, "extra namespace");
+        // no element or CSS rule that can pull in or run outside content
+        string[13] memory banned = [
+            "<script",
+            "<image",
+            "<foreignObject",
+            "<iframe",
+            "<a ",
+            "<!",
+            "<?",
+            "font-face",
+            "@import",
+            "javascript:",
+            "data:",
+            "xlink",
+            " on" // event handler attributes: onload, onclick, ...
+        ];
+        for (uint256 i; i < banned.length; ++i) {
+            assertEq(_count(svg, bytes(banned[i])), 0, banned[i]);
         }
-        return keccak256(_slice(svg, at, svg.length));
+        // every href and every url() points at an id in this document
+        assertEq(_count(svg, 'href="'), _count(svg, 'href="#'), "href leaves the document");
+        assertEq(_count(svg, "url("), _count(svg, "url(#"), "url() leaves the document");
+        assertEq(_count(svg, "src="), 0, "src attribute");
     }
 
     /// Minimal XML check: every tag closes in order, attributes are quoted, no stray '<' or '&'.

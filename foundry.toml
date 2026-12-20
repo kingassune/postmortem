@@ -7,6 +7,6 @@ evm_version = "cancun"
 optimizer = true
 optimizer_runs = 200
 remappings = ["@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/"]
-fs_permissions = [{ access = "read-write", path = "./art" }]
+fs_permissions = [{ access = "read-write", path = "./art" }, { access = "read", path = "./test/vectors" }]
 gas_limit = "18446744073709551615"
 memory_limit = 1073741824

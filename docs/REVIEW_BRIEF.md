@@ -19,7 +19,7 @@ eight artworks, field by field, with a worked example you can check.
 |---|---|
 | Renderer and look | Done, look approved by owner |
 | Incident dataset | 278 verified, 256 selected. Only the first 32 were signed off by the owner |
-| Contracts and tests | Done, 41 tests pass (`docs/TEST_REPORT.md`) |
+| Contracts and tests | Done, 44 tests pass (`docs/TEST_REPORT.md`) |
 | Deploy script, live checker, mint page, runbook | Done and rehearsed on a local chain only. Nothing is deployed to any public network |
 | Independent review | None yet. This is the first request for one |
 

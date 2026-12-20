@@ -192,9 +192,27 @@ contract Postmortem is ERC721, IERC2981, Ownable {
             '"},{"trait_type":"Chain","value":"',
             chainName(inc.chainId),
             '"},{"trait_type":"Edition","value":"',
-            (edition + 1).toString(),
-            '"}]'
+            _editionAttributes(edition)
         );
+    }
+
+    function _editionAttributes(uint256 edition) private pure returns (bytes memory) {
+        return
+            abi.encodePacked(
+                (edition + 1).toString(), '"},{"trait_type":"Reading","value":"', readingName(edition), '"}]'
+            );
+    }
+
+    /// @notice Name of the reading an edition shows (edition 0..7). The art prints the same word in capitals.
+    function readingName(uint256 edition) public pure returns (string memory) {
+        if (edition == 0) return "Integrity";
+        if (edition == 1) return "Anomaly";
+        if (edition == 2) return "Fracture";
+        if (edition == 3) return "Absence";
+        if (edition == 4) return "Residue";
+        if (edition == 5) return "Echo";
+        if (edition == 6) return "Reconstruction";
+        return "Memory";
     }
 
     // --------------------------------------------------------------- royalty

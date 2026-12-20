@@ -16,3 +16,10 @@
 - Eight-plate catalogue, print stylesheet, SHA-256 suite manifest, installation dimensions and review status.
 - Atlas loads images as they enter the viewport in supporting browsers to reduce initial and update rendering work.
 - No actual incident linkage, physical production, or independent review is claimed.
+
+## v0.4 — Monolith
+- Fifth visual language, extending Strata into fractured monumental planes with deterministic etching, family-specific silhouettes and four tonal palettes.
+- Six artist-review study plates selected from twelve visually inspected candidates. Export the six-plate sequence (SVG) or individual conservation digests (JSON).
+- 256 × 8 × 5 = 10,240 experimental compositions. Earlier four visual languages retained with their original work IDs and exact SVG bytes.
+- Atlas schedules thumbnail rendering in small batches to reduce UI stalls. Desktop studio/selection/catalogue interactions were sampled; the post-batching desktop Atlas toggle worked both ways and visible tiles rendered. Full mobile and print QA still open.
+- Synthetic studies only. No historical attribution or physical production.

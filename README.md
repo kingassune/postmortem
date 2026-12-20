@@ -14,7 +14,7 @@ Spec: [`WORK_ORDER.md`](WORK_ORDER.md). Art is CC0, code is MIT.
 | 1. Renderer prototype + contact sheet | done, look approved by owner 2026-12-18 |
 | 2. Incident list (`INCIDENTS.md`) | 256 selected of 278 verified; the first 32 were signed off, the expansion to 256 awaits sign-off |
 | 3. Contracts and tests | done for 256 x 8, 41 tests pass, see `docs/TEST_REPORT.md`; awaiting owner review |
-| 4. Base Sepolia deploy | script and live checker done and rehearsed on a local chain; the testnet broadcast waits for test ETH in the project's throwaway wallet |
+| 4. Base Sepolia deploy | done 2026-12-20: deployed, source verified, live check passed (256 records match, 256 on-chain renders parse, setters revert after lock); addresses in `deployments/base-sepolia.md`, sheet in `art/live-contact-sheet.html`; awaiting owner review |
 | 5. Mint page | done (`mint/`), tested in a headless browser against a local chain; not yet tried with a real wallet |
 | 6. Mainnet package | done: `script/Deploy.s.sol` and `docs/RUNBOOK.md`. The owner runs it |
 

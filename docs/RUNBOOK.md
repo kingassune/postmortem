@@ -66,6 +66,13 @@ forge verify-contract <renderer> src/Renderer.sol:Renderer $V
 forge verify-contract <token> src/Postmortem.sol:Postmortem $V --guess-constructor-args --rpc-url $RPC
 ```
 
+If Blockscout answers "Too many requests", verify through Sourcify instead
+(this is what the 2026-12-20 testnet run needed for the token):
+
+```bash
+forge verify-contract <token> src/Postmortem.sol:Postmortem --verifier sourcify --chain 84532
+```
+
 Check the deployment from the chain:
 
 ```bash

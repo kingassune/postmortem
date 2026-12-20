@@ -10,6 +10,9 @@ A fully on-chain ERC-721 collection for Base: 256 historic crypto security incid
 incident's public transaction hash. No proxy, nothing changeable after `lock()`.
 The original brief is `WORK_ORDER.md`; later owner decisions are in `README.md`.
 
+Read `docs/HOW_IT_WORKS.md` first: it explains how a row of the incident list becomes
+eight artworks, field by field, with a worked example you can check.
+
 ## State
 
 | Part | State |

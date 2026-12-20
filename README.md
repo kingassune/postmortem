@@ -18,6 +18,12 @@ Spec: [`WORK_ORDER.md`](WORK_ORDER.md). Art is CC0, code is MIT.
 | 5. Mint page | not started |
 | 6. Mainnet package | not started |
 
+## Start here
+
+- `docs/HOW_IT_WORKS.md`: how the incident list becomes the artwork, step by step.
+- `docs/REVIEW_BRIEF.md`: state of the project and where it is weakest, for reviewers.
+- `INCIDENTS.md`: the 256 incidents with their transactions and notes.
+
 ## Contact sheet
 
 ```bash

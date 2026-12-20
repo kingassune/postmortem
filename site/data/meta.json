@@ -1,0 +1,60 @@
+{
+ "schema": "postmortem-site-data-v1",
+ "incidents": 256,
+ "editions": 8,
+ "counts": {
+  "narrated": 256,
+  "pending": 0,
+  "pilot": 3,
+  "contested": 195,
+  "discrepancy": 84,
+  "confidence": {
+   "high": 40,
+   "medium": 203,
+   "low": 10
+  },
+  "sources": 654
+ },
+ "ledger": {
+  "covers": "Mechanical layers only: (1) the reference exists on the stated network, executed, in a block whose UTC date is within 1 day of the listed date, with two sources run by different operators agreeing; (2) the rebuilt archive edition carries the same reference and its digests are recorded. It does NOT cover the event narrative, the role of the transaction, loss figures, classification, artwork or rights. See the separate `relationship` field for what was checked about the link between reference and event.",
+  "lastRun": "2026-12-20T18:46:43Z",
+  "toolVersion": "1.0.0",
+  "counts": {
+   "disposition": {
+    "approved": 255,
+    "correction required": 0,
+    "unresolved": 1
+   },
+   "relationship": {
+    "corroborated": 255,
+    "plausible from on-chain data": 0,
+    "unconfirmed": 1,
+    "not reviewed": 0
+   }
+  }
+ },
+ "inputs": {
+  "incidents/verified.json": "cd59fb0287871d0eed6e5532e353e6078db3d5f6ad14923f3556bc17000e7f6b",
+  "creative/narratives/batch-01.json": "69212ce2988c61fbb178996f94e617c7e6e0b2d6800686c5145db0afc0b9ed69",
+  "creative/narratives/batch-02.json": "d0afc2b9a6b794931a5fa2a3d0c7645e5662c6a9fe48c465ff70cc902393ab70",
+  "creative/narratives/batch-03.json": "e2bca63c28fe68a068c4c72e009224963ff9bfe30bb70ba88bbbf5bf18cb609c",
+  "creative/narratives/batch-04.json": "5203829298c4c92c611ef5fee45b7d0e017bdbbd350a99d0e848ce914ec280ec",
+  "creative/narratives/batch-05.json": "2323bd80ca4a08e91dc5cd0d03a6543b247deda48b09ea3092bb84ca273a0011",
+  "creative/narratives/batch-06.json": "8e04899a7bb07bce2f8979ff4cb9f1211aa8bed6e221e9078f8da836a7bdd61d",
+  "creative/narratives/batch-07.json": "4d299cbf2b64bc1ca9134f57ade026f25f0a2662d123eb59357f0e35369896b9",
+  "creative/narratives/batch-08.json": "dd6f87efeb98e208505e355521f17048d4c4159ce80c8047fa3c145e46721c5d",
+  "creative/narratives/batch-09.json": "d1054bd2e36784192e408bc3b8c64a555592c83d020c994a97a4a7f223997073",
+  "creative/narratives/batch-10.json": "8301e43950c43fcc230cd46114d8a2be78a6963daca99c9431554ace33488b92",
+  "creative/narratives/batch-11.json": "b5df88aa05902a6ad7b3d9e46be8890d10282c2d43d20471358e82bff1da5641",
+  "creative/narratives/batch-12.json": "24dc1638084c2e8817083aaa6df5390aa9ed3522fbef85da58b70ceb8d3f87f4",
+  "creative/narratives/batch-13.json": "3eea140b554bfc40db0ec2243620d24c220eeba69bc8bafc450f2f738b925461",
+  "creative/narratives/batch-14.json": "5cb02f4b091dd5e341c7c1b3f34119e2d32a743a3d73095fb3506822ba138804",
+  "creative/narratives/batch-15.json": "0a64ed2e3ba5e2bc917dfb045976af713b712949e2a08b26221683e6155c7ea5",
+  "creative/narratives/batch-16.json": "133329a2a7467b84411dd8084d9aaaf0323ddbc02d69d1797d45d3ff39f45136",
+  "creative/HISTORICAL_PILOT.json": "27fb151da7d8328bcb5f7870243812f8b53f9462b574f6e7833e655550ef8097",
+  "creative/review/ledger.json": "f531e5cededf4a46a3aaf6bd9feac1fe9230033a699edfa6bd96ee4d2ce5d38e",
+  "art/reference/rawglitch.js": "0dd183704e6ec9e4283f5c624c346b06f3bc29808bb6426d0147f1e9f27c82e6",
+  "mint/config.js": "715643a00b61f339ce45e88e23209a40faaa260a78f33837b5528a5bd065bf21",
+  "mint/viem.bundle.js": "d53d980f0fe395b825f521b705e0976a45430714a68c4d913983c62ece0b82a2"
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "about": "Findings entered by a reviewer after reading the fetched source text. Keyed by record id (0-based). tools/independent_check.py merges these into the ledger; it refuses an entry whose txHash does not match the record. Add or correct entries here, never in ledger.json.",
+ "findings": {
+  "0": {
+   "txHash": "0xe67a0550848b7932d7796aeea16ab0e48a5cfe81c4e8cca2c5b03e0416850114",
+   "relationship": "corroborated",
+   "source_url": "https://blog.wizsec.jp/2020/06/mtgox-march-2011-theft.html",
+   "finding": "The fetched research article links this exact transaction as the one transaction it identifies as the theft, and says it emptied the exchange hot wallet. Independent chain data: 79,956.55 BTC of outputs on 2011-03-01, in line with the article's figure of about 80,000.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "1": {
+   "txHash": "0x4885ddf124a0f97b5a3775a12de0274d342d12842ebe59520359f976721ac8c3",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is the 'chief transaction of interest' of the 13 June 2011 personal-wallet theft entry. The entry's amount (exactly 25,000.01 BTC) equals the transaction's total outputs and its time matches the block time (16:52 UTC).",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "2": {
+   "txHash": "0x7b45c1742ca9f544cccd92d319ef8a5e19b7dcb8742990724c6a9c2f569ae732",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is one of the 'transactions of interest' under the March 2012 hosting-provider entry. Chain data shows 20,555.01 BTC of outputs on the listed date. 'Largest of nine' in the listing notes was not checked.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "3": {
+   "txHash": "0x266e4682abdf4932c4c271872ca9ba6bfdbe75941eb9ba4c4d81e4d3c7364e4b",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is one of the 'transactions of interest' under this April 2012 entry. Chain data shows 2,902.2 BTC of outputs on the listed date. 'Largest of four' was not checked.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "4": {
+   "txHash": "0x7a22917744aa9ed740faf3068a2f895424ed816ed1a04012b47df7a493f056e8",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is the 'chief transaction of interest' of this May 2012 entry, and the entry's amount (exactly 18,547.66867623 BTC) equals the transaction's total outputs to the satoshi.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "5": {
+   "txHash": "0x83f3c30dc4fa25afe57b85651b9bbc372e8789d81b08d6966ea81f524e0a02be",
+   "relationship": "corroborated",
+   "source_url": "https://habr.com/en/articles/151034",
+   "finding": "The fetched article lists the reference with the figure 16,120 BTC among the theft transactions; chain data shows 16,120.03 BTC of outputs on the listed date. 'Largest of five' was not checked.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "6": {
+   "txHash": "0xbd2ad7b49c22d12cf2f8f12ef601952aed2a96907af4df732156fd90165b5ef5",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is one of the 'transactions of interest' under the 13 October 2012 mining-pool entry. Chain data shows 1,023.36 BTC of outputs (the listing notes say 1,020). 'Largest of the first group' was not checked.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "7": {
+   "txHash": "0x85489430661f3041608749acb3019a1dcbf07a60f22e4bc43acfd05b46496cc9",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is one of two 'transactions of interest' under this 10 May 2013 entry. Chain data shows 748.01 BTC of outputs. 'Larger of two' was not checked.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "8": {
+   "txHash": "0x9536feebe3a50b94f85ca27d56e669a7209bd4188385d55c5b97227c95cf7f74",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is the only 'transaction of interest' of this entry; chain data shows 4,000.01 BTC of outputs. Date note: the source gives 26 October 2013 and marks it disputed; the block is 23 October 2013 18:45 UTC, which is the date the listing uses.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "9": {
+   "txHash": "0x44f66e60460926d1ac75667ce3060429000f7cbd30e9afe5a1f3af62cae7727f",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is the only 'transaction of interest' of this 11 November 2013 entry. Chain data shows 484.7664 BTC of outputs; the entry says 484.7669 BTC.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "10": {
+   "txHash": "0xec01b909b6522e005071e694e3d865056189faff1be516c5e95812720b8cf585",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is the only 'transaction of interest' of this 17 November 2013 entry. Chain data shows 1,295.04 BTC of outputs; the entry says 1,295 BTC.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "11": {
+   "txHash": "0x28c9d7b0b31c9262958b88c42b1703098d44574e0830173c0b5cfe2a79490881",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is one of two 'transactions of interest' under this 29 November 2013 entry. Chain data shows 5,210.65 BTC of outputs. 'Larger of two' was not checked.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "12": {
+   "txHash": "0xa1b887233c06490fbdeb2c8779fd47e1f93a68d16928766d45879dcfc39571e2",
+   "relationship": "corroborated",
+   "source_url": "https://bitcointalk.org/index.php?topic=576337.0",
+   "finding": "In the fetched heist list the reference is the first 'transaction of interest' under this entry. Chain data shows 540.18 BTC of outputs. Date note: the source entry says 2 March 2014; the block is 3 March 2014 00:15 UTC, which is the date the listing uses. 'First and largest of eight' was not checked.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "13": {
+   "txHash": "0xf5b0363f03e1ed8bb812c135361ea93590c831ce9f13a3750be1b93575baccc6",
+   "relationship": "corroborated",
+   "source_url": "https://thehackernews.com/2015/02/bter-bitcoin-exchange-hacked.html",
+   "finding": "The fetched news article quotes the exchange's announcement and gives this exact transaction as the one the stolen coins were sent through. Chain data shows 7,170.02 BTC of outputs on the listed date.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "14": {
+   "txHash": "0x161da349d10ea9aa9b4089706a5409643f62946a0769177aa244077507f25af5",
+   "relationship": "corroborated",
+   "source_url": "https://www.kingoftheether.com/postmortem.html",
+   "finding": "The project's own post-mortem page (fetched) lists the reference in its appendix against block 967037, the same block the independent sources return. What exactly happened in this claim was not read closely enough to confirm the role stated in the listing notes.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "15": {
+   "txHash": "0x0d5f8538d43a5e0ccdd2e26536251b7fd253b62ae743faea1db7fdfd44635423",
+   "relationship": "corroborated",
+   "source_url": "https://github.com/1712n/dn-institute/blob/main/content/research/cyberattacks/incidents/2016-03-14-ShapeShift.md",
+   "finding": "The fetched research file's timeline links this transaction as the theft of 315 bitcoins on 14 March 2016; chain data shows 315.01 BTC of outputs. Time note: the file says 02:13:17 UTC, the block time is 14:13:17 UTC on the same date.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "16": {
+   "txHash": "0x4a1b96b166de37860195af37b6396a0516b009536e0f332006ca61b4fab0cd08",
+   "relationship": "corroborated",
+   "source_url": "https://github.com/1712n/dn-institute/blob/main/content/research/cyberattacks/incidents/2016-05-09-Gatecoin.md",
+   "finding": "The fetched research file's timeline links this transaction as a malicious transaction at 6:14 PM UTC on 9 May 2016, which matches the block time (18:14:07 UTC). Chain data shows 45.62 BTC of outputs; the file's loss total is far larger, so this is one example, as the listing notes say.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "17": {
+   "txHash": "0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b",
+   "relationship": "corroborated",
+   "source_url": "https://github.com/pcaversaccio/reentrancy-attacks",
+   "finding": "Single non-primary source. The fetched curated list labels this the exploit transaction for the 17 June 2016 event, and the recipient returned by the independent sources is the address the same list labels the exploit contract. No post-mortem or second publication naming this reference was fetched; the listing's own note asks for one and that is still open.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "18": {
+   "txHash": "0x456728cc2b98e71d22b3ff636f90e42fc26f91c41d8ed410bac98ca6916e3728",
+   "relationship": "corroborated",
+   "source_url": "https://gist.github.com/dooglus/f4e8f49eb5dd7eb3de05428149ea3e3b",
+   "finding": "The fetched analyst list includes the reference with the figure 2,038.75 BTC; chain data shows 2,038.76 BTC of outputs on the listed date. It is one entry in a long partial list; 'largest' was not checked.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "19": {
+   "txHash": "0x9dbf0326a03a2a3719c27be4fa69aacc9857fd231a8d9dcaede4bb083def75ec",
+   "relationship": "corroborated",
+   "source_url": "https://www.openzeppelin.com/news/on-the-parity-wallet-multisig-hack-405a8c12e8f7",
+   "finding": "The fetched security write-up links this reference as one of the two transactions it says were sent to each affected contract. The independent recipient is a contract address. The exact role (takeover call versus fund move) was not confirmed from the text.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "20": {
+   "txHash": "0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690",
+   "relationship": "corroborated",
+   "source_url": "https://hackernoon.com/parity-wallet-hack-2-electric-boogaloo-e493f2365303",
+   "finding": "The fetched article gives this reference as the transaction sent to the wallet library that called its kill method, at 6 November 2017 15:25:21 UTC, identical to the block time.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "21": {
+   "txHash": "0x9e2093f9effac889cca5c232932c8eec9a8d4cf6c3ab8c0e9e9304c63565e4dd",
+   "relationship": "corroborated",
+   "source_url": "https://github.com/1712n/dn-institute/blob/main/content/research/cyberattacks/incidents/2017-11-19-Tether.md",
+   "finding": "The fetched research file's timeline links this as the first malicious transaction on 19 November 2017. Chain data shows a dust-sized Bitcoin value (0.008 BTC), consistent with a token-layer transfer. Time note: the file says 05:10 UTC, the block time is 11:10 UTC on the same date.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "22": {
+   "txHash": "0xb08fb4ec0b3c7ed15579fa65c84778296f858d48e51b86e140f5ce5350ce029f",
+   "relationship": "corroborated",
+   "source_url": "https://steemit.com/cryptocurrency/@bitburner/proof-of-weak-hands-powh-coin-hacked-866-eth-stolen",
+   "finding": "The fetched article links this reference as the transaction in which the oversized token amount was obtained. Independent chain data matches the listed date.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "23": {
+   "txHash": "0x7a06d9f11e650fbb2061b320442e26b4a704e1277547e943d73e5b67eb49c349",
+   "relationship": "corroborated",
+   "source_url": "https://solmaz.io/2018/10/18/anatomy-block-stuffing/",
+   "finding": "The fetched article's table gives this reference as the round-one winner's last transaction before the round ended, in block 6191896, the same block the independent sources return.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "24": {
+   "txHash": "0xadb315e110c7d2cf63dd597c86742ae10f198852e527e435382973f1513e3056",
+   "relationship": "corroborated",
+   "source_url": "https://github.com/1712n/dn-institute/blob/main/content/research/cyberattacks/incidents/2018-11-09-Pure-Bit.md",
+   "finding": "The fetched research file's timeline links this reference as the 500 ETH withdrawal at 08:16 UTC on 9 November 2018, matching the block time (08:16:38 UTC); it is the first withdrawal in that timeline.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "25": {
+   "txHash": "0x25b17ec7e8eff42387698f67d7a9482ab175b416cc6ea999041f8b652cd1579c",
+   "relationship": "corroborated",
+   "source_url": "https://github.com/1712n/dn-institute/blob/main/content/research/cyberattacks/incidents/2019-03-25-CoinBene.md",
+   "finding": "The fetched research file's timeline links this reference as the first malicious transaction, 16,730 ETH, at 6:58 PM UTC on 25 March 2019, matching the block time (18:58:22 UTC).",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "26": {
+   "txHash": "0xe8b406091959700dbffcff30a60b190133721e5c39e89bb5fe23c5a554ab05ea",
+   "relationship": "corroborated",
+   "source_url": "https://securityaffairs.com/85157/cyber-crime/binance-exchange-hacked.html",
+   "finding": "The fetched news article quotes the exchange's notice naming this as the one withdrawal transaction. Chain data shows 7,074.18 BTC of outputs on the listed date (the notice rounds to 7,000).",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "27": {
+   "txHash": "0xb5c8bd9430b6cc87a0e2fe110ece6bf527fa4f170a4bc8cd032f768fc5219838",
+   "relationship": "corroborated",
+   "source_url": "https://cosimo.gitbook.io/ethereum-security/smart-contract-weaknesses/price-oracle-manipulation/bzx-first-hack",
+   "finding": "The fetched write-up on this event links the full reference repeatedly (abbreviated in the visible text). The page was not read closely enough to confirm anything beyond that it is the transaction the write-up analyses.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "28": {
+   "txHash": "0x762881b07feb63c436dee38edd4ff1f7a74c33091e534af56c9f7d49b5ecac15",
+   "relationship": "corroborated",
+   "source_url": "https://www.palkeo.com/en/projets/ethereum/bzx.html",
+   "finding": "The fetched article describes this reference (abbreviated in the text, full in the link) as the second transaction, on 18 February 2020 at 03:13:58 UTC, identical to the block time.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "29": {
+   "txHash": "0x9743677ccf9a95f0a0521558d1bf853226f3a87c077d40cf3df73199ba211102",
+   "relationship": "corroborated",
+   "source_url": "https://quantstamp.com/blog/how-the-dforce-hacker-used-reentrancy-to-steal-25-million",
+   "finding": "The fetched article shows this reference under the caption 'one of the attacking transactions', which is what the listing notes claim (one of many).",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "30": {
+   "txHash": "0xdba03739b4a29594fd3c89881caffa1862ce4bd630ed5f849b9f22707332e59e",
+   "relationship": "corroborated",
+   "source_url": "https://blog.1inch.io/bancor-network-hack-2020-3c71444fd59d",
+   "finding": "The fetched article says the batched transactions began on 18 June at 03:06 UTC and gives this reference for them; the block time is 03:06:48 UTC.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "31": {
+   "txHash": "0x3503253131644dd9f52802d071de74e456570374d586ddd640159cf6fb9b8ad8",
+   "relationship": "corroborated",
+   "source_url": "https://rekt.news/eminence-refund-do-or-dai",
+   "finding": "The fetched article links this reference as 'Transaction 1' at 29 September 2020 01:20:41 UTC, identical to the block time.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "32": {
+   "txHash": "0x4ddcc21c6de13b3cf472c8d4cdafd80593e0fc286c67ea144a76dbeddb7f3629",
+   "relationship": "corroborated",
+   "source_url": "https://www.merklescience.com/blog/hack-track-nexus-mutual-founders-wallet",
+   "finding": "The fetched article says 370,000 tokens were moved out of the wallet through this transaction on 14 December 2020; the block date matches. How the signature was obtained was not checked.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "33": {
+   "txHash": "0x59faab5a1911618064f1ffa1e4649d85c99cfd9f0d64dcebbc1af7d7630da98b",
+   "relationship": "corroborated",
+   "source_url": "https://github.com/yearn/yearn-security/blob/master/disclosures/2021-02-04.md",
+   "finding": "The project's own disclosure (fetched) lists this reference as its first reference link. The text around it was not read closely enough to confirm 'first exploit transaction'.",
+   "role_claim_checked": false,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  },
+  "34": {
+   "txHash": "0x95384d1cb51085a8ec6a8e7c31147d31ee4e241bac7ac1d6806364a98617c9e2",
+   "relationship": "corroborated",
+   "source_url": "https://milksad.info/posts/research-update-14/",
+   "finding": "The fetched research write-up says the withdrawal run started with this transaction (abbreviated in the text, full in the link) and went on for about two hours. Chain data: 3,502.48 BTC of outputs on the listed date. The second cited article does not contain the reference.",
+   "role_claim_checked": true,
+   "reviewed_at": "2026-12-20",
+   "reviewer": "independent review agent (read the fetched page text; chain figures from this tool's own lookups)"
+  }
+ }
+}

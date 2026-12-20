@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://sepolia.base.org https://mainnet.base.org; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>POSTMORTEM</title>
+<meta name="description" content="An on-chain record of 256 historic security incidents on public blockchains. Each is drawn eight ways from its own transaction hash and published with a sourced account.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="wordmark" href="#atlas">POSTMORTEM</a>
+  <nav aria-label="Sections">
+    <a href="#atlas">Atlas</a>
+    <a href="#mint">Mint</a>
+    <a href="#made">How it is made</a>
+    <a href="#record">About the record</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============================== Atlas view ============================== -->
+  <div id="view-atlas">
+    <section class="opening" aria-labelledby="title">
+      <h1 id="title">POSTMORTEM</h1>
+      <p class="lede">A record of 256 security incidents on public blockchains, from 2011 to 2026. Each incident is drawn eight ways by a contract, from nothing but its own transaction hash, and published with a sourced account of what happened.</p>
+    </section>
+
+    <section id="atlas" class="atlas" aria-labelledby="atlas-h">
+      <div class="atlas-head">
+        <h2 id="atlas-h">The Atlas</h2>
+        <p class="note">All 256 incidents. Select a plate to open its record.</p>
+      </div>
+
+      <div class="controls">
+        <fieldset class="readings">
+          <legend>Reading</legend>
+          <div id="reading-buttons" class="seg"></div>
+        </fieldset>
+        <div class="filters">
+          <label>Order
+            <select id="f-order">
+              <option value="token">Token order</option>
+              <option value="date">By date</option>
+            </select>
+          </label>
+          <label>Year
+            <select id="f-year"><option value="">All years</option></select>
+          </label>
+          <label>Network
+            <select id="f-chain"><option value="">All networks</option></select>
+          </label>
+          <label>Class
+            <select id="f-class"><option value="">All classes</option></select>
+          </label>
+          <label>Name
+            <input id="f-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+      </div>
+
+      <p id="atlas-status" class="status-line" aria-live="polite">&nbsp;</p>
+      <div id="wall" class="wall"></div>
+      <p id="atlas-empty" class="note" hidden>No incident matches. <button type="button" id="f-reset" class="link">Clear the filters</button></p>
+      <noscript><p class="note">The Atlas is drawn in the browser by the same routine the contract uses, so it needs JavaScript.</p></noscript>
+    </section>
+  </div>
+
+  <!-- ============================= Incident view ============================= -->
+  <article id="view-incident" hidden aria-labelledby="inc-title">
+    <p class="back"><a href="#atlas" id="back-link">&larr; The Atlas</a></p>
+    <div class="incident">
+      <div class="plate-col">
+        <figure class="plate">
+          <img id="plate-img" alt="" width="1000" height="1090">
+          <div class="plate-meta">
+            <figcaption id="plate-cap"></figcaption>
+            <button type="button" id="motion-toggle" class="quiet" aria-pressed="false">Pause motion</button>
+          </div>
+        </figure>
+        <div class="strip-wrap">
+          <h2 class="label" id="strip-h">Eight readings of one fracture</h2>
+          <div id="strip" class="strip" role="group" aria-labelledby="strip-h"></div>
+        </div>
+      </div>
+
+      <div class="record-col">
+        <p class="kicker" id="inc-kicker"></p>
+        <h1 id="inc-title" tabindex="-1"></h1>
+        <p class="subtitle" id="inc-type"></p>
+
+        <dl class="facts">
+          <div><dt>Date</dt><dd id="inc-date"></dd></div>
+          <div><dt>Network</dt><dd id="inc-chain"></dd></div>
+          <div><dt>Class</dt><dd id="inc-class"></dd></div>
+          <div class="wide"><dt>Transaction</dt><dd><a id="inc-tx" class="hash" rel="noopener noreferrer" target="_blank"></a></dd></div>
+          <div class="wide"><dt>Token</dt><dd id="inc-token"></dd></div>
+        </dl>
+
+        <section aria-labelledby="acc-h">
+          <h2 id="acc-h">Account</h2>
+          <p class="notice" id="inc-notice"></p>
+          <p class="summary" id="inc-summary"></p>
+          <p class="significance" id="inc-significance"></p>
+        </section>
+
+        <section aria-labelledby="conf-h" id="conf-sec">
+          <h2 id="conf-h">Confidence</h2>
+          <p id="inc-confidence"></p>
+        </section>
+
+        <section aria-labelledby="disp-h" id="disp-sec">
+          <h2 id="disp-h">What is disputed</h2>
+          <div id="inc-disputed"></div>
+        </section>
+
+        <section aria-labelledby="src-h" id="src-sec">
+          <h2 id="src-h">Sources</h2>
+          <ol id="inc-sources" class="sources"></ol>
+        </section>
+
+        <section aria-labelledby="ver-h" id="ver-sec" hidden>
+          <h2 id="ver-h">Verification</h2>
+          <dl class="verify" id="inc-verify"></dl>
+          <p class="fine" id="inc-verify-scope"></p>
+        </section>
+
+        <section aria-labelledby="tok-h">
+          <h2 id="tok-h">This token on-chain</h2>
+          <p id="tok-status" class="tok-status"></p>
+          <p><button type="button" id="tok-check" class="quiet">Check on-chain</button>
+             <button type="button" id="tok-to-mint" class="link">Go to mint</button></p>
+        </section>
+
+        <nav class="pager" aria-label="Incidents">
+          <a id="prev" rel="prev"></a>
+          <a id="next" rel="next"></a>
+        </nav>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============================ Shared sections ============================ -->
+  <section id="mint" class="band" aria-labelledby="mint-h">
+    <div class="band-head">
+      <h2 id="mint-h">Mint</h2>
+      <p class="note">Tokens are issued in order. You cannot choose which one you receive.</p>
+    </div>
+    <div class="band-body">
+      <div class="panel">
+        <dl class="facts">
+          <div><dt>Network</dt><dd id="m-net">&ndash;</dd></div>
+          <div><dt>Minted</dt><dd id="m-supply">not read yet</dd></div>
+          <div><dt>Price</dt><dd id="m-price">not read yet</dd></div>
+          <div><dt>Limit</dt><dd>2 per wallet</dd></div>
+          <div class="wide"><dt>Contract</dt><dd id="m-addr" class="hash">&ndash;</dd></div>
+          <div class="wide"><dt>Your wallet</dt><dd id="m-you" class="hash">not connected</dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" id="m-read">Read contract</button>
+          <button type="button" id="m-connect">Connect wallet</button>
+          <label class="qty">Quantity
+            <select id="m-qty"><option>1</option><option>2</option></select>
+          </label>
+          <button type="button" id="m-mint" class="primary" disabled>Mint</button>
+        </div>
+        <p id="m-status" class="m-status" role="status" aria-live="polite"></p>
+        <ul id="m-minted" class="minted"></ul>
+      </div>
+      <div class="prose">
+        <p id="m-testnote" hidden>This is a deployment on a test network. Its tokens have no monetary worth. The contract deployed there carries an earlier drawing routine; the drawing on this site is the approved one and is being moved on-chain.</p>
+        <ul>
+          <li>The contract issues the lowest token number that is not yet held. A buyer receives the next one or two numbers, not a chosen incident or reading.</li>
+          <li>Some numbers were assigned to the collection's owner at deployment. The sequence skips them.</li>
+          <li>Each wallet may mint two tokens. The payment must be exact.</li>
+          <li>Image and metadata are produced by the contract. Nothing is hosted elsewhere.</li>
+          <li>This is an artwork. It carries no rights, no utility and no promise of any kind.</li>
+          <li>A blockchain transaction cannot be undone. Check the network and the amount in your wallet before you confirm.</li>
+        </ul>
+        <p class="fine">This page contacts no server other than its own until you press Read contract, Check on-chain or Connect wallet. Then it reads from the network's public endpoint and speaks to your wallet. It sets no cookies and loads no third-party files.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="made" class="band" aria-labelledby="made-h">
+    <div class="band-head"><h2 id="made-h">How it is made</h2></div>
+    <div class="band-body prose two">
+      <div>
+        <h3>Drawn from the hash</h3>
+        <p>Every plate is an SVG image computed by a contract. The only inputs are the incident's transaction hash, its year and its network. No image file exists anywhere. The Atlas on this page is drawn in your browser by the reference version of the same routine.</p>
+        <h3>One fracture, eight readings</h3>
+        <p>The first bytes of the hash set a fracture: its direction, and whether it runs straight or in steps. All eight tokens of an incident share that fracture. Each reading treats the same plan differently: Integrity, Anomaly, Fracture, Absence, Residue, Echo, Reconstruction, Memory.</p>
+      </div>
+      <div>
+        <h3>Locked</h3>
+        <p>The list of 256 incidents is stored in a registry contract and locked. After the token contract is locked, the drawing, the metadata, the supply and the price cannot be changed by anyone. There is no upgrade path.</p>
+        <h3>Open</h3>
+        <p>The art is released under CC0. The code is MIT licensed. The incident list, the tools that check it and the review notes are public.</p>
+        <p><a href="https://github.com/kingassune/postmortem/blob/main/docs/HOW_IT_WORKS.md" rel="noopener noreferrer" target="_blank">How it works, step by step</a><br>
+           <a href="https://github.com/kingassune/postmortem" rel="noopener noreferrer" target="_blank">Repository</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="record" class="band" aria-labelledby="record-h">
+    <div class="band-head"><h2 id="record-h">About the record</h2></div>
+    <div class="band-body prose two">
+      <div>
+        <h3>Proposed, under review</h3>
+        <p>Each account on this site is a proposed record. It reports what published sources say about an event. None has yet been approved by a human reviewer. Read each one with its confidence rating and its notes on what is disputed.</p>
+        <p id="record-counts"></p>
+        <h3>Sourcing standard</h3>
+        <p>Every cited page was read on the date shown beside it. Preferred sources are the affected party's own report or an official document, with one independent account beside it. Amounts are the source's figure. Where sources differ, the difference is recorded, not resolved.</p>
+        <p>The accounts describe effect, consequence and accountability. They name no individuals and do not describe how an incident was carried out.</p>
+      </div>
+      <div>
+        <h3>Confidence</h3>
+        <dl class="defs">
+          <dt>High</dt><dd>At least two sources on different sites, one of them the affected party's own or an official document.</dd>
+          <dt>Medium</dt><dd>Two independent sources, or one primary source alone.</dd>
+          <dt>Low</dt><dd>A single independent source, or sources that disagree on essentials.</dd>
+        </dl>
+        <h3 id="record-ledger-h" hidden>Verification</h3>
+        <p id="record-ledger" hidden></p>
+        <h3>Corrections</h3>
+        <p>If an account is wrong, incomplete or unfair, say so. Open an issue and name the incident and a source.</p>
+        <p><a href="https://github.com/kingassune/postmortem/issues" rel="noopener noreferrer" target="_blank">Report a correction</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p>POSTMORTEM. Art CC0, code MIT. No analytics, no cookies, no third-party files.</p>
+</footer>
+
+<script src="vendor/rawglitch.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

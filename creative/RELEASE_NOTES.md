@@ -30,3 +30,8 @@
 - Exhibition SVG export includes all 12 study plates; review JSON includes choices and original SVG SHA-256 digests. A proposed unreviewed selection is preserved in EXHIBITION_EDIT.json.
 - Desktop preview verified selection and persistence after reload, then cleared test choices. Mobile and physical print verification remain open.
 - All rendering code and original study identities are preserved. No historical verification, final artist approval or institutional endorsement is claimed.
+
+## v0.6 — Historical continuity pilot
+- Three original archive records with source-checked historical summaries and why they matter, side-by-side exact original contact-sheet SVGs and archive-fingerprint-derived Monolith studies.
+- Eight new readings per record, 24 proposed historical studies with separate IDs and conservation records. The original fingerprint determines rotation and fault path; artistic choices remain explicit.
+- Prior 10,240 synthetic compositions are preserved; original archive and renderer untouched. Exact transaction linkage and independent reviewer/artist sign-off remain pending. Await newer full historical-review branch/report before scaling to all 256.

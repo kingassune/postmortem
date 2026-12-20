@@ -23,3 +23,10 @@
 - 256 × 8 × 5 = 10,240 experimental compositions. Earlier four visual languages retained with their original work IDs and exact SVG bytes.
 - Atlas schedules thumbnail rendering in small batches to reduce UI stalls. Desktop studio/selection/catalogue interactions were sampled; the post-batching desktop Atlas toggle worked both ways and visible tiles rendered. Full mobile and print QA still open.
 - Synthetic studies only. No historical attribution or physical production.
+
+## v0.5 — What the fracture leaves behind
+- Twelve proposed exhibition works selected after visually reviewing 48 Monolith candidates; arranged in three thematic rooms: Structure, Interruption and Persistence.
+- Independent artwork review choices (keep, revisit, exclude); saved in browser-local storage where available, reversible, never delete or modify artwork.
+- Exhibition SVG export includes all 12 study plates; review JSON includes choices and original SVG SHA-256 digests. A proposed unreviewed selection is preserved in EXHIBITION_EDIT.json.
+- Desktop preview verified selection and persistence after reload, then cleared test choices. Mobile and physical print verification remain open.
+- All rendering code and original study identities are preserved. No historical verification, final artist approval or institutional endorsement is claimed.

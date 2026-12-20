@@ -1,11 +1,13 @@
 # POSTMORTEM — Completion plan
-Working release: experimental exhibition v0.5. Scope: artwork, archive, catalogue, exhibition and conservation. No historical record is certified by this release.
+Working release: experimental exhibition v0.6. Scope: artwork, archive, catalogue, exhibition and conservation. No historical record is certified by this release.
 
 ## Tonight: complete the reviewable prototype
 - [x] Merge v0.2 creative work to main (PR #1 confirmed merged).
 - [x] Preserve original collection and all source data; isolate creative studies.
 - [x] Build five languages, eight treatments and the 256-family synthetic Atlas.
 - [x] Curate nine preliminary contrasting plates and six Monolith sequence plates; compare languages.
+- [x] Connect three historic pilot records to exact original contact sheet SVGs and new fingerprint-derived artworks.
+- [ ] Obtain newest full-collection historical review report and extend the verified archive-based artwork to every accepted original family.
 - [x] Propose a twelve-work exhibition edit from a 48-work visual survey; provide reversible artist-review decisions and exact conservation records.
 - [x] Develop Monolith as a proposed signature direction; choose six contrasting plates; retain every prior study.
 - [x] Introduce Strata as a new architectural visual language; preserve existing three renderers.

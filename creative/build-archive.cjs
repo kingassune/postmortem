@@ -6,7 +6,7 @@ let rows;
 if(staged){rows=fs.readdirSync(staged).filter(f=>f.endsWith('.json')).sort().flatMap(f=>JSON.parse(fs.readFileSync(path.join(staged,f),'utf8')));}
 else{
  const records=JSON.parse(fs.readFileSync(path.join(root,'incidents/verified.json'),'utf8')).selected;
- const sheet=fs.readFileSync(path.join(root,'art/contact-sheet.html'),'utf8');
+ const sheet=fs.readFileSync(path.join(root,'art/contact-sheet-v1.html'),'utf8');
  const figs=[...sheet.matchAll(/<figure><img[^>]+alt="([^"]*)" src="data:image\/svg\+xml;base64,([^"]+)"[^>]*><figcaption><b>(\d+)\. ([^<]+)<\/b>/g)];
  assert.equal(figs.length,records.length);
  rows=records.map((r,i)=>({row:i+1,label:r.label,date:r.date,network:r.chain,fingerprint:r.txHash.toLowerCase().replace(/^0x/,''),original_base64:figs[i][2],original_label:figs[i][4],original_row:Number(figs[i][3])}));

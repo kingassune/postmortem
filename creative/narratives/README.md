@@ -91,7 +91,7 @@ python3 tools/check_narratives.py --names    # lists capitalised phrases for a m
 ```
 
 The validator checks: all 256 rows are narrated, pilot or pending; labels, networks, dates, fingerprints
-and original SVG digests agree with `incidents/verified.json` and `art/contact-sheet.html`; required
+and original SVG digests agree with `incidents/verified.json` and `art/contact-sheet-v1.html`; required
 fields; at least one source per narrated record and the source rules for each confidence level; length
 limits; and banned content (value language, addresses or code, step-by-step wording, unattributed group
 names, and capitalised phrases shaped like a personal name). A phrase that is flagged but is an
@@ -112,7 +112,7 @@ the pilot file is replaced by an export of pilot + narratives in the pilot's own
 ```
 T=$(mktemp -d); mkdir -p $T/creative $T/incidents $T/art
 cp creative/build-archive.cjs creative/index.html creative/archive-plate.js creative/archive.html $T/creative/
-cp incidents/verified.json $T/incidents/ ; cp art/contact-sheet.html $T/art/
+cp incidents/verified.json $T/incidents/ ; cp art/contact-sheet-v1.html $T/art/
 python3 tools/check_narratives.py --export-pilot=$T/creative/HISTORICAL_PILOT.json
 node $T/creative/build-archive.cjs <outdir>
 ```

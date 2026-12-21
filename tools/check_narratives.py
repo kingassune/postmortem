@@ -164,7 +164,7 @@ def main(argv):
         selected = json.load(fh)["selected"]
     with open(os.path.join(ROOT, "creative", "HISTORICAL_PILOT.json"), encoding="utf-8") as fh:
         pilot = json.load(fh)["records"]
-    with open(os.path.join(ROOT, "art", "contact-sheet.html"), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "art", "contact-sheet-v1.html"), encoding="utf-8") as fh:
         sheet = fh.read()
     figs = re.findall(r'<figure><img[^>]+alt="[^"]*" src="data:image/svg\+xml;base64,([^"]+)"[^>]*>'
                       r'<figcaption><b>(\d+)\. ([^<]+)</b>', sheet)

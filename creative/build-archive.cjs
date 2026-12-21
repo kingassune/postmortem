@@ -34,6 +34,6 @@ const data={schema:'postmortem-archive-edition-v1',status:'Proposed historical e
 fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'archive-data.json'),JSON.stringify(data));
 fs.writeFileSync(path.join(out,'archive-renderer.js'),core+plate);
-fs.copyFileSync(path.join(dir,'archive.html'),path.join(out,'archive.html'));
+for(const f of ['index.html','archive.html','directions.html','directions.js','culture.html','culture.js'])fs.copyFileSync(path.join(dir,f),path.join(out,f));
 fs.writeFileSync(path.join(out,'archive-review.json'),JSON.stringify({...data,records:manifest.map(({original_base64,...r})=>({...r,review:{historical_sources:'pending',transaction_role:'pending',artist_approval:'pending',rights_review:'pending'}}))},null,2)+'\n');
 console.log('PASS: 256 original label, year and abbreviated reference matches; 256 unique full references; 2,048 distinct deterministic art bodies and plate digests; '+manifest.filter(r=>r.history).length+' source-checked event summaries.');

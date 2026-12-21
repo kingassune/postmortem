@@ -20,3 +20,6 @@ Renderer and DOM-model tests pass. Desktop preview verified the Monolith plate s
 
 ## Complete historical edition (proposed)
 Run `node creative/build-archive.cjs creative/generated` from the repository root. Open the generated archive.html through a local static server. See [independent review handoff](INDEPENDENT_REVIEW.md) for the complete archival and storytelling review criteria. Each proposed plate visibly contains the full original transaction reference, with metadata and provenance export. All 256 original works remain unchanged; the complete 2,048-plate visual edition is pending historical and artist approval.
+
+## Forensic studies and cultural memory (experimental)
+The same offline archive build also produces `directions.html` (four approaches) and `culture.html` (three history-informed approaches), each comparing three archival pilot records. The 21 proposed studies are separate from the existing 2,048 historical plates and require artist review. See [cultural and visual direction brief](CULTURAL_DIRECTION.md). From the repository root, run `node creative/test-cultural-studies.cjs creative/generated` after the build to verify determinism, full reference engraving, and metadata. These prototypes are read-only art and archival exhibits.

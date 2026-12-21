@@ -35,3 +35,8 @@
 - Three original archive records with source-checked historical summaries and why they matter, side-by-side exact original contact-sheet SVGs and archive-fingerprint-derived Monolith studies.
 - Eight new readings per record, 24 proposed historical studies with separate IDs and conservation records. The original fingerprint determines rotation and fault path; artistic choices remain explicit.
 - Prior 10,240 synthetic compositions are preserved; original archive and renderer untouched. Exact transaction linkage and independent reviewer/artist sign-off remain pending. Await newer full historical-review branch/report before scaling to all 256.
+
+## Experimental forensic and cultural studies
+- Four forensic directions across three archive pilot records (12 studies): Black Ledger, Signal / Silence, Cold Evidence and Afterimage.
+- Three cultural directions across the same records (9 studies): Channel Memory, Underground Press and ANSI Relic. Historical source notes and clearly labeled interpretive art are separate from the original historical evidence.
+- Each new plate preserves the full archival transaction reference and original SVG provenance; previous artwork, original data and review records remain intact. No personal handles or private recollections are included in the repository. No final style has been approved.

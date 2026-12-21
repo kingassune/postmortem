@@ -327,7 +327,7 @@
       ],
       "confidence": "medium",
       "contested": "The dollar figure depends on method: about $7.5 million at market value of the tokens taken, against roughly $1 million actually realised from sales according to the maintainers' report.",
-      "archive_discrepancy": "The archive's loss claim of about $7.5 million is a valuation of the tokens moved; sources indicate that most were never sold and that realised proceeds were far lower.",
+      "archive_discrepancy": null,
       "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
     },
     {

@@ -1,4 +1,6 @@
-> Proposed 2026-12-21, not applied. The incident list is the owner's decision.
+> **Applied 2026-12-21, by the owner's approval.** What was applied to `incidents/verified.json`: 46 labels tidied (style: month format, capitals); loss figures redefined as money actually taken, valued at the time, before any later return (corrected rows keep the old figure as `listedAmountM` and carry an `amountNote`); classes changed for rows 126, 165 and 247 (0-based index); and three rows replaced because they were not hacks or thefts. Chosen swaps: index 88 (Aave wstETH oracle cap misconfiguration) became **Sturdy Finance**, index 109 (Snowdog) became **Moby Trade**, index 249 (Uniswap V3 UNI-USDT misplaced liquidity) became **Tornado Cash Governance**. Midas Capital and Unibot, proposed below for those slots, were not used. Kept by the owner's rule/curation, not replaced: **King of the Ether Throne (index 14)** and **Fomo3D (index 23)**, so the two "Drop" rows for them below were not applied. The original list is frozen in `incidents/verified-v1.json` and the historical archive edition still describes it. The text below is the original proposal, left unchanged.
+
+> Status line when this was written: proposed 2026-12-21, not applied.
 
 # Postmortem archive: corrections review (256 rows, read-only)
 

@@ -5,7 +5,7 @@ const decode=s=>s.replace(/&(?:amp|quot|apos|lt|gt|#39|#x27);/g,m=>({'&amp;':'&'
 let rows;
 if(staged){rows=fs.readdirSync(staged).filter(f=>f.endsWith('.json')).sort().flatMap(f=>JSON.parse(fs.readFileSync(path.join(staged,f),'utf8')));}
 else{
- const records=JSON.parse(fs.readFileSync(path.join(root,'incidents/verified.json'),'utf8')).selected;
+ const records=JSON.parse(fs.readFileSync(path.join(root,'incidents/verified-v1.json'),'utf8')).selected;
  const sheet=fs.readFileSync(path.join(root,'art/contact-sheet-v1.html'),'utf8');
  const figs=[...sheet.matchAll(/<figure><img[^>]+alt="([^"]*)" src="data:image\/svg\+xml;base64,([^"]+)"[^>]*><figcaption><b>(\d+)\. ([^<]+)<\/b>/g)];
  assert.equal(figs.length,records.length);

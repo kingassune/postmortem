@@ -128,6 +128,16 @@ Adopting the narratives in the real build is an owner decision: either the build
 folder, or the reviewed records are merged into the pilot file. Until then they are a ledger beside the
 edition, not part of it.
 
+## Corrections of 2026-12-21 (owner-approved list changes)
+
+`incidents/verified.json` was corrected and the original list is frozen in `incidents/verified-v1.json`. The archive edition and its
+narratives still describe the original 256 rows; the site and the validator now match narratives to incidents by **fingerprint**.
+
+- Records written against an original row keep that row's original label in `original_label` (checked against `verified-v1.json`). The site shows the current label from `verified.json`.
+- `batch-17.json` holds records for the three rows added after the freeze (rows 89 Sturdy Finance, 110 Moby Trade, 250 Tornado Cash Governance). They have no original artwork, so `original_svg_sha256` is `null`.
+- The three narratives of the replaced rows (89 Aave wstETH, 110 Snowdog, 250 Uniswap V3 UNI-USDT) are kept for the archive and carry an explicit `retired` object (`date`, `reason`, `replaced_by_row`). They are not shown on the site, and the validator and `tools/build_site_data.py` count them as retired instead of ignoring them.
+- `archive_discrepancy` notes that the corrections resolved were reworded to say what was corrected, or set to `null` (rows 29, 104, 127, 152, 166, 239); row 24, 101 and 216 were reworded; the `contested` note of row 40 now describes the old figure as the first listing.
+
 ## Corrections
 
 Do not overwrite a record silently. Change the text, add or replace the source, and note the correction

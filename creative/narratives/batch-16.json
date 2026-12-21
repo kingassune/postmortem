@@ -384,6 +384,7 @@
       "confidence": "low",
       "contested": null,
       "archive_discrepancy": "Not a security breach: the single source describes a liquidity provider's own error. The source gives the day only as the Tuesday before 28 December 2023, consistent with the archive date but not stated outright.",
+      "retired": {"date": "2026-12-21", "reason": "Replaced in the incident list on 2026-12-21 by Tornado Cash Governance: the event was a user error, not a hack or theft. Kept for the historical archive edition only.", "replaced_by_row": 250},
       "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
     },
     {

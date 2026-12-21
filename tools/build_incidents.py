@@ -18,6 +18,13 @@ sys.path.insert(0, os.path.dirname(__file__))
 import verify_incidents as v
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOSS_NOTE = (
+    "The figure and the tier mean money actually taken, valued at the time of the event, before any later return, refund or"
+    " recovery. They are not the headline value of tokens minted or moved that could not be sold, not the amount at risk, and"
+    " not the loss left after a return. Where the owner's 2026-12-21 corrections changed a figure, the table shows the corrected"
+    " one and the original in brackets as \"listed\", and the record carries `listedAmountM` and `amountNote`. A row whose funds"
+    " were frozen, not stolen (Parity Wallet Library Freeze), is tiered by the amount frozen. A row with no amount (King of the"
+    " Ether Throne) is tiered 1. The tier is this archive's estimate, not a verdict.")
 PICK = 256  # incidents; x 8 editions = 2,048 tokens. Owner decision, 2026-12-18.
 EXPLORER = {0: "https://mempool.space/tx/", 1: "https://etherscan.io/tx/", 10: "https://optimistic.etherscan.io/tx/",
             25: "https://cronoscan.com/tx/", 30: "https://rootstock.blockscout.com/tx/", 56: "https://bscscan.com/tx/",
@@ -108,6 +115,10 @@ def money(r):
     a = r["amountM"]
     if not r["rektRank"] and r.get("loss"):
         return r["loss"]
+    return fmt_m(a) + (" (listed %s)" % fmt_m(r["listedAmountM"]) if r.get("listedAmountM") is not None and r["listedAmountM"] != a else "")
+
+
+def fmt_m(a):
     return "$%.3gB" % (a / 1000) if a >= 1000 else "$%.4gM" % a if a >= 1 else "$%.0fK" % (a * 1000)
 
 
@@ -169,7 +180,9 @@ def main():
          f"- {len(hist)} historical incidents that are not on the leaderboard, in date order.",
          f"- {min(n, len(ranked))} leaderboard incidents in order of loss.",
          "- Chains: any EVM chain, and Bitcoin (chain id 0, transaction id as explorers display it).",
-         "- Loss and tier use the leaderboard figure. Tier: 1 under $3M, 2 under $10M, 3 under $40M, 4 under $150M, 5 above.", "",
+         "- Loss and tier follow the rule in \"What the loss figure means\" below. Tier: 1 under $3M, 2 under $10M, 3 under $40M, 4 under $150M, 5 above.", "",
+         "## What the loss figure means", "",
+         LOSS_NOTE, "",
          "## How each transaction was confirmed", "",
          "1. The hash was copied from a published write-up fetched during research (the rekt.news article for leaderboard entries).",
          "2. `tools/build_incidents.py` re-checked every record independently: the transaction exists on the stated chain through"

@@ -140,6 +140,7 @@ input[type="search"] { width: 11.5em; -webkit-appearance: none; appearance: none
 .guide { display: grid; gap: 22px 12px; }
 .guide.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .guide.eight { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.guide.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card { text-decoration: none; display: block; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
 .card img { width: 100%; aspect-ratio: 1; background: var(--paper-2); margin-bottom: 9px; }
 .card strong { display: block; color: var(--ink); font-size: 15px; }

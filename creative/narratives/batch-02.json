@@ -195,7 +195,7 @@
       ],
       "confidence": "medium",
       "contested": "Dollar value of the prize differs by source: just under USD 3 million in one report, about USD 2.8 million in another.",
-      "archive_discrepancy": "The sources describe a prize paid out under the game's own rules after other players' transactions were crowded out, not a theft of deposited funds; the 10,469 ETH is the winner's prize, not a loss figure.",
+      "archive_discrepancy": "The listing was corrected on 2026-12-21 to state the 10,469 ETH as the game's prize, not as a loss. The sources describe a prize paid out under the game's own rules after other players' transactions were crowded out, not a theft of deposited funds.",
       "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
     },
     {
@@ -407,7 +407,7 @@
       ],
       "confidence": "medium",
       "contested": "Amounts differ: 2,388 ETH (about USD 645,000 or USD 636,000) in news reports, 2,378 ETH and a protocol loss of about USD 600,000 in the independent analysis.",
-      "archive_discrepancy": "The archive records no loss amount for this row; the sources read estimate about 2,378 to 2,388 ETH.",
+      "archive_discrepancy": null,
       "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
     },
     {

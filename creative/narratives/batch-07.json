@@ -227,7 +227,7 @@
       ],
       "confidence": "medium",
       "contested": "Amounts differ by measure and source: The Block reports 6,800 ETH (about $12.5 million) removed; Cointelegraph describes one removal of about 1,034 ETH (about $1.9 million); Rekt reports about $23 million of liquidity pulled and a net gain to the deployer of 3,163 ETH (about $5.9 million). The deployer disputed that it had sold tokens.",
-      "archive_discrepancy": "This was a withdrawal of liquidity by the token's own deployer, not an attack on a contract. The archive's figure of about $23 million matches Rekt but is well above The Block's figure of about $12.5 million.",
+      "archive_discrepancy": "This was a withdrawal of liquidity by the token's own deployer, not an attack on a contract. The listing was corrected on 2026-12-21 to give about $5.9 million as the deployer's net gain (Rekt) and about $23 million as the liquidity pulled; The Block puts the amount withdrawn at about $12.5 million.",
       "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
     },
     {
@@ -351,7 +351,7 @@
       ],
       "confidence": "medium",
       "contested": "Rekt dates the attacks 8 March 2024; Cointelegraph says the exploit was flagged on 9 March 2024.",
-      "archive_discrepancy": "The archive claims a loss of about $21 million. All three sources fetched give about $2.1 million, a tenfold difference; the archive figure appears to be wrong.",
+      "archive_discrepancy": null,
       "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
     },
     {
@@ -608,6 +608,7 @@
       "confidence": "medium",
       "contested": "Whether insiders benefited is disputed: community members alleged the developers exited first, while others said transaction data showed no evidence of this, and Rekt presents advance knowledge by early sellers as a suspicion, not an established fact. No agreed total loss figure exists.",
       "archive_discrepancy": "The archive's figure of about $18.1 million corresponds to the proceeds of two early sales described by Rekt, not to a confirmed loss total, and the event was a disputed buyback, not a theft or contract exploit.",
+      "retired": {"date": "2026-12-21", "reason": "Replaced in the incident list on 2026-12-21 by Moby Trade: the event was a disputed buyback, not a hack or theft. Kept for the historical archive edition only.", "replaced_by_row": 110},
       "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
     },
     {

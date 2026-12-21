@@ -5,7 +5,8 @@
     python3 tools/build_site_data.py --check   # exit 1 if any written file is out of date
 
 Inputs (never modified):
-    incidents/verified.json            "selected": the 256 incidents in token order
+    incidents/verified.json            "selected": the 256 incidents in token order (the site's labels)
+    incidents/verified-v1.json         the frozen original list; narratives record its labels
     creative/narratives/batch-*.json   proposed, source-backed event records
     creative/HISTORICAL_PILOT.json     three pilot records (rows 18, 19, 21)
     creative/review/ledger.json        independent check ledger (optional)
@@ -17,6 +18,10 @@ Outputs:
     site/data/incidents.json   one array, one record per line
     site/data/meta.json        counts, the ledger's own scope note, input digests
     site/vendor/rawglitch.js, site/vendor/config.js, site/vendor/viem.bundle.js
+
+Narratives are matched to incidents by fingerprint (the transaction hash), never by label. A narrative whose
+fingerprint is no longer in verified.json belongs to a row that was replaced; it must carry an explicit
+"retired" object and is counted in meta.json, kept for the archive edition and not shown on the site.
 
 Python 3 standard library only. Output is deterministic: the same inputs give the same
 bytes (no timestamps, fixed key order). The script stops with an error if any incident has
@@ -152,6 +157,10 @@ def build():
     selected = load("incidents/verified.json")["selected"]
     if len(selected) != EXPECTED:
         raise BuildError("incidents/verified.json: expected %d selected incidents, found %d" % (EXPECTED, len(selected)))
+    frozen = load("incidents/verified-v1.json")["selected"]
+    if len(frozen) != EXPECTED:
+        raise BuildError("incidents/verified-v1.json: expected %d incidents, found %d" % (EXPECTED, len(frozen)))
+    frozen_by_fp = {r["txHash"].lower()[2:]: r for r in frozen}
     narratives, narrative_files = load_narratives()
     ledger, ledger_by_id = load_ledger()
 
@@ -176,9 +185,13 @@ def build():
             "cls": text(inc.get("vulnClass"), where + " class"),
             "clsId": inc["vulnClassId"],
             "tier": inc["suggestedTier"],
+            "amountM": inc["amountM"],
+            "amountNote": text(inc.get("amountNote"), where + " amountNote", required=False),
             "txHash": tx,
             "explorer": web_url(inc.get("explorer"), where + " explorer"),
         }
+        if re.search(r"\bfrozen\b", str(inc.get("loss", "")), re.I):
+            rec["frozen"] = True              # funds locked, not stolen: the page must say so
 
         entry = narratives.get(tx[2:])
         if entry is None:
@@ -190,8 +203,14 @@ def build():
         at = "%s in %s" % (where, origin)
         if nar.get("original_row") != i + 1:
             raise BuildError("%s: narrative row %r does not match archive row %d" % (at, nar.get("original_row"), i + 1))
-        if nar.get("original_label") != inc["label"]:
-            raise BuildError("%s: narrative label %r does not match" % (at, nar.get("original_label")))
+        # the narrative records the label of the listing it was written against: the frozen original
+        # list for an original row, the current list for a row added later. The site shows the current label.
+        base = frozen_by_fp.get(tx[2:], inc)
+        if nar.get("original_label") != base["label"]:
+            raise BuildError("%s: narrative label %r does not match the listing it describes (%r)"
+                             % (at, nar.get("original_label"), base["label"]))
+        if nar.get("retired") is not None:
+            raise BuildError("%s: record is marked retired but its fingerprint is still in verified.json" % at)
 
         if nar.get("pending") is True:
             rec["pending"] = text(nar.get("pending_reason"), at + " pending_reason")
@@ -228,6 +247,17 @@ def build():
     if missing:
         raise BuildError("%d incident(s) have neither a narrative nor a pending record:\n  %s"
                          % (len(missing), "\n  ".join(missing)))
+    retired = []
+    for fp in sorted(set(narratives) - used):
+        rec_, origin, _ = narratives[fp]
+        ret = rec_.get("retired")
+        if (isinstance(ret, dict) and fp in frozen_by_fp and rec_.get("original_label") == frozen_by_fp[fp]["label"]
+                and all(ret.get(k) not in (None, "") for k in ("date", "reason", "replaced_by_row"))):
+            retired.append({"row": rec_["original_row"], "label": rec_["original_label"], "id": rec_.get("id"),
+                            "replacedByRow": ret["replaced_by_row"], "reason": text(ret["reason"], origin + " retired reason")})
+            used.add(fp)
+    retired.sort(key=lambda r: r["row"])
+    counts["retired"] = len(retired)
     stray = sorted(set(narratives) - used)
     if stray:
         raise BuildError("%d narrative record(s) match no selected incident: %s"
@@ -238,6 +268,7 @@ def build():
         "incidents": EXPECTED,
         "editions": EDITIONS,
         "counts": counts,
+        "retired": retired,
         "ledger": None,
         "inputs": {},
     }
@@ -271,7 +302,7 @@ def build():
             "counts": tally,
         }
 
-    for path in ["incidents/verified.json"] + narrative_files + (["creative/review/ledger.json"] if ledger is not None else []) \
+    for path in ["incidents/verified.json", "incidents/verified-v1.json"] + narrative_files + (["creative/review/ledger.json"] if ledger is not None else []) \
             + [src for src, _ in COPIES]:
         meta["inputs"][path] = sha256(read_bytes(path))
 
@@ -312,6 +343,8 @@ def main(argv):
     ledger = meta["ledger"]
     print("incidents: %d  narrated: %d (pilot %d)  pending: %d  sources: %d"
           % (EXPECTED, counts["narrated"], counts["pilot"], counts["pending"], counts["sources"]))
+    print("retired narratives (archive only, not on the site): %d  rows %s"
+          % (counts["retired"], ", ".join(str(r["row"]) for r in meta["retired"])))
     print("confidence: %s  contested: %d  archive discrepancy: %d"
           % (counts["confidence"], counts["contested"], counts["discrepancy"]))
     print("ledger: %s" % (ledger["counts"]["disposition"] if ledger else "not present, verification omitted"))

@@ -1,0 +1,154 @@
+{
+ "schema": "postmortem-historical-narratives-v1",
+ "status": "event summaries source-checked; repository transaction linkage and artist review pending",
+ "records": [
+  {
+   "id": "H-eb87ebc0a18aca7d",
+   "original_row": 89,
+   "original_label": "Sturdy Finance",
+   "date": "June 2023",
+   "archive_date": "2023-06-12",
+   "network": "Ethereum",
+   "fingerprint": "eb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7",
+   "original_svg_sha256": null,
+   "name": "Sturdy Finance lending-pool drain",
+   "type": "Price-feed manipulation",
+   "summary": "On 12 June 2023 the lending protocol Sturdy Finance on Ethereum lost about 442 ETH, reported as roughly $800,000, after the price its pool used for one collateral token was pushed far from its true value. The team acknowledged the incident and paused all markets, saying no additional funds were at risk and that users needed to take no action. The proceeds were reported to have been moved through a mixing service shortly afterwards, and no recovery is reported in the sources read. Rekt notes that the affected version of the lending contract was outside the scope of its three earlier audits.",
+   "significance": "A price taken from a pool whose accounting could be shifted mid-transaction was treated as trustworthy collateral value, and an unaudited contract version carried the risk.",
+   "sources": [
+    {
+     "label": "Incident write-up (2023)",
+     "url": "https://rekt.news/sturdy-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "Date, about $800k profit of 442 ETH, price manipulation of the collateral token, markets paused, proceeds laundered, audit scope."
+    },
+    {
+     "label": "News report on the drain (2023)",
+     "url": "https://www.theblock.co/post/234102/lending-protocol-sturdy-finance-drained-of-800000-in-security-attack",
+     "publisher": "The Block",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "Date, 442 ETH or about $800,000, all markets paused, no recovery reported."
+    },
+    {
+     "label": "News report on the exploit (2023)",
+     "url": "https://decrypt.co/144188/defi-lending-protocol-sturdy-finance-hit-by-exploit-over-750k-drained",
+     "publisher": "Decrypt",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "442 ETH at about $768,800, markets paused, funds moved through a mixer per a security firm."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "The value is given as about $800,000 (Rekt, The Block) and about $768,800 (Decrypt) for the same 442 ETH; the difference is the ether price used. A fourth source, a security firm's blog, refused the fetch and was not read.",
+   "archive_discrepancy": "Class is listed as reentrancy; the sources read describe price-feed manipulation of a collateral token that exploited reentrancy in a third-party pool, so oracle manipulation is an equally fair class. Date and amount agree.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-78b8900134bb345c",
+   "original_row": 110,
+   "original_label": "Moby Trade",
+   "date": "January 2025",
+   "archive_date": "2025-01-08",
+   "network": "Arbitrum",
+   "fingerprint": "78b8900134bb345c16694096a43532d513dffdbeb3f7e154ac280377c35351b8",
+   "original_svg_sha256": null,
+   "name": "Moby Trade vault drain",
+   "type": "Key or credential compromise",
+   "summary": "On 8 January 2025 the options protocol Moby Trade on Arbitrum lost funds from two of its vaults after a private key used to administer its contracts was compromised; the team said it was not a flaw in the protocol's smart contracts. Rekt tallies about $1.0 million in ether, bitcoin tokens and stablecoin taken, while other outlets give about $2.5 million. A white-hat researcher recovered about $1.47 million in USDC from a weakness the attacker left in a replacement contract and the funds were returned, but a second attempt to rescue the rest came too late. The team pledged to cover losses for traders and liquidity providers.",
+   "significance": "A single administrative key controlled upgrades to funds-holding contracts, so one leak was enough to empty the vaults.",
+   "sources": [
+    {
+     "label": "Incident write-up (2025)",
+     "url": "https://rekt.news/mobytrade-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "Date, total stolen of $1,003,080 by Rekt's tally, key compromise, response and compensation plans, rescue of USDC."
+    },
+    {
+     "label": "Hack explainer (2025)",
+     "url": "https://halborn.com/blog/post/explained-the-moby-trade-hack-january-2025",
+     "publisher": "Halborn",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "About $2.5 million, compromised key, about $1.5 million returned, team promise to compensate."
+    },
+    {
+     "label": "News report on the rescue (2025)",
+     "url": "https://protos.com/whitehat-hacker-rescues-1-5m-from-first-defi-hack-of-2025",
+     "publisher": "Protos",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "Date, about $2.5 million drained, almost $1.5 million USDC rescued, team statement that it was not a contract flaw."
+    },
+    {
+     "label": "Flow-of-funds analysis (2025)",
+     "url": "https://merklescience.com/blog/hack-track-moby-flow-of-funds-analysis",
+     "publisher": "Merkle Science",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "About $2.5 million, assets taken, USDC recovered with a rescue group, no recovery of the rest reported."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "Loss differs by method: Rekt totals about $1.0 million stolen, while Halborn, Protos and Merkle Science give about $2.5 million, a figure that includes the roughly $1.47 million in USDC later rescued. Merkle Science dates the incident 9 January 2025; the others give 8 January.",
+   "archive_discrepancy": "The listed loss of about $2.5M counts everything taken, before the later recovery of about $1.47 million in USDC; Rekt's tally of about $1.0M is close to the unrecovered part.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  },
+  {
+   "id": "H-d3a570af795405e1",
+   "original_row": 250,
+   "original_label": "Tornado Cash Governance",
+   "date": "May 2023",
+   "archive_date": "2023-05-20",
+   "network": "Ethereum",
+   "fingerprint": "d3a570af795405e141988c48527a595434665089117473bc0389e83091391adb",
+   "original_svg_sha256": null,
+   "name": "Tornado Cash governance takeover and restoration",
+   "type": "Governance failure",
+   "summary": "On 20 May 2023 an unidentified party took control of the governance of the Tornado Cash DAO by getting a proposal approved that looked like an earlier one but carried an extra function; it gave the party about 1.2 million votes against roughly 700,000 legitimate ones. The party sold governance tokens for roughly 430 to 485 ETH, and the TORN token fell by as much as 40 percent in a day. Reports say the privacy pools themselves could not be drained, apart from one upgradeable deployment on another chain. On 26 May a proposal from the same party to hand control back passed with 517,000 votes in favour and none against, restoring governance to the original token holders.",
+   "significance": "A governance vote that looks routine can be a route to control, and governance weakened by disputes among its contributors is slow to notice.",
+   "sources": [
+    {
+     "label": "Incident write-up (2023)",
+     "url": "https://rekt.news/tornado-gov-rekt",
+     "publisher": "rekt.news",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "Date, 1.2M votes against 700k, 430 ETH profit, pools not drainable, later proposal to return control."
+    },
+    {
+     "label": "News report on the takeover (2023)",
+     "url": "https://www.theblock.co/news/ecosystems/2023-05-21-attacker-uses-malicious-proposal-to-take-over-tornado-cash-governance-231637",
+     "publisher": "The Block",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "20 May date, 1.2 million votes, 483,000 TORN taken, price move, pools not drained apart from one Gnosis Chain pool."
+    },
+    {
+     "label": "News report on the restoration (2023)",
+     "url": "https://www.theblock.co/news/ecosystems/2023-05-27-tornado-cash-dao-passes-attackers-proposal-to-hand-back-control-232401",
+     "publisher": "The Block",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "26 May vote of 517,000 in favour and none against, control returned, 485 ETH from sales."
+    },
+    {
+     "label": "News report on the takeover (2023)",
+     "url": "https://www.coindesk.com/tech/2023/05/21/attacker-takes-over-tornado-cash-dao-with-vote-fraud-token-slumps-40/",
+     "publisher": "CoinDesk",
+     "accessed": "2026-12-21",
+     "kind": "independent",
+     "supports": "Date, up to 40 percent token fall in 24 hours, protocol contracts not exploited, over 1 million tokens created for the party."
+    }
+   ],
+   "confidence": "medium",
+   "contested": "The party's gain is given as 430 ETH or about $750,000 (Rekt) and 485 ETH or about $890,000 (The Block). Tokens taken are given as 483,000 (The Block) and as over 1 million created (CoinDesk). The sources read do not agree on how the restoring proposal should be viewed: one notes it still needed checking, another reports community scepticism about the party's motive.",
+   "archive_discrepancy": "The listed transaction is a step in the takeover of governance control, not a movement of funds, and the listed loss of about $0.75M is the party's reported profit from selling governance tokens, not a loss to the privacy pools.",
+   "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
+  }
+ ]
+}

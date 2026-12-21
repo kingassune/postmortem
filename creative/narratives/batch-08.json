@@ -611,7 +611,7 @@
       ],
       "confidence": "medium",
       "contested": "Total loss is unsettled: the traced withdrawal was about $10.39 million, while a researcher's unconfirmed estimate was about $15.5 million across two accounts; the exchange gave no final total.",
-      "archive_discrepancy": "Archive class is 'logic error'; sources describe a compromise of one trading account's API keys, with the exchange stating its contracts were not affected and about 5 million USDC returned to the trader.",
+      "archive_discrepancy": null,
       "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
     },
     {

@@ -1,8 +1,8 @@
 # Deploy runbook
 
 For the owner. The agent does not run any of the mainnet steps and never sees your key.
-Everything here was rehearsed on a local chain with the same script: 14 transactions,
-about 32.6 million gas in total.
+Everything here was rehearsed on a local chain with the same script: 14 transactions.
+(The gas total was not re-measured after the renderer and `lock()` changed.)
 
 ## What gets deployed
 
@@ -13,7 +13,8 @@ about 32.6 million gas in total.
 | `Postmortem` | The ERC-721. Mints, serves `tokenURI`, pays out to the owner |
 
 The wallet that broadcasts becomes the owner of the registry and the token, receives the
-reserve, and receives royalties and `withdraw()`.
+reserve, and receives royalties and `withdraw()`. The token uses two-step ownership: a later
+`transferOwnership(new)` only takes effect when `new` calls `acceptOwnership()`.
 
 ## Decide before you start
 
@@ -22,20 +23,23 @@ be changed after deployment at all.
 
 | Setting | Variable | Notes |
 |---|---|---|
-| Name | `TOKEN_NAME` | Default `POSTMORTEM` |
-| Symbol | `TOKEN_SYMBOL` | Default `PMRT` |
+| Name | `TOKEN_NAME` | Default `POSTMORTEM`. 1 to 64 printable ASCII characters, none of `" \ < > &`; the constructor reverts otherwise |
+| Symbol | `TOKEN_SYMBOL` | Default `PMRT`. Same rule |
 | Mint price | `PRICE_WEI` | In wei. 0.001 ETH is `1000000000000000` |
 | Reserve | `RESERVE_IDS` | Comma-separated token ids, at most 208. Token id = incident number x 8 + edition (0-7), with incidents numbered from 0 in `INCIDENTS.md` order |
 | The 256 incidents | `src/IncidentData.sol` | Generated from `incidents/verified.json`. To change the list, class or tier, edit that file, run `python3 tools/gen_incident_data.py`, `forge fmt`, `forge test` |
 
 The per-wallet cap (2), supply (2,048) and royalty (5%) are constants in `src/Postmortem.sol`.
-Change them there and rerun the tests if you want different values.
+Change them there and rerun the tests if you want different values. The cap counts addresses,
+not people: someone who uses many wallets can mint as many as they like, so do not rely on it
+to spread the supply. Ids are minted in a fixed public shuffled order (`idAt`, `nextIds`), not 0, 1, 2, ...;
+the order is not secret.
 
 ## One-time setup
 
 ```bash
 git clone --recurse-submodules https://github.com/kingassune/postmortem && cd postmortem
-forge build && forge test --threads 2     # expect 41 passed
+forge build && forge test --threads 2     # expect 60 passed
 ```
 
 Put your deploying key into Foundry's encrypted keystore (you will be asked for the key
@@ -130,10 +134,15 @@ Finally set `mint/config.js` to chain id 8453 and the token address, and publish
 
 - The registry records, once the registry is locked (the script locks it).
 - The price and the renderer, once the token is locked. Minting only opens at that point.
+  `lock()` refuses a renderer address with no code or one that returns nothing for incident 0.
+- The mint order (`idAt`) and the collection image (`contractURI`, incident 17 edition 1).
 - Name, symbol, supply, per-wallet cap, royalty rate, reserve: fixed at deployment.
 
-What can still change: the owner address, through `transferOwnership`. Royalties and
-`withdraw()` follow the owner. Ownership cannot be renounced.
+What can still change, also after lock: the owner address, through `transferOwnership` and
+the new address's `acceptOwnership`. The royalty recipient and the address `withdraw()` pays
+follow the owner, so whoever holds the owner key at any time can redirect both. Ownership
+cannot be renounced, and the owner cannot change art, price, supply or the mint order. Keep the
+owner key safe; a lost key means nobody can withdraw.
 
 ## After the mint
 

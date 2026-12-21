@@ -1,7 +1,7 @@
 {
  "selected": [
   {
-   "label": "Mt. Gox (March 2011)",
+   "label": "Mt. Gox (Mar 2011)",
    "chain": "Bitcoin",
    "chainId": 0,
    "date": "2011-03-01",
@@ -25,7 +25,7 @@
    "rektUrl": null
   },
   {
-   "label": "25,000 BTC wallet theft (Jun 2011)",
+   "label": "25,000 BTC Wallet Theft (Jun 2011)",
    "chain": "Bitcoin",
    "chainId": 0,
    "date": "2011-06-13",
@@ -50,7 +50,7 @@
    "rektUrl": null
   },
   {
-   "label": "Linode hosting hacks (Mar 2012)",
+   "label": "Linode Hosting Hacks (Mar 2012)",
    "chain": "Bitcoin",
    "chainId": 0,
    "date": "2012-03-01",
@@ -150,7 +150,7 @@
    "rektUrl": null
   },
   {
-   "label": "50BTC mining pool (Oct 2012)",
+   "label": "50BTC Mining Pool (Oct 2012)",
    "chain": "Bitcoin",
    "chainId": 0,
    "date": "2012-10-13",
@@ -449,7 +449,7 @@
    "rektUrl": null
   },
   {
-   "label": "Bitfinex (August 2016)",
+   "label": "Bitfinex (Aug 2016)",
    "chain": "Bitcoin",
    "chainId": 0,
    "date": "2016-08-02",
@@ -473,7 +473,7 @@
    "rektUrl": null
   },
   {
-   "label": "Parity Multisig Wallet (July 2017)",
+   "label": "Parity Multisig Wallet (Jul 2017)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2017-07-19",
@@ -521,7 +521,7 @@
    "rektUrl": null
   },
   {
-   "label": "Tether treasury",
+   "label": "Tether Treasury",
    "chain": "Bitcoin",
    "chainId": 0,
    "date": "2017-11-19",
@@ -552,7 +552,7 @@
    "date": "2018-02-01",
    "txHash": "0xb08fb4ec0b3c7ed15579fa65c84778296f858d48e51b86e140f5ce5350ce029f",
    "vulnClass": "logic error",
-   "loss": "866 ETH",
+   "loss": "866 ETH, about $0.8M",
    "pm": "https://steemit.com/cryptocurrency/@bitburner/proof-of-weak-hands-powh-coin-hacked-866-eth-stolen",
    "notes": "The underflow token transfer; the 866 ETH withdrawal followed in tx 0x496c0411...5d62 (same page).",
    "rektRank": 0,
@@ -566,18 +566,20 @@
    "explorerCheck": "Blockscout",
    "year": 2018,
    "vulnClassId": 4,
-   "amountM": 0.0,
+   "amountM": 0.8,
    "suggestedTier": 1,
-   "rektUrl": null
+   "rektUrl": null,
+   "listedAmountM": 0.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
-   "label": "Fomo3D round one block stuffing",
+   "label": "Fomo3D Round One Block Stuffing",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2018-08-22",
    "txHash": "0x7a06d9f11e650fbb2061b320442e26b4a704e1277547e943d73e5b67eb49c349",
    "vulnClass": "other",
-   "loss": "10,469 ETH pot",
+   "loss": "prize of 10,469 ETH, just under $3M",
    "pm": "https://solmaz.io/2018/10/18/anatomy-block-stuffing/",
    "notes": "Winner's final key purchase in block 6191896 before the block-stuffing window; round ended at block 6191909 (tx 0xa143a1ee...6012 on the same page).",
    "rektRank": 0,
@@ -591,12 +593,14 @@
    "explorerCheck": "Blockscout",
    "year": 2018,
    "vulnClassId": 7,
-   "amountM": 0.0,
+   "amountM": 2.9,
    "suggestedTier": 1,
-   "rektUrl": null
+   "rektUrl": null,
+   "listedAmountM": 0.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
-   "label": "Pure Bit ICO exit",
+   "label": "Pure Bit ICO Exit",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2018-11-09",
@@ -670,7 +674,7 @@
    "rektUrl": null
   },
   {
-   "label": "bZx (February 2020)",
+   "label": "bZx (15 Feb 2020)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2020-02-15",
@@ -694,13 +698,13 @@
    "rektUrl": null
   },
   {
-   "label": "bZx (Feb 18 2020)",
+   "label": "bZx (18 Feb 2020)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2020-02-18",
    "txHash": "0x762881b07feb63c436dee38edd4ff1f7a74c33091e534af56c9f7d49b5ecac15",
    "vulnClass": "oracle manipulation",
-   "loss": "",
+   "loss": "about 2,388 ETH, $645K",
    "pm": "https://www.palkeo.com/en/projets/ethereum/bzx.html",
    "notes": "The single transaction of the second bZx incident (sUSD price manipulation); loss amount not taken from source.",
    "rektRank": 0,
@@ -714,9 +718,11 @@
    "explorerCheck": "Blockscout",
    "year": 2020,
    "vulnClassId": 1,
-   "amountM": 0.0,
+   "amountM": 0.645,
    "suggestedTier": 1,
-   "rektUrl": null
+   "rektUrl": null,
+   "listedAmountM": 0.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
    "label": "Lendf.Me",
@@ -793,7 +799,7 @@
    "rektUrl": null
   },
   {
-   "label": "Nexus Mutual founder wallet",
+   "label": "Nexus Mutual Founder Wallet",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2020-12-14",
@@ -818,7 +824,7 @@
    "rektUrl": null
   },
   {
-   "label": "Yearn yDAI vault",
+   "label": "Yearn yDAI Vault",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2021-02-04",
@@ -849,7 +855,7 @@
    "date": "2020-12-28",
    "txHash": "0x95384d1cb51085a8ec6a8e7c31147d31ee4e241bac7ac1d6806364a98617c9e2",
    "vulnClass": "key compromise",
-   "loss": "~$3.5B at the time (127,426 BTC)",
+   "loss": "about $3.5B at the time (127,426 BTC)",
    "pm": "https://milksad.info/posts/research-update-14/",
    "notes": "First transaction of a two-hour run of many. Hash is from a research write-up, not the rekt article, which links none. The leaderboard values it at today's price.",
    "rektRank": 1,
@@ -862,12 +868,14 @@
    "explorerCheck": "Blockstream",
    "year": 2020,
    "vulnClassId": 5,
-   "amountM": 14847.0,
+   "amountM": 3500,
    "suggestedTier": 5,
-   "rektUrl": "https://rekt.news/the-one-that-got-away"
+   "rektUrl": "https://rekt.news/the-one-that-got-away",
+   "listedAmountM": 14847.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
-   "label": "Binance Hot Wallets (October 2026)",
+   "label": "Binance Hot Wallets (Oct 2026)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2026-10-29",
@@ -915,7 +923,7 @@
    "rektUrl": "https://rekt.news/bybit-rekt"
   },
   {
-   "label": "Ronin Bridge",
+   "label": "Ronin Bridge (Mar 2022)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2022-03-23",
@@ -939,7 +947,7 @@
    "rektUrl": "https://rekt.news/ronin-rekt"
   },
   {
-   "label": "Poly Network",
+   "label": "Poly Network (Aug 2021)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2021-08-10",
@@ -969,7 +977,7 @@
    "date": "2022-10-06",
    "txHash": "0xebf83628ba893d35b496121fb8201666b8e09f3cbadf0e269162baa72efe3b8b",
    "vulnClass": "bridge",
-   "loss": "~$570M minted, ~$100M moved off-chain",
+   "loss": "about $127M left the chain; about $586M was minted without backing",
    "pm": "https://rekt.news/bnb-bridge-rekt/",
    "notes": "First of two mint transactions.",
    "rektRank": 6,
@@ -982,9 +990,11 @@
    "explorerCheck": "not confirmed (no keyless explorer API for this chain; RPC nodes only)",
    "year": 2022,
    "vulnClassId": 3,
-   "amountM": 586.0,
-   "suggestedTier": 5,
-   "rektUrl": "https://rekt.news/bnb-bridge-rekt"
+   "amountM": 127,
+   "suggestedTier": 4,
+   "rektUrl": "https://rekt.news/bnb-bridge-rekt",
+   "listedAmountM": 586.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
    "label": "Wormhole Bridge",
@@ -1114,7 +1124,7 @@
    "date": "2024-05-20",
    "txHash": "0xa6d90abe17d17743a9cecab84bcefb0fd0bbfa0c61bba60fd2f680b0a2f077fe",
    "vulnClass": "key compromise",
-   "loss": "~$216M minted, ~$21.8M sold",
+   "loss": "about $21.8M sold; about $216M was minted",
    "pm": "https://rekt.news/gala-games-rekt",
    "notes": "Unauthorized mint by a compromised minter account. Access control is the alternative class.",
    "rektRank": 16,
@@ -1127,9 +1137,11 @@
    "explorerCheck": "Blockscout",
    "year": 2024,
    "vulnClassId": 5,
-   "amountM": 216.0,
-   "suggestedTier": 5,
-   "rektUrl": "https://rekt.news/gala-games-rekt"
+   "amountM": 21.8,
+   "suggestedTier": 3,
+   "rektUrl": "https://rekt.news/gala-games-rekt",
+   "listedAmountM": 216.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
    "label": "Euler Finance",
@@ -1228,7 +1240,7 @@
    "rektUrl": "https://rekt.news/beanstalk-rekt"
   },
   {
-   "label": "Wintermute",
+   "label": "Wintermute (Sep 2022)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2022-09-20",
@@ -1300,7 +1312,7 @@
    "rektUrl": "https://rekt.news/compound-rekt"
   },
   {
-   "label": "Cream Finance (October 2021)",
+   "label": "Cream Finance (Oct 2021)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2021-10-27",
@@ -1378,7 +1390,7 @@
    "date": "2023-02-01",
    "txHash": "0x31957ecc43774d19f54d9968e95c69c882468b46860f921668f2c55fadd51b19",
    "vulnClass": "oracle manipulation",
-   "loss": "~$120M nominal",
+   "loss": "about $1.7M realised; about $120M at token prices before the collapse",
    "pm": "https://blocksec.com/blog/bonq-dao-exploited-on-polygon-120-m-stolen-due-to-flawed-logic",
    "notes": "First of two transactions.",
    "rektRank": 31,
@@ -1391,9 +1403,11 @@
    "explorerCheck": "not confirmed (no keyless explorer API for this chain; RPC nodes only)",
    "year": 2023,
    "vulnClassId": 1,
-   "amountM": 120.0,
-   "suggestedTier": 4,
-   "rektUrl": "https://rekt.news/bonq-rekt"
+   "amountM": 1.7,
+   "suggestedTier": 1,
+   "rektUrl": "https://rekt.news/bonq-rekt",
+   "listedAmountM": 120.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
    "label": "BadgerDAO",
@@ -1661,7 +1675,7 @@
    "rektUrl": "https://rekt.news/uranium-rekt"
   },
   {
-   "label": "Maker Vault Phishing (August 2024)",
+   "label": "Maker Vault Phishing (Aug 2024)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2024-08-20",
@@ -1685,7 +1699,7 @@
    "rektUrl": "https://rekt.news/whale-hunters-payday"
   },
   {
-   "label": "bZx (November 2021)",
+   "label": "bZx (Nov 2021)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2021-11-05",
@@ -1733,7 +1747,7 @@
    "rektUrl": "https://rekt.news/coinex-rekt"
   },
   {
-   "label": "Radiant Capital (October 2024)",
+   "label": "Radiant Capital (Oct 2024)",
    "chain": "Arbitrum",
    "chainId": 42161,
    "date": "2024-10-16",
@@ -1829,7 +1843,7 @@
    "rektUrl": "https://rekt.news/kyberswap-rekt"
   },
   {
-   "label": "PancakeBunny",
+   "label": "PancakeBunny (May 2021)",
    "chain": "BNB Chain",
    "chainId": 56,
    "date": "2021-05-19",
@@ -2149,32 +2163,31 @@
    "rektUrl": "https://rekt.news/grim-finance-rekt"
   },
   {
-   "label": "Aave wstETH oracle cap misconfiguration (Mar 2026)",
+   "label": "Sturdy Finance",
    "chain": "Ethereum",
    "chainId": 1,
-   "date": "2026-03-10",
-   "txHash": "0x32c64151469cf2202cbc9581139c6de7b34dae2012eba9daf49311265dfe5a1e",
-   "vulnClass": "logic error",
-   "loss": "~$27.78M",
-   "pm": "https://rekt.news/aave-rekt",
-   "notes": "Execution transaction of the misconfigured oracle parameter update that triggered the wrongful liquidations; not an attack, a configuration error.",
-   "rektRank": 79,
-   "rektAmountM": 27.78,
-   "slug": "aave-rekt",
-   "rpc": "https://eth.drpc.org",
-   "block": 24626860,
-   "sender": "0x1916cd78cc243e631edfea853dfa85989dcc5edd",
-   "to": "0x6593c7de001fc8542bb1703532ee1e5aa0d458fd",
-   "explorer": "https://etherscan.io/tx/0x32c64151469cf2202cbc9581139c6de7b34dae2012eba9daf49311265dfe5a1e",
+   "date": "2023-06-12",
+   "txHash": "0xeb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7",
+   "vulnClass": "reentrancy",
+   "loss": "~$800K",
+   "pm": "https://www.rekt.news/sturdy-rekt",
+   "notes": "Oracle manipulation is the alternative class.",
+   "rektRank": 316,
+   "rektAmountM": 0.8,
+   "slug": "sturdy-rekt",
+   "block": 17460610,
+   "sender": "0x1e8419e724d51e87f78e222d935fbbdeb631a08b",
+   "to": "0x0b09c86260c12294e3b967f0d523b4b2bcdfbeab",
+   "explorer": "https://etherscan.io/tx/0xeb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7",
    "explorerCheck": "Blockscout",
-   "year": 2026,
-   "vulnClassId": 4,
-   "amountM": 27.78,
-   "suggestedTier": 3,
-   "rektUrl": "https://rekt.news/aave-rekt"
+   "year": 2023,
+   "vulnClassId": 0,
+   "amountM": 0.8,
+   "suggestedTier": 1,
+   "rektUrl": "https://rekt.news/sturdy-rekt"
   },
   {
-   "label": "Wintermute Optimism OP tokens (Jun 2022)",
+   "label": "Wintermute OP Tokens (Jun 2022)",
    "chain": "Optimism",
    "chainId": 10,
    "date": "2022-06-05",
@@ -2397,7 +2410,7 @@
    "rektUrl": "https://rekt.news/ankr-helio-rekt"
   },
   {
-   "label": "xToken",
+   "label": "xToken (May 2021)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2021-05-12",
@@ -2452,7 +2465,7 @@
    "date": "2023-07-31",
    "txHash": "0xd4fce790ac42a5a801bebb220adc2a6f9d9bf99985de6a824638a269c3e52ade",
    "vulnClass": "other",
-   "loss": "~$23M",
+   "loss": "about $5.9M net gain to the deployer; about $23M of liquidity was pulled",
    "pm": "https://rekt.news/bald-rekt",
    "notes": "Example liquidity removal transaction linked by the article; deployer pulled liquidity in several transactions.",
    "rektRank": 96,
@@ -2466,9 +2479,11 @@
    "explorerCheck": "not confirmed (explorer unreachable: HTTP Error 403: Forbidden)",
    "year": 2023,
    "vulnClassId": 7,
-   "amountM": 23.0,
-   "suggestedTier": 3,
-   "rektUrl": "https://rekt.news/bald-rekt"
+   "amountM": 5.9,
+   "suggestedTier": 2,
+   "rektUrl": "https://rekt.news/bald-rekt",
+   "listedAmountM": 23.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
    "label": "Elephant Money",
@@ -2527,7 +2542,7 @@
    "date": "2024-03-08",
    "txHash": "0xc12a4155c2c90707138e4aef8883c8f724371145823e2f661f19b93e5b3a9d6e",
    "vulnClass": "access control",
-   "loss": "~$21M",
+   "loss": "about $2.1M",
    "pm": "https://rekt.news/unizen-rekt",
    "notes": "Attack transaction from the first exploiter address; one of 13 attack transactions (unverified external call draining approvals).",
    "rektRank": 100,
@@ -2541,9 +2556,11 @@
    "explorerCheck": "Blockscout",
    "year": 2024,
    "vulnClassId": 2,
-   "amountM": 21.0,
-   "suggestedTier": 3,
-   "rektUrl": "https://rekt.news/unizen-rekt"
+   "amountM": 2.1,
+   "suggestedTier": 1,
+   "rektUrl": "https://rekt.news/unizen-rekt",
+   "listedAmountM": 21.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
    "label": "Sonne Finance",
@@ -2667,29 +2684,31 @@
    "rektUrl": "https://rekt.news/cream-rekt"
   },
   {
-   "label": "Snowdog",
-   "chain": "Avalanche",
-   "chainId": 43114,
-   "date": "2021-11-25",
-   "txHash": "0x9207a13689617db6f4f88b3f512f2c7dbcfa87205a410556932f2d383cb38277",
-   "vulnClass": "other",
-   "loss": "~$18.1M",
-   "pm": "https://rekt.news/snowdog-rekt",
-   "notes": "First of the two buyback swap transactions the article highlights (Tx1); a disputed buyback event, not a contract exploit.",
-   "rektRank": 108,
-   "rektAmountM": 18.1,
-   "slug": "snowdog-rekt",
-   "rpc": "https://api.avax.network/ext/bc/C/rpc",
-   "block": 7425986,
-   "sender": "0xae41199b0d576dbe43fbc8a81bd192d7b86b1c3b",
-   "to": "0x57ee0429d413bdfbd725cb4cac81ef659f2e1c43",
-   "explorer": "https://snowtrace.io/tx/0x9207a13689617db6f4f88b3f512f2c7dbcfa87205a410556932f2d383cb38277",
-   "explorerCheck": "Routescan",
-   "year": 2021,
-   "vulnClassId": 7,
-   "amountM": 18.1,
-   "suggestedTier": 3,
-   "rektUrl": "https://rekt.news/snowdog-rekt"
+   "label": "Moby Trade",
+   "chain": "Arbitrum",
+   "chainId": 42161,
+   "date": "2025-01-08",
+   "txHash": "0x78b8900134bb345c16694096a43532d513dffdbeb3f7e154ac280377c35351b8",
+   "vulnClass": "key compromise",
+   "loss": "about $2.5M taken, of which about $1.47M was recovered",
+   "pm": "https://rekt.news/mobytrade-rekt",
+   "notes": "Largest drain tx (206.97 ETH from M_VAULT), one of several after proxy key leak.",
+   "rektRank": 312,
+   "rektAmountM": 1.003,
+   "slug": "mobytrade-rekt",
+   "rpc": "https://arb1.arbitrum.io/rpc",
+   "block": 293333074,
+   "sender": "0xeebb87da95fd1c65baea636496005a00b481d320",
+   "to": "0x9e34f79e39addb64f4874203066ffddd6ab63a41",
+   "explorer": "https://arbiscan.io/tx/0x78b8900134bb345c16694096a43532d513dffdbeb3f7e154ac280377c35351b8",
+   "explorerCheck": "not confirmed (no keyless explorer API for this chain; RPC nodes only)",
+   "year": 2025,
+   "vulnClassId": 5,
+   "amountM": 2.5,
+   "suggestedTier": 1,
+   "rektUrl": "https://rekt.news/mobytrade-rekt",
+   "listedAmountM": 1.003,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
    "label": "Curio",
@@ -2765,7 +2784,7 @@
    "rektUrl": "https://rekt.news/teamfinance-rekt"
   },
   {
-   "label": "Inverse Finance (April 2022)",
+   "label": "Inverse Finance (Apr 2022)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2022-04-02",
@@ -3092,7 +3111,7 @@
    "chainId": 1,
    "date": "2026-11-16",
    "txHash": "0x5b6f27ded0e9a66ef6fa107083e28db9914e46d7635cc5112d760b9cb2f958c9",
-   "vulnClass": "logic error",
+   "vulnClass": "key compromise",
    "loss": "~$10.4M",
    "pm": "https://rekt.news/lighter-rekt",
    "notes": "Withdrawal of about 10.39M USDC from the Ethereum contract (main drain).",
@@ -3106,7 +3125,7 @@
    "explorer": "https://etherscan.io/tx/0x5b6f27ded0e9a66ef6fa107083e28db9914e46d7635cc5112d760b9cb2f958c9",
    "explorerCheck": "Blockscout",
    "year": 2026,
-   "vulnClassId": 4,
+   "vulnClassId": 5,
    "amountM": 10.39,
    "suggestedTier": 3,
    "rektUrl": "https://rekt.news/lighter-rekt"
@@ -3485,7 +3504,7 @@
    "rektUrl": "https://rekt.news/term-labs-rekt"
   },
   {
-   "label": "Platypus Finance",
+   "label": "Platypus Finance (Feb 2023)",
    "chain": "Avalanche",
    "chainId": 43114,
    "date": "2023-02-16",
@@ -3584,7 +3603,7 @@
    "rektUrl": "https://rekt.news/visor-finance-rekt"
   },
   {
-   "label": "THORChain (Jul 2021, second)",
+   "label": "THORChain (Jul 2021)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2021-07-22",
@@ -3609,7 +3628,7 @@
    "rektUrl": "https://rekt.news/thorchain-rekt2"
   },
   {
-   "label": "HTX (Huobi) hot wallet",
+   "label": "HTX (Huobi) Hot Wallet",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2023-09-24",
@@ -3714,7 +3733,7 @@
    "date": "2026-08-22",
    "txHash": "0xae4e9b708ecef134a18aef8a1da9b4d24aa2a0e87f98d02695beae588cda46fc",
    "vulnClass": "logic error",
-   "loss": "~$7.5M",
+   "loss": "about $0.95M realised; tokens moved were valued at about $7.5M",
    "pm": "https://rekt.news/tac-rekt",
    "notes": "Article-labelled theft transaction on TAC EVM chain; bridge-out txs follow.",
    "rektRank": 168,
@@ -3728,9 +3747,11 @@
    "explorerCheck": "not confirmed (no keyless explorer API for this chain; RPC nodes only)",
    "year": 2026,
    "vulnClassId": 4,
-   "amountM": 7.5,
-   "suggestedTier": 2,
-   "rektUrl": "https://rekt.news/tac-rekt"
+   "amountM": 0.95,
+   "suggestedTier": 1,
+   "rektUrl": "https://rekt.news/tac-rekt",
+   "listedAmountM": 7.5,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
    "label": "Jimbos Protocol",
@@ -3783,7 +3804,7 @@
    "rektUrl": "https://rekt.news/kiloex-rekt"
   },
   {
-   "label": "Hundred Finance (April 2023)",
+   "label": "Hundred Finance (Apr 2023)",
    "chain": "Optimism",
    "chainId": 10,
    "date": "2023-04-15",
@@ -3931,7 +3952,7 @@
    "rektUrl": "https://rekt.news/velocore-rekt"
   },
   {
-   "label": "Abracadabra (January 2024)",
+   "label": "Abracadabra (Jan 2024)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2024-01-30",
@@ -4029,7 +4050,7 @@
    "rektUrl": "https://rekt.news/seneca-protocol-rekt"
   },
   {
-   "label": "Duelbits (September 2026)",
+   "label": "Duelbits (Sep 2026)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2026-09-24",
@@ -4059,7 +4080,7 @@
    "chainId": 1,
    "date": "2026-07-06",
    "txHash": "0x0db528c44f23fc7fa4544684a2fab81096450a14aae8bc89f42cd0592d43da12",
-   "vulnClass": "oracle manipulation",
+   "vulnClass": "logic error",
    "loss": "~$6M",
    "pm": "https://rekt.news/summer-finance-rekt",
    "notes": "Main exploit tx; leaderboard lists the date as 7/6/2025 but the article is dated July 2026 and the block is 2026-07-06 (leaderboard year typo).",
@@ -4073,7 +4094,7 @@
    "explorer": "https://etherscan.io/tx/0x0db528c44f23fc7fa4544684a2fab81096450a14aae8bc89f42cd0592d43da12",
    "explorerCheck": "Blockscout",
    "year": 2026,
-   "vulnClassId": 1,
+   "vulnClassId": 4,
    "amountM": 6.04,
    "suggestedTier": 2,
    "rektUrl": "https://rekt.news/summer-finance-rekt"
@@ -4085,7 +4106,7 @@
    "date": "2022-07-23",
    "txHash": "0x4227bca8ed4b8915c7eec0e14ad3748a88c4371d4176e716e8007249b9980dc9",
    "vulnClass": "access control",
-   "loss": "~$6M in tokens, sold for ~$1M",
+   "loss": "about $1.1M realised; tokens taken were valued at about $6M",
    "pm": "https://rekt.news/audius-rekt/",
    "notes": "Treasury transfer transaction.",
    "rektRank": 191,
@@ -4098,12 +4119,14 @@
    "explorerCheck": "Blockscout",
    "year": 2022,
    "vulnClassId": 2,
-   "amountM": 6.0,
-   "suggestedTier": 2,
-   "rektUrl": "https://rekt.news/audius-rekt"
+   "amountM": 1.1,
+   "suggestedTier": 1,
+   "rektUrl": "https://rekt.news/audius-rekt",
+   "listedAmountM": 6.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
-   "label": "DeltaPrime (September 2024)",
+   "label": "DeltaPrime (Sep 2024)",
    "chain": "Arbitrum",
    "chainId": 42161,
    "date": "2024-09-16",
@@ -4178,7 +4201,7 @@
    "rektUrl": "https://rekt.news/trustedvolumes-rekt"
   },
   {
-   "label": "Inverse Finance (June 2022)",
+   "label": "Inverse Finance (Jun 2022)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2022-06-16",
@@ -4303,7 +4326,7 @@
    "rektUrl": "https://rekt.news/betterbank-rekt"
   },
   {
-   "label": "1inch Fusion v1 resolver",
+   "label": "1inch Fusion v1 Resolver",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2025-03-05",
@@ -4353,7 +4376,7 @@
    "rektUrl": "https://rekt.news/shezmu-rekt"
   },
   {
-   "label": "DeltaPrime (November 2024)",
+   "label": "DeltaPrime (Nov 2024)",
    "chain": "Arbitrum",
    "chainId": 42161,
    "date": "2024-11-11",
@@ -4428,7 +4451,7 @@
    "rektUrl": "https://rekt.news/gamma-strategies-rekt"
   },
   {
-   "label": "Radiant Capital (January 2024)",
+   "label": "Radiant Capital (Jan 2024)",
    "chain": "Arbitrum",
    "chainId": 42161,
    "date": "2024-01-02",
@@ -4452,7 +4475,7 @@
    "rektUrl": "https://rekt.news/radiant-capital-rekt"
   },
   {
-   "label": "xToken (August 2021)",
+   "label": "xToken (Aug 2021)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2021-08-29",
@@ -4502,7 +4525,7 @@
    "rektUrl": "https://rekt.news/11-rekt"
   },
   {
-   "label": "IoTeX bridge",
+   "label": "IoTeX Bridge",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2026-02-21",
@@ -4876,7 +4899,7 @@
    "rektUrl": "https://rekt.news/venus-protocol-rekt4"
   },
   {
-   "label": "dForce (February 2023)",
+   "label": "dForce (Feb 2023)",
    "chain": "Arbitrum",
    "chainId": 42161,
    "date": "2023-02-09",
@@ -4925,7 +4948,7 @@
    "rektUrl": "https://rekt.news/arcadiafi-rekt"
   },
   {
-   "label": "K3 Capital sBOLD vault",
+   "label": "K3 Capital sBOLD Vault",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2026-11-18",
@@ -5200,7 +5223,7 @@
    "rektUrl": "https://rekt.news/fortress-rekt"
   },
   {
-   "label": "Deus Finance (Mar 2022)",
+   "label": "Deus DAO (Mar 2022)",
    "chain": "Fantom",
    "chainId": 250,
    "date": "2022-03-15",
@@ -5300,7 +5323,7 @@
    "rektUrl": "https://rekt.news/solv-rekt"
   },
   {
-   "label": "Aevo",
+   "label": "Aevo (Legacy Ribbon Vaults)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2025-12-12",
@@ -5881,7 +5904,7 @@
    "date": "2021-03-08",
    "txHash": "0x0b062361e16a2ea0942cc1b4462b6584208c8c864609ff73aaa640aaa2d92428",
    "vulnClass": "access control",
-   "loss": "~$2M",
+   "loss": "about $3.8M taken, of which about $1.9M was recovered",
    "pm": "https://rekt.news/au-dodo-rekt",
    "notes": "First of three exploit transactions by the second actor (ETHA-USDT pool); block date is one day before the leaderboard date.",
    "rektRank": 288,
@@ -5895,9 +5918,11 @@
    "explorerCheck": "Blockscout",
    "year": 2021,
    "vulnClassId": 2,
-   "amountM": 2.0,
-   "suggestedTier": 1,
-   "rektUrl": "https://rekt.news/au-dodo-rekt"
+   "amountM": 3.8,
+   "suggestedTier": 2,
+   "rektUrl": "https://rekt.news/au-dodo-rekt",
+   "listedAmountM": 2.0,
+   "amountNote": "corrected 2026-12-21 to money actually taken"
   },
   {
    "label": "Akropolis",
@@ -6074,7 +6099,7 @@
    "rektUrl": "https://rekt.news/defilabs-rekt"
   },
   {
-   "label": "MEV Bot 0xbad",
+   "label": "MEV Bot (Sep 2022)",
    "chain": "Ethereum",
    "chainId": 1,
    "date": "2022-09-27",
@@ -6104,7 +6129,7 @@
    "chainId": 56,
    "date": "2021-07-30",
    "txHash": "0x03c1ba947d451a8c7beff8ba09d6b505c84d8fee31462bb02ee0b07e9ca4c06b",
-   "vulnClass": "logic error",
+   "vulnClass": "key compromise",
    "loss": "~$1.5M",
    "pm": "https://rekt.news/levyathan-rekt",
    "notes": "A user emergencyWithdraw tx exploiting the rewardDebt bug; the only tx the article links, the earlier mint via leaked key is not linked.",
@@ -6118,7 +6143,7 @@
    "explorer": "https://bscscan.com/tx/0x03c1ba947d451a8c7beff8ba09d6b505c84d8fee31462bb02ee0b07e9ca4c06b",
    "explorerCheck": "not confirmed (no keyless explorer API for this chain; RPC nodes only)",
    "year": 2021,
-   "vulnClassId": 4,
+   "vulnClassId": 5,
    "amountM": 1.5,
    "suggestedTier": 1,
    "rektUrl": "https://rekt.news/levyathan-rekt"
@@ -6149,29 +6174,29 @@
    "rektUrl": "https://rekt.news/tmztribe-rekt"
   },
   {
-   "label": "Uniswap V3 UNI-USDT Misplaced Liquidity",
+   "label": "Tornado Cash Governance",
    "chain": "Ethereum",
    "chainId": 1,
-   "date": "2023-12-26",
-   "txHash": "0x75d0f64da74ac80f77ed48b823cefd821fba73be78a18e8f1ab9b7097808e023",
+   "date": "2023-05-20",
+   "txHash": "0xd3a570af795405e141988c48527a595434665089117473bc0389e83091391adb",
    "vulnClass": "other",
-   "loss": "~$1.3M",
-   "pm": "https://rekt.news/moneyfornothing",
-   "notes": "Victim's out-of-range liquidity add that an MEV bot arbitraged; a user error, not a contract exploit.",
-   "rektRank": 304,
-   "rektAmountM": 1.3,
-   "slug": "moneyfornothing",
+   "loss": "~$0.75M",
+   "pm": "https://rekt.news/tornado-gov-rekt",
+   "notes": "selfDestruct tx of the malicious proposal contract, a step of the governance takeover rather than the fund movement.",
+   "rektRank": 317,
+   "rektAmountM": 0.75,
+   "slug": "tornado-gov-rekt",
    "rpc": "https://eth.drpc.org",
-   "block": 18871827,
-   "sender": "0xd730cd62cda9cfdc109be2d819b0337fafdca959",
-   "to": "0xc36442b4a4522e871399cd717abdd847ab11fe88",
-   "explorer": "https://etherscan.io/tx/0x75d0f64da74ac80f77ed48b823cefd821fba73be78a18e8f1ab9b7097808e023",
+   "block": 17299106,
+   "sender": "0x592340957ebc9e4afb0e9af221d06fdddf789de9",
+   "to": "0xaf54612427d97489707332efe0b6290f129dbacb",
+   "explorer": "https://etherscan.io/tx/0xd3a570af795405e141988c48527a595434665089117473bc0389e83091391adb",
    "explorerCheck": "Blockscout",
    "year": 2023,
    "vulnClassId": 7,
-   "amountM": 1.3,
+   "amountM": 0.75,
    "suggestedTier": 1,
-   "rektUrl": "https://rekt.news/moneyfornothing"
+   "rektUrl": "https://rekt.news/tornado-gov-rekt"
   },
   {
    "label": "Growth DeFi",
@@ -6325,31 +6350,6 @@
  ],
  "reserve": [
   {
-   "label": "Moby Trade",
-   "chain": "Arbitrum",
-   "chainId": 42161,
-   "date": "2025-01-08",
-   "txHash": "0x78b8900134bb345c16694096a43532d513dffdbeb3f7e154ac280377c35351b8",
-   "vulnClass": "key compromise",
-   "loss": "~$1M",
-   "pm": "https://rekt.news/mobytrade-rekt",
-   "notes": "Largest drain tx (206.97 ETH from M_VAULT), one of several after proxy key leak.",
-   "rektRank": 312,
-   "rektAmountM": 1.003,
-   "slug": "mobytrade-rekt",
-   "rpc": "https://arb1.arbitrum.io/rpc",
-   "block": 293333074,
-   "sender": "0xeebb87da95fd1c65baea636496005a00b481d320",
-   "to": "0x9e34f79e39addb64f4874203066ffddd6ab63a41",
-   "explorer": "https://arbiscan.io/tx/0x78b8900134bb345c16694096a43532d513dffdbeb3f7e154ac280377c35351b8",
-   "explorerCheck": "not confirmed (no keyless explorer API for this chain; RPC nodes only)",
-   "year": 2025,
-   "vulnClassId": 5,
-   "amountM": 1.003,
-   "suggestedTier": 1,
-   "rektUrl": "https://rekt.news/mobytrade-rekt"
-  },
-  {
    "label": "USPD",
    "chain": "Ethereum",
    "chainId": 1,
@@ -6398,55 +6398,6 @@
    "amountM": 0.844,
    "suggestedTier": 1,
    "rektUrl": "https://rekt.news/orange-finance-rekt"
-  },
-  {
-   "label": "Sturdy Finance",
-   "chain": "Ethereum",
-   "chainId": 1,
-   "date": "2023-06-12",
-   "txHash": "0xeb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7",
-   "vulnClass": "reentrancy",
-   "loss": "~$800K",
-   "pm": "https://www.rekt.news/sturdy-rekt",
-   "notes": "Oracle manipulation is the alternative class.",
-   "rektRank": 316,
-   "rektAmountM": 0.8,
-   "slug": "sturdy-rekt",
-   "block": 17460610,
-   "sender": "0x1e8419e724d51e87f78e222d935fbbdeb631a08b",
-   "to": "0x0b09c86260c12294e3b967f0d523b4b2bcdfbeab",
-   "explorer": "https://etherscan.io/tx/0xeb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7",
-   "explorerCheck": "Blockscout",
-   "year": 2023,
-   "vulnClassId": 0,
-   "amountM": 0.8,
-   "suggestedTier": 1,
-   "rektUrl": "https://rekt.news/sturdy-rekt"
-  },
-  {
-   "label": "Tornado Cash Governance",
-   "chain": "Ethereum",
-   "chainId": 1,
-   "date": "2023-05-20",
-   "txHash": "0xd3a570af795405e141988c48527a595434665089117473bc0389e83091391adb",
-   "vulnClass": "other",
-   "loss": "~$0.75M",
-   "pm": "https://rekt.news/tornado-gov-rekt",
-   "notes": "selfDestruct tx of the malicious proposal contract, a step of the governance takeover rather than the fund movement.",
-   "rektRank": 317,
-   "rektAmountM": 0.75,
-   "slug": "tornado-gov-rekt",
-   "rpc": "https://eth.drpc.org",
-   "block": 17299106,
-   "sender": "0x592340957ebc9e4afb0e9af221d06fdddf789de9",
-   "to": "0xaf54612427d97489707332efe0b6290f129dbacb",
-   "explorer": "https://etherscan.io/tx/0xd3a570af795405e141988c48527a595434665089117473bc0389e83091391adb",
-   "explorerCheck": "Blockscout",
-   "year": 2023,
-   "vulnClassId": 7,
-   "amountM": 0.75,
-   "suggestedTier": 1,
-   "rektUrl": "https://rekt.news/tornado-gov-rekt"
   },
   {
    "label": "AutoShark",
@@ -6871,6 +6822,81 @@
    "amountM": 0.17,
    "suggestedTier": 1,
    "rektUrl": "https://rekt.news/hacken-rekt"
+  },
+  {
+   "label": "Aave wstETH oracle cap misconfiguration (Mar 2026)",
+   "chain": "Ethereum",
+   "chainId": 1,
+   "date": "2026-03-10",
+   "txHash": "0x32c64151469cf2202cbc9581139c6de7b34dae2012eba9daf49311265dfe5a1e",
+   "vulnClass": "logic error",
+   "loss": "~$27.78M",
+   "pm": "https://rekt.news/aave-rekt",
+   "notes": "Execution transaction of the misconfigured oracle parameter update that triggered the wrongful liquidations; not an attack, a configuration error.",
+   "rektRank": 79,
+   "rektAmountM": 27.78,
+   "slug": "aave-rekt",
+   "rpc": "https://eth.drpc.org",
+   "block": 24626860,
+   "sender": "0x1916cd78cc243e631edfea853dfa85989dcc5edd",
+   "to": "0x6593c7de001fc8542bb1703532ee1e5aa0d458fd",
+   "explorer": "https://etherscan.io/tx/0x32c64151469cf2202cbc9581139c6de7b34dae2012eba9daf49311265dfe5a1e",
+   "explorerCheck": "Blockscout",
+   "year": 2026,
+   "vulnClassId": 4,
+   "amountM": 27.78,
+   "suggestedTier": 3,
+   "rektUrl": "https://rekt.news/aave-rekt"
+  },
+  {
+   "label": "Snowdog",
+   "chain": "Avalanche",
+   "chainId": 43114,
+   "date": "2021-11-25",
+   "txHash": "0x9207a13689617db6f4f88b3f512f2c7dbcfa87205a410556932f2d383cb38277",
+   "vulnClass": "other",
+   "loss": "~$18.1M",
+   "pm": "https://rekt.news/snowdog-rekt",
+   "notes": "First of the two buyback swap transactions the article highlights (Tx1); a disputed buyback event, not a contract exploit.",
+   "rektRank": 108,
+   "rektAmountM": 18.1,
+   "slug": "snowdog-rekt",
+   "rpc": "https://api.avax.network/ext/bc/C/rpc",
+   "block": 7425986,
+   "sender": "0xae41199b0d576dbe43fbc8a81bd192d7b86b1c3b",
+   "to": "0x57ee0429d413bdfbd725cb4cac81ef659f2e1c43",
+   "explorer": "https://snowtrace.io/tx/0x9207a13689617db6f4f88b3f512f2c7dbcfa87205a410556932f2d383cb38277",
+   "explorerCheck": "Routescan",
+   "year": 2021,
+   "vulnClassId": 7,
+   "amountM": 18.1,
+   "suggestedTier": 3,
+   "rektUrl": "https://rekt.news/snowdog-rekt"
+  },
+  {
+   "label": "Uniswap V3 UNI-USDT Misplaced Liquidity",
+   "chain": "Ethereum",
+   "chainId": 1,
+   "date": "2023-12-26",
+   "txHash": "0x75d0f64da74ac80f77ed48b823cefd821fba73be78a18e8f1ab9b7097808e023",
+   "vulnClass": "other",
+   "loss": "~$1.3M",
+   "pm": "https://rekt.news/moneyfornothing",
+   "notes": "Victim's out-of-range liquidity add that an MEV bot arbitraged; a user error, not a contract exploit.",
+   "rektRank": 304,
+   "rektAmountM": 1.3,
+   "slug": "moneyfornothing",
+   "rpc": "https://eth.drpc.org",
+   "block": 18871827,
+   "sender": "0xd730cd62cda9cfdc109be2d819b0337fafdca959",
+   "to": "0xc36442b4a4522e871399cd717abdd847ab11fe88",
+   "explorer": "https://etherscan.io/tx/0x75d0f64da74ac80f77ed48b823cefd821fba73be78a18e8f1ab9b7097808e023",
+   "explorerCheck": "Blockscout",
+   "year": 2023,
+   "vulnClassId": 7,
+   "amountM": 1.3,
+   "suggestedTier": 1,
+   "rektUrl": "https://rekt.news/moneyfornothing"
   }
  ],
  "failed": []

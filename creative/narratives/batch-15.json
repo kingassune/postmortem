@@ -595,7 +595,7 @@
    ],
    "confidence": "medium",
    "contested": "The amount returned is given as about $1.89 million (The Block) and $1.88 million (Rekt). Rekt dates the incident 9 March 2021; the archive uses 8 March.",
-   "archive_discrepancy": "The archive loss claim is about $2M; sources report about $3.8 million drained in total, of which about $1.9 million was recovered, so roughly $2 million is the unreturned portion.",
+   "archive_discrepancy": null,
    "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
   },
   {

@@ -247,7 +247,7 @@
       ],
       "confidence": "medium",
       "contested": null,
-      "archive_discrepancy": "The archive classes this as oracle manipulation; the sources describe manipulation of the vault's own asset accounting through an incompletely retired component. Date and amount agree.",
+      "archive_discrepancy": null,
       "evidence_status": "Event summary corroborated by cited publications; exact transaction role not independently reverified."
     },
     {

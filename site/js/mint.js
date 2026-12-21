@@ -11,6 +11,7 @@ const abi = [
   { type: "function", name: "mintedBy", stateMutability: "view", inputs: [{ type: "address" }], outputs: [{ type: "uint256" }] },
   { type: "function", name: "ownerOf", stateMutability: "view", inputs: [{ type: "uint256" }], outputs: [{ type: "address" }] },
   { type: "function", name: "mint", stateMutability: "payable", inputs: [{ type: "uint256" }], outputs: [] },
+  { type: "function", name: "nextIds", stateMutability: "view", inputs: [{ type: "uint256" }], outputs: [{ type: "uint256[]" }] },
   { type: "event", name: "Transfer", inputs: [{ type: "address", indexed: true, name: "from" }, { type: "address", indexed: true, name: "to" }, { type: "uint256", indexed: true, name: "tokenId" }] },
 ];
 // Constants of src/Postmortem.sol.
@@ -34,6 +35,11 @@ export async function readState() {
     supply: Number(supply), max: Number(MAX_SUPPLY), perWallet: Number(MAX_PER_WALLET), priceText: formatEther(p), locked,
     open: locked && supply < MAX_SUPPLY, account, mine: Number(mine), left: Number(left), wrongChain,
   };
+}
+
+/** The token numbers the next two mints would receive right now; empty if fewer than two remain. */
+export async function nextIds() {
+  try { return (await pub.readContract({ ...token, functionName: "nextIds", args: [2n] })).map(Number); } catch { return []; }
 }
 
 /** Holder of a token, or null when the contract says it does not exist yet. Other failures throw. */

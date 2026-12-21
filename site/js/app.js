@@ -300,6 +300,21 @@ const RELATIONSHIP = {
   "not reviewed": () => "Not reviewed.",
 };
 
+// "about $127 million", "about $645,000", "about $3.5 billion"
+function money(m) {
+  if (m >= 1000) return `$${+(m / 1000).toFixed(1)} billion`;
+  if (m >= 10) return `$${Math.round(m).toLocaleString("en-US")} million`;
+  if (m >= 1) return `$${+m.toFixed(1)} million`;
+  return `$${(Math.round(m * 1000) * 1000).toLocaleString("en-US")}`;
+}
+// Scale line: the tier, then the figure in words. Funds that were frozen are said to be frozen, not stolen.
+function scaleLine(inc) {
+  let amount = SCALE[inc.tier];
+  if (inc.amountM > 0) amount = inc.frozen ? `at least ${money(inc.amountM)} frozen, not stolen` : `about ${money(inc.amountM)}`;
+  const note = inc.amountNote ? `; ${inc.amountNote}` : "";
+  return `${inc.tier} of 5, ${amount} (this archive\u2019s estimate at the time${note})`;
+}
+
 function renderIncident(i, edition, focus) {
   const inc = incidents[i];
   state.current = i;
@@ -315,7 +330,7 @@ function renderIncident(i, edition, focus) {
   $("inc-date").textContent = longDate(inc.date);
   $("inc-chain").textContent = inc.chain;
   $("inc-class").textContent = cap(inc.cls);
-  $("inc-scale").textContent = `${inc.tier} of 5, ${SCALE[inc.tier]} (this archive\u2019s estimate at the time)`;
+  $("inc-scale").textContent = scaleLine(inc);
   const tx = $("inc-tx");
   tx.textContent = inc.chainId === 0 ? inc.txHash.slice(2) : inc.txHash;
   tx.href = inc.explorer;
@@ -455,6 +470,16 @@ function showMintState(s) {
   if (s.account && s.wrongChain) return `Your wallet is on another network. Mint will ask it to switch to ${NET.name}.`;
   return s.account ? "" : "Contract read. Connect a wallet to mint.";
 }
+async function showNext(m) {
+  const ids = await m.nextIds();
+  $("m-next").hidden = ids.length === 0;
+  $("m-next-plates").replaceChildren(...ids.map((id) => {
+    const inc = incidents[Math.floor(id / EDITIONS)], k = id % EDITIONS;
+    const img = el("img", { alt: "", width: 1000, height: 1000, decoding: "async" });
+    setArt(img, inc, k, true);
+    return el("a", { class: "card", href: "#t" + id }, img, el("strong", { text: inc.label }), el("span", { text: `${READINGS[k]}, token ${id}` }));
+  }));
+}
 function setupMint() {
   $("m-net").textContent = NET.name + (NET.test ? " (test network)" : "");
   $("m-testnote").hidden = !NET.test;
@@ -474,6 +499,7 @@ function setupMint() {
     say(`Reading from ${NET.name}\u2026`);
     const m = await loadMint();
     say(showMintState(await m.readState()));
+    await showNext(m);
     state.live = true;
   }));
   $("m-connect").addEventListener("click", (e) => busy(e.currentTarget, async () => {
@@ -484,6 +510,7 @@ function setupMint() {
     state.live = true;
     $("m-connect").textContent = "Connected";
     say(showMintState(s));
+    await showNext(m);
   }));
   $("m-mint").addEventListener("click", async () => {
     const btn = $("m-mint");
@@ -497,7 +524,7 @@ function setupMint() {
         $("m-minted").append(el("li", null, el("a", { href: "#t" + id, text: `Token ${id}: ${inc ? inc.label : "?"}, reading ${ed + 1}, ${READINGS[ed]}` })));
       }
     } catch (e) { say("The mint was not completed. " + shortError(e), true); }
-    try { const m = await loadMint(); const text = showMintState(await m.readState()); if (text && !$("m-status").textContent.startsWith("Minted") && !$("m-status").classList.contains("err")) say(text); } catch { /* keep the message already shown */ }
+    try { const m = await loadMint(); const text = showMintState(await m.readState()); await showNext(m); if (text && !$("m-status").textContent.startsWith("Minted") && !$("m-status").classList.contains("err")) say(text); } catch { /* keep the message already shown */ }
   });
   $("tok-check").addEventListener("click", (e) => busy(e.currentTarget, () => tokenStatus(state.current * EDITIONS + state.reading, true)));
   $("tok-to-mint").addEventListener("click", () => { $("mint").scrollIntoView(); $("mint-h").setAttribute("tabindex", "-1"); $("mint-h").focus({ preventScroll: true }); });

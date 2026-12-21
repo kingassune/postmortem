@@ -46,6 +46,7 @@ LIMITS = {"name": (2, 70), "type": (5, 60), "summary": (120, 700), "significance
 REQUIRED = ["id", "original_row", "name", "original_label", "date", "archive_date", "network", "type",
             "summary", "significance", "fingerprint", "sources", "original_svg_sha256", "confidence",
             "contested", "archive_discrepancy", "evidence_status"]
+RETIRED_KEYS = ("date", "reason", "replaced_by_row")
 PENDING_REQUIRED = ["id", "original_row", "original_label", "date", "archive_date", "network",
                     "fingerprint", "original_svg_sha256", "pending", "pending_reason", "evidence_status"]
 
@@ -162,6 +163,14 @@ def main(argv):
     load_reviewed()
     with open(os.path.join(ROOT, "incidents", "verified.json"), encoding="utf-8") as fh:
         selected = json.load(fh)["selected"]
+    # verified-v1.json is the frozen original list the archive edition was built from. A narrative
+    # describes either an original row (checked against v1: label, date, network, artwork digest) or a
+    # row added later (checked against verified.json, no original artwork). Records are matched by
+    # fingerprint, never by label. A record whose fingerprint is no longer in verified.json must say
+    # explicitly, in a "retired" object, that it was retired and why.
+    with open(os.path.join(ROOT, "incidents", "verified-v1.json"), encoding="utf-8") as fh:
+        frozen = json.load(fh)["selected"]
+    current_fps = {r["txHash"].lower()[2:] for r in selected}
     with open(os.path.join(ROOT, "creative", "HISTORICAL_PILOT.json"), encoding="utf-8") as fh:
         pilot = json.load(fh)["records"]
     with open(os.path.join(ROOT, "art", "contact-sheet-v1.html"), encoding="utf-8") as fh:
@@ -169,19 +178,19 @@ def main(argv):
     figs = re.findall(r'<figure><img[^>]+alt="[^"]*" src="data:image/svg\+xml;base64,([^"]+)"[^>]*>'
                       r'<figcaption><b>(\d+)\. ([^<]+)</b>', sheet)
     errors, warnings = [], []
-    if len(selected) != 256 or len(figs) != 256:
+    if len(selected) != 256 or len(figs) != 256 or len(frozen) != 256:
         errors.append("archive baseline is not 256 rows (verified.json %d, contact sheet %d)" % (len(selected), len(figs)))
     svg_sha = {int(n): hashlib.sha256(base64.b64decode(b)).hexdigest() for b, n, _ in figs}
     vocab = set(ALLOW)
-    for r in selected:
+    for r in selected + frozen:
         for w in re.findall(r"[A-Za-z][A-Za-z']+", r["label"] + " " + r["chain"]):
             vocab.add(w)
             vocab.add(w.capitalize())
     pilot_rows = {p["original_row"] for p in pilot}
     for p in pilot:
         row = selected[p["original_row"] - 1]
-        if p["fingerprint"] != row["txHash"].lower()[2:]:
-            errors.append("pilot row %d fingerprint does not match verified.json" % p["original_row"])
+        if p["fingerprint"] != row["txHash"].lower()[2:] or p["fingerprint"] != frozen[p["original_row"] - 1]["txHash"].lower()[2:]:
+            errors.append("pilot row %d fingerprint does not match verified.json and verified-v1.json" % p["original_row"])
 
     if not files:
         files = sorted(glob.glob(os.path.join(NARR, "*.json")))
@@ -190,6 +199,7 @@ def main(argv):
     seen = {}
     conf_count = collections.Counter()
     pending, contested, discrepancies, low = [], [], [], []
+    retired, active_rows, new_rows = [], {}, []
     n_sources = 0
     hosts = collections.Counter()
     today = datetime.date.today()
@@ -240,33 +250,55 @@ def main(argv):
             if not isinstance(rown, int) or not (1 <= rown <= 256):
                 err(where, "original_row must be 1-256")
                 continue
-            if rown in seen:
-                err(where, "row already present in %s" % seen[rown])
-                continue
             if rown in pilot_rows:
                 err(where, "row is one of the three pilot records and must not be restated here")
                 continue
-            seen[rown] = fname
-            src = selected[rown - 1]
+            fpr = str(rec.get("fingerprint", "")).lower()
+            if fpr in seen:
+                err(where, "fingerprint already present in %s" % seen[fpr])
+                continue
+            seen[fpr] = fname
+            if frozen[rown - 1]["txHash"].lower()[2:] == fpr:
+                src, base_v1 = frozen[rown - 1], True
+            elif selected[rown - 1]["txHash"].lower()[2:] == fpr:
+                src, base_v1 = selected[rown - 1], False
+            else:
+                err(where, "fingerprint matches neither verified-v1.json nor verified.json at this row")
+                continue
+            is_active = fpr in current_fps
+            if is_active:
+                if rec.get("retired") is not None:
+                    err(where, "record is marked retired but its fingerprint is still in verified.json")
+                if rown in active_rows:
+                    err(where, "two active records for this row (also %s)" % active_rows[rown])
+                active_rows[rown] = fname
+                if not base_v1:
+                    new_rows.append(rown)
+            else:
+                ret = rec.get("retired")
+                if not isinstance(ret, dict) or any(not isinstance(ret.get(k), (str, int)) or ret.get(k) == "" for k in RETIRED_KEYS):
+                    err(where, "fingerprint is no longer in verified.json: the record needs an explicit retired object with %s" % (RETIRED_KEYS,))
+                else:
+                    check_len(where, "pending_reason", ret["reason"])
+                    retired.append((rown, src["label"], ret["reason"]))
             is_pending = rec.get("pending") is True
             for f in (PENDING_REQUIRED if is_pending else REQUIRED):
                 if f not in rec:
                     err(where, "missing field %s" % f)
             fp = src["txHash"].lower()[2:]
-            if rec.get("fingerprint") != fp:
-                err(where, "fingerprint does not match verified.json")
             if rec.get("id") != "H-" + fp[:16]:
                 err(where, "id must be %s" % ("H-" + fp[:16]))
             if rec.get("original_label") != src["label"]:
-                err(where, "original_label %r differs from verified.json %r" % (rec.get("original_label"), src["label"]))
+                err(where, "original_label %r differs from the listing it describes %r" % (rec.get("original_label"), src["label"]))
             if rec.get("network") != src["chain"]:
-                err(where, "network %r differs from verified.json %r" % (rec.get("network"), src["chain"]))
+                err(where, "network %r differs from the listing %r" % (rec.get("network"), src["chain"]))
             if rec.get("archive_date") != src["date"]:
-                err(where, "archive_date %r differs from verified.json %r" % (rec.get("archive_date"), src["date"]))
+                err(where, "archive_date %r differs from the listing %r" % (rec.get("archive_date"), src["date"]))
             if rec.get("date") != month_year(src["date"]):
                 err(where, "date must be %r (month and year of the archive date)" % month_year(src["date"]))
-            if rec.get("original_svg_sha256") != svg_sha.get(rown):
-                err(where, "original_svg_sha256 does not match the contact sheet")
+            want_svg = svg_sha.get(rown) if base_v1 else None
+            if rec.get("original_svg_sha256") != want_svg:
+                err(where, "original_svg_sha256 must be %s" % ("the contact sheet digest" if base_v1 else "null (row added after the archive was frozen)"))
             if is_pending:
                 if rec.get("evidence_status") != PENDING_STATUS:
                     err(where, "pending evidence_status must be %r" % PENDING_STATUS)
@@ -340,8 +372,12 @@ def main(argv):
             if conf == "medium" and len(sources) < 2 and not (kinds & {"primary", "official"}):
                 err(where, "medium confidence needs two sources, or one primary or official source")
             if conf in CONF:
-                conf_count[conf] += 1
-            narrated.append(rec)
+                if fpr in current_fps:
+                    conf_count[conf] += 1
+            if base_v1:
+                narrated.append(rec)       # the archive edition's export: original rows only, retired included
+            if not is_active:
+                continue                   # retired records are counted separately and not listed below
             if conf == "low":
                 low.append((rown, src["label"]))
             if rec.get("contested"):
@@ -349,7 +385,7 @@ def main(argv):
             if rec.get("archive_discrepancy"):
                 discrepancies.append((rown, src["label"], rec["archive_discrepancy"]))
 
-    missing = [n for n in range(1, 257) if n not in seen and n not in pilot_rows]
+    missing = [n for n in range(1, 257) if n not in active_rows and n not in pilot_rows]
     if missing and not partial:
         errors.append("%d rows are neither narrated nor listed as pending: %s" % (len(missing), missing))
 
@@ -359,6 +395,8 @@ def main(argv):
     print("  source-checked narratives:  %d  (high %d, medium %d, low %d)" % (
         sum(conf_count.values()), conf_count["high"], conf_count["medium"], conf_count["low"]))
     print("  pending records:            %d" % len(pending))
+    print("  retired records (archive only): %d  rows %s" % (len(retired), ", ".join(str(r[0]) for r in sorted(retired))))
+    print("  rows added after the freeze: %d  rows %s" % (len(new_rows), ", ".join(map(str, sorted(new_rows)))))
     print("  rows not accounted for:     %d%s" % (len(missing), " (partial run, not an error)" if partial and missing else ""))
     print("  sources cited:              %d across %d sites" % (n_sources, len(hosts)))
     print("  contested notes:            %d" % len(contested))
@@ -367,6 +405,8 @@ def main(argv):
         for title, items in (("PENDING", pending), ("CONTESTED", contested), ("ARCHIVE DISCREPANCY", discrepancies)):
             for n, label, note in sorted(items):
                 print("  %s row %d %s: %s" % (title, n, label, note))
+        for n, label, why in sorted(retired):
+            print("  RETIRED row %d %s: %s" % (n, label, why))
         for n, label in sorted(low):
             print("  LOW row %d %s" % (n, label))
         print("  top sites: " + ", ".join("%s %d" % kv for kv in hosts.most_common(25)))

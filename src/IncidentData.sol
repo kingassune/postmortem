@@ -25,7 +25,7 @@ library IncidentData {
     function _b0() private pure returns (Incident[] memory a) {
         a = new Incident[](32);
         a[0] = Incident(
-            0xe67a0550848b7932d7796aeea16ab0e48a5cfe81c4e8cca2c5b03e0416850114, 2011, 5, 1, 0, "Mt. Gox (March 2011)"
+            0xe67a0550848b7932d7796aeea16ab0e48a5cfe81c4e8cca2c5b03e0416850114, 2011, 5, 1, 0, "Mt. Gox (Mar 2011)"
         );
         a[1] = Incident(
             0x4885ddf124a0f97b5a3775a12de0274d342d12842ebe59520359f976721ac8c3,
@@ -33,7 +33,7 @@ library IncidentData {
             5,
             1,
             0,
-            "25,000 BTC wallet theft (Jun 2011)"
+            "25,000 BTC Wallet Theft (Jun 2011)"
         );
         a[2] = Incident(
             0x7b45c1742ca9f544cccd92d319ef8a5e19b7dcb8742990724c6a9c2f569ae732,
@@ -41,7 +41,7 @@ library IncidentData {
             5,
             1,
             0,
-            "Linode hosting hacks (Mar 2012)"
+            "Linode Hosting Hacks (Mar 2012)"
         );
         a[3] = Incident(
             0x266e4682abdf4932c4c271872ca9ba6bfdbe75941eb9ba4c4d81e4d3c7364e4b, 2012, 5, 1, 0, "Betcoin (Apr 2012)"
@@ -56,7 +56,7 @@ library IncidentData {
             5,
             1,
             0,
-            "50BTC mining pool (Oct 2012)"
+            "50BTC Mining Pool (Oct 2012)"
         );
         a[7] = Incident(
             0x85489430661f3041608749acb3019a1dcbf07a60f22e4bc43acfd05b46496cc9, 2013, 5, 1, 0, "Vircurex (May 2013)"
@@ -91,7 +91,7 @@ library IncidentData {
         a[16] = Incident(0x4a1b96b166de37860195af37b6396a0516b009536e0f332006ca61b4fab0cd08, 2016, 5, 1, 0, "Gatecoin");
         a[17] = Incident(0x0ec3f2488a93839524add10ea229e773f6bc891b4eb4794c3337d4495263790b, 2016, 0, 4, 1, "The DAO");
         a[18] = Incident(
-            0x456728cc2b98e71d22b3ff636f90e42fc26f91c41d8ed410bac98ca6916e3728, 2016, 5, 4, 0, "Bitfinex (August 2016)"
+            0x456728cc2b98e71d22b3ff636f90e42fc26f91c41d8ed410bac98ca6916e3728, 2016, 5, 4, 0, "Bitfinex (Aug 2016)"
         );
         a[19] = Incident(
             0x9dbf0326a03a2a3719c27be4fa69aacc9857fd231a8d9dcaede4bb083def75ec,
@@ -99,7 +99,7 @@ library IncidentData {
             2,
             3,
             1,
-            "Parity Multisig Wallet (July 2017)"
+            "Parity Multisig Wallet (Jul 2017)"
         );
         a[20] = Incident(
             0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690,
@@ -110,7 +110,7 @@ library IncidentData {
             "Parity Wallet Library Freeze"
         );
         a[21] = Incident(
-            0x9e2093f9effac889cca5c232932c8eec9a8d4cf6c3ab8c0e9e9304c63565e4dd, 2017, 5, 3, 0, "Tether treasury"
+            0x9e2093f9effac889cca5c232932c8eec9a8d4cf6c3ab8c0e9e9304c63565e4dd, 2017, 5, 3, 0, "Tether Treasury"
         );
         a[22] = Incident(
             0xb08fb4ec0b3c7ed15579fa65c84778296f858d48e51b86e140f5ce5350ce029f,
@@ -126,20 +126,20 @@ library IncidentData {
             7,
             1,
             1,
-            "Fomo3D round one block stuffing"
+            "Fomo3D Round One Block Stuffing"
         );
         a[24] = Incident(
-            0xadb315e110c7d2cf63dd597c86742ae10f198852e527e435382973f1513e3056, 2018, 7, 1, 1, "Pure Bit ICO exit"
+            0xadb315e110c7d2cf63dd597c86742ae10f198852e527e435382973f1513e3056, 2018, 7, 1, 1, "Pure Bit ICO Exit"
         );
         a[25] = Incident(0x25b17ec7e8eff42387698f67d7a9482ab175b416cc6ea999041f8b652cd1579c, 2019, 5, 4, 1, "CoinBene");
         a[26] = Incident(
             0xe8b406091959700dbffcff30a60b190133721e5c39e89bb5fe23c5a554ab05ea, 2019, 5, 4, 0, "Binance (May 2019)"
         );
         a[27] = Incident(
-            0xb5c8bd9430b6cc87a0e2fe110ece6bf527fa4f170a4bc8cd032f768fc5219838, 2020, 6, 1, 1, "bZx (February 2020)"
+            0xb5c8bd9430b6cc87a0e2fe110ece6bf527fa4f170a4bc8cd032f768fc5219838, 2020, 6, 1, 1, "bZx (15 Feb 2020)"
         );
         a[28] = Incident(
-            0x762881b07feb63c436dee38edd4ff1f7a74c33091e534af56c9f7d49b5ecac15, 2020, 1, 1, 1, "bZx (Feb 18 2020)"
+            0x762881b07feb63c436dee38edd4ff1f7a74c33091e534af56c9f7d49b5ecac15, 2020, 1, 1, 1, "bZx (18 Feb 2020)"
         );
         a[29] = Incident(0x9743677ccf9a95f0a0521558d1bf853226f3a87c077d40cf3df73199ba211102, 2020, 0, 3, 1, "Lendf.Me");
         a[30] = Incident(
@@ -156,10 +156,10 @@ library IncidentData {
             7,
             2,
             1,
-            "Nexus Mutual founder wallet"
+            "Nexus Mutual Founder Wallet"
         );
         a[1] = Incident(
-            0x59faab5a1911618064f1ffa1e4649d85c99cfd9f0d64dcebbc1af7d7630da98b, 2021, 1, 3, 1, "Yearn yDAI vault"
+            0x59faab5a1911618064f1ffa1e4649d85c99cfd9f0d64dcebbc1af7d7630da98b, 2021, 1, 3, 1, "Yearn yDAI Vault"
         );
         a[2] = Incident(
             0x95384d1cb51085a8ec6a8e7c31147d31ee4e241bac7ac1d6806364a98617c9e2, 2020, 5, 5, 0, "LuBian Mining Pool"
@@ -170,17 +170,19 @@ library IncidentData {
             5,
             5,
             1,
-            "Binance Hot Wallets (October 2026)"
+            "Binance Hot Wallets (Oct 2026)"
         );
         a[4] = Incident(
             0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882, 2025, 5, 5, 1, "Bybit Cold Wallet"
         );
-        a[5] =
-            Incident(0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7, 2022, 5, 5, 1, "Ronin Bridge");
-        a[6] =
-            Incident(0xb1f70464bd95b774c6ce60fc706eb5f9e35cb5f06e6cfe7c17dcda46ffd59581, 2021, 3, 5, 1, "Poly Network");
+        a[5] = Incident(
+            0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7, 2022, 5, 5, 1, "Ronin Bridge (Mar 2022)"
+        );
+        a[6] = Incident(
+            0xb1f70464bd95b774c6ce60fc706eb5f9e35cb5f06e6cfe7c17dcda46ffd59581, 2021, 3, 5, 1, "Poly Network (Aug 2021)"
+        );
         a[7] = Incident(
-            0xebf83628ba893d35b496121fb8201666b8e09f3cbadf0e269162baa72efe3b8b, 2022, 3, 5, 56, "BNB Chain Token Hub"
+            0xebf83628ba893d35b496121fb8201666b8e09f3cbadf0e269162baa72efe3b8b, 2022, 3, 4, 56, "BNB Chain Token Hub"
         );
         a[8] = Incident(
             0x4d5201dd4a377f20e61fb8f42e6f929ec16bcec918f0584e39241d15b254a80f, 2022, 3, 5, 1, "Wormhole Bridge"
@@ -195,7 +197,7 @@ library IncidentData {
             0x48164d3adbab78c2cb9876f6e17f88e321097fcd14cadd57556866e4ef3e185d, 2024, 5, 5, 1, "WazirX Multisig"
         );
         a[13] =
-            Incident(0xa6d90abe17d17743a9cecab84bcefb0fd0bbfa0c61bba60fd2f680b0a2f077fe, 2024, 5, 5, 1, "Gala Games");
+            Incident(0xa6d90abe17d17743a9cecab84bcefb0fd0bbfa0c61bba60fd2f680b0a2f077fe, 2024, 5, 3, 1, "Gala Games");
         a[14] = Incident(
             0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d, 2023, 4, 5, 1, "Euler Finance"
         );
@@ -205,8 +207,9 @@ library IncidentData {
         a[16] =
             Incident(0xb1fe26cc8892f58eb468f5208baaf38bac422b5752cca0b9c8a871855d63ae28, 2022, 3, 5, 1, "Nomad Bridge");
         a[17] = Incident(0xcd314668aaa9bbfebaf1a0bd2b6553d01dd58899c508d4729fa7311dc5d33ad7, 2022, 6, 5, 1, "Beanstalk");
-        a[18] =
-            Incident(0xedd31e2a949b7957a786d44b071dbe1bc5abd5c57e269edb9ec2bf1af30e9ec4, 2022, 5, 5, 1, "Wintermute");
+        a[18] = Incident(
+            0xedd31e2a949b7957a786d44b071dbe1bc5abd5c57e269edb9ec2bf1af30e9ec4, 2022, 5, 5, 1, "Wintermute (Sep 2022)"
+        );
         a[19] = Incident(
             0x4b738df5d7f12e3fa1cbe83b8165c542da461ef0c9255fc1a3f275259a92623b, 2020, 5, 5, 1, "KuCoin Hot Wallets"
         );
@@ -219,14 +222,14 @@ library IncidentData {
             1,
             4,
             1,
-            "Cream Finance (October 2021)"
+            "Cream Finance (Oct 2021)"
         );
         a[22] =
             Incident(0x6ed07db1a9fe5c0794d44cd36081d6a6df103fab868cdd75d581e3bd23bc9742, 2025, 4, 4, 1, "Balancer V2");
         a[23] = Incident(
             0xcbf1547119ae869604585997b11d118bb423f32ae75c2fe055b7eb8d79d3ae77, 2023, 5, 4, 1, "Poloniex Hot Wallets"
         );
-        a[24] = Incident(0x31957ecc43774d19f54d9968e95c69c882468b46860f921668f2c55fadd51b19, 2023, 1, 4, 137, "BonqDAO");
+        a[24] = Incident(0x31957ecc43774d19f54d9968e95c69c882468b46860f921668f2c55fadd51b19, 2023, 1, 1, 137, "BonqDAO");
         a[25] = Incident(0x951babdddbfbbba81bbbb7991a959d9815e80cc5d9418d10e692f41541029869, 2021, 7, 4, 1, "BadgerDAO");
         a[26] = Incident(
             0x9d6903b106a948d20f6b967a6fa1c2472b73868e00ca2496fc7c1f37d4cc1d86, 2023, 5, 4, 1, "Atomic Wallet"
@@ -272,10 +275,10 @@ library IncidentData {
             7,
             4,
             1,
-            "Maker Vault Phishing (August 2024)"
+            "Maker Vault Phishing (Aug 2024)"
         );
         a[5] = Incident(
-            0xffb56ebef55a9bd4e963557bcc97594ceff97207b2aa680f7d2b9c9615cedcba, 2021, 5, 4, 1, "bZx (November 2021)"
+            0xffb56ebef55a9bd4e963557bcc97594ceff97207b2aa680f7d2b9c9615cedcba, 2021, 5, 4, 1, "bZx (Nov 2021)"
         );
         a[6] = Incident(
             0xb6a07c2c591e43abc63add833aaf4d6ab47e66f05cf6b49a9dda7c2317b2d61c, 2023, 5, 4, 1, "CoinEx Hot Wallets"
@@ -286,7 +289,7 @@ library IncidentData {
             5,
             4,
             42161,
-            "Radiant Capital (October 2024)"
+            "Radiant Capital (Oct 2024)"
         );
         a[8] = Incident(0xecb31ff694c0e6c5e5b225c261854c0749ecf5d53c698fcda61f2d8e3db8f9fc, 2025, 2, 4, 1, "Infini");
         a[9] = Incident(
@@ -301,7 +304,12 @@ library IncidentData {
             0x485e08dc2b6a4b3aeadcb89c3d18a37666dc7d9424961a2091d6b3696792f0f3, 2023, 4, 4, 1, "KyberSwap Elastic"
         );
         a[11] = Incident(
-            0x897c2de73dd55d7701e1b69ffb3a17b0f4801ced88b0c75fe1551c5fcce6a979, 2021, 6, 4, 56, "PancakeBunny"
+            0x897c2de73dd55d7701e1b69ffb3a17b0f4801ced88b0c75fe1551c5fcce6a979,
+            2021,
+            6,
+            4,
+            56,
+            "PancakeBunny (May 2021)"
         );
         a[12] = Incident(
             0xa17fdb804728f226fcd10e78eae5247abd984e0f03301312315b89cae25aa517, 2024, 4, 4, 1, "Hedgey Finance"
@@ -340,12 +348,7 @@ library IncidentData {
             0x19315e5b150d0a83e797203bb9c957ec1fa8a6f404f4f761d970cb29a74a5dd6, 2021, 0, 3, 250, "Grim Finance"
         );
         a[24] = Incident(
-            0x32c64151469cf2202cbc9581139c6de7b34dae2012eba9daf49311265dfe5a1e,
-            2026,
-            4,
-            3,
-            1,
-            "Aave wstETH oracle cap misconfiguration (Mar 2026)"
+            0xeb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7, 2023, 0, 1, 1, "Sturdy Finance"
         );
         a[25] = Incident(
             0x00a3da68f0f6a69cb067f09c3f7e741a01636cbc27a84c603b468f65271d415b,
@@ -353,7 +356,7 @@ library IncidentData {
             7,
             3,
             10,
-            "Wintermute Optimism OP tokens (Jun 2022)"
+            "Wintermute OP Tokens (Jun 2022)"
         );
         a[26] = Incident(0x56e09abb35ff12271fdb38ff8a23e4d4a7396844426a94c4d3af2e8b7a0a2813, 2024, 0, 3, 1, "Penpie");
         a[27] = Incident(
@@ -378,17 +381,19 @@ library IncidentData {
         a[1] = Incident(
             0xe367d05e7ff37eb6d0b7d763495f218740c979348d7a3b6d8e72d3b947c86e33, 2022, 5, 3, 56, "Ankr and Helio"
         );
-        a[2] = Incident(0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22, 2021, 6, 3, 1, "xToken");
+        a[2] = Incident(
+            0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22, 2021, 6, 3, 1, "xToken (May 2021)"
+        );
         a[3] = Incident(0x359f8c05b86a4409d60cfba02084334313fd94b19f74a294fb7fc4ea7d4870e0, 2026, 1, 3, 42161, "Ostium");
         a[4] = Incident(
-            0xd4fce790ac42a5a801bebb220adc2a6f9d9bf99985de6a824638a269c3e52ade, 2023, 7, 3, 8453, "BALD on Base"
+            0xd4fce790ac42a5a801bebb220adc2a6f9d9bf99985de6a824638a269c3e52ade, 2023, 7, 2, 8453, "BALD on Base"
         );
         a[5] = Incident(
             0xec317deb2f3efdc1dbf7ed5d3902cdf2c33ae512151646383a8cf8cbcd3d4577, 2022, 1, 3, 56, "Elephant Money"
         );
         a[6] =
             Incident(0xba75ad7a43e784f51fe777d749fc55ae10f1df2bcb01cde97641613b19acb6ec, 2022, 2, 3, 1, "Transit Swap");
-        a[7] = Incident(0xc12a4155c2c90707138e4aef8883c8f724371145823e2f661f19b93e5b3a9d6e, 2024, 2, 3, 1, "Unizen");
+        a[7] = Incident(0xc12a4155c2c90707138e4aef8883c8f724371145823e2f661f19b93e5b3a9d6e, 2024, 2, 1, 1, "Unizen");
         a[8] = Incident(
             0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0, 2024, 4, 3, 10, "Sonne Finance"
         );
@@ -407,8 +412,9 @@ library IncidentData {
             1,
             "Cream Finance (Aug 2021)"
         );
-        a[13] =
-            Incident(0x9207a13689617db6f4f88b3f512f2c7dbcfa87205a410556932f2d383cb38277, 2021, 7, 3, 43114, "Snowdog");
+        a[13] = Incident(
+            0x78b8900134bb345c16694096a43532d513dffdbeb3f7e154ac280377c35351b8, 2025, 5, 1, 42161, "Moby Trade"
+        );
         a[14] = Incident(0x4ff4028b03c3df468197358b99f5160e5709e7fce3884cc8ce818856d058e106, 2024, 2, 3, 1, "Curio");
         a[15] = Incident(
             0x44aad3b853866468161735496a5d9cc961ce5aa872924c5d78673076b1cd95aa, 2021, 4, 3, 1, "Indexed Finance"
@@ -421,7 +427,7 @@ library IncidentData {
             1,
             3,
             1,
-            "Inverse Finance (April 2022)"
+            "Inverse Finance (Apr 2022)"
         );
         a[18] = Incident(0x5af11a27e98a167b61b01fea093cf612d5ec76c20fd2032f2d1aa49c8b1ee529, 2021, 2, 3, 1, "Furucombo");
         a[19] = Incident(
@@ -475,7 +481,7 @@ library IncidentData {
         a[29] = Incident(
             0x4370739cf3f443fe129727ea1a9e215783d881c643f3ea1d12ce822aeb3e6af8, 2026, 5, 3, 8453, "THORChain (May 2026)"
         );
-        a[30] = Incident(0x5b6f27ded0e9a66ef6fa107083e28db9914e46d7635cc5112d760b9cb2f958c9, 2026, 4, 3, 1, "Lighter");
+        a[30] = Incident(0x5b6f27ded0e9a66ef6fa107083e28db9914e46d7635cc5112d760b9cb2f958c9, 2026, 5, 3, 1, "Lighter");
         a[31] =
             Incident(0x9b65bb0e9899a56dff9a14aa6ac33dfb64d2e5b9906199367a7c1191720d0834, 2022, 5, 3, 1, "Dego Finance");
     }
@@ -520,7 +526,12 @@ library IncidentData {
             Incident(0xdee86cae2e1bab16496a49b2ec61aae0472a7ccf06f79744d42473e96edd6af6, 2022, 4, 2, 137, "Superfluid");
         a[13] = Incident(0xd354a15b15cb73d30908f411aee3f795ec86737a4d080e9a818ac4d6d3014129, 2026, 7, 2, 1, "Term Labs");
         a[14] = Incident(
-            0x1266a937c2ccd970e5d7929021eed3ec593a95c68a99b4920c2efa226679b430, 2023, 4, 2, 43114, "Platypus Finance"
+            0x1266a937c2ccd970e5d7929021eed3ec593a95c68a99b4920c2efa226679b430,
+            2023,
+            4,
+            2,
+            43114,
+            "Platypus Finance (Feb 2023)"
         );
         a[15] = Incident(0x1c27c4d625429acfc0f97e466eda725fd09ebdc77550e529ba4cbdbc33beb97b, 2025, 4, 2, 1, "Bunni");
         a[16] = Incident(
@@ -530,15 +541,10 @@ library IncidentData {
             0x69272d8c84d67d1da2f6425b339192fa472898dce936f24818fda415c1c1ff3f, 2021, 2, 2, 1, "Visor Finance"
         );
         a[18] = Incident(
-            0x10352e6ec052771a92f05f93e037e066873f64bb502d4488726697987f054595,
-            2021,
-            4,
-            2,
-            1,
-            "THORChain (Jul 2021, second)"
+            0x10352e6ec052771a92f05f93e037e066873f64bb502d4488726697987f054595, 2021, 4, 2, 1, "THORChain (Jul 2021)"
         );
         a[19] = Incident(
-            0xe9eefff04322a1e9262aad139e7b03954709a7c2ffea5ba9d1026a24fb58c029, 2023, 5, 2, 1, "HTX (Huobi) hot wallet"
+            0xe9eefff04322a1e9262aad139e7b03954709a7c2ffea5ba9d1026a24fb58c029, 2023, 5, 2, 1, "HTX (Huobi) Hot Wallet"
         );
         a[20] = Incident(0xecaaf8b57b6587412242fdc040bd6cc084077a07f4def24b4adae6fbe8254ae3, 2021, 5, 2, 1, "Anyswap");
         a[21] =
@@ -551,7 +557,7 @@ library IncidentData {
             1,
             "VerusCoin Ethereum Bridge (Jul 2026)"
         );
-        a[23] = Incident(0xae4e9b708ecef134a18aef8a1da9b4d24aa2a0e87f98d02695beae588cda46fc, 2026, 4, 2, 239, "TAC");
+        a[23] = Incident(0xae4e9b708ecef134a18aef8a1da9b4d24aa2a0e87f98d02695beae588cda46fc, 2026, 4, 1, 239, "TAC");
         a[24] = Incident(
             0x3c6e053faecd331883641c1d23c9d9d37d065e4f9c4086e94a3c34bf8702618a, 2023, 4, 2, 42161, "Jimbos Protocol"
         );
@@ -562,7 +568,7 @@ library IncidentData {
             4,
             2,
             10,
-            "Hundred Finance (April 2023)"
+            "Hundred Finance (Apr 2023)"
         );
         a[27] = Incident(0xb107f19af1a8ff90d19cbb40d935f8be5d79f5fb9b497824e4ed28b9e7555fe9, 2026, 5, 2, 56, "DxSale");
         a[28] = Incident(
@@ -581,12 +587,7 @@ library IncidentData {
     function _b5() private pure returns (Incident[] memory a) {
         a = new Incident[](32);
         a[0] = Incident(
-            0x26a83db7e28838dd9fee6fb7314ae58dcc6aee9a20bf224c386ff5e80f7e4cf2,
-            2024,
-            4,
-            2,
-            1,
-            "Abracadabra (January 2024)"
+            0x26a83db7e28838dd9fee6fb7314ae58dcc6aee9a20bf224c386ff5e80f7e4cf2, 2024, 4, 2, 1, "Abracadabra (Jan 2024)"
         );
         a[1] = Incident(
             0xb1141785b7b94eb37c39c37f0272744c6e79ca1517529fec3f4af59d4c3c37ef, 2023, 4, 2, 42161, "Deus DAO (May 2023)"
@@ -598,18 +599,13 @@ library IncidentData {
             0x9f3712672be7a120757d42fbe15ceefe9578914946bacbd0f3531e7fb7305576, 2024, 2, 2, 1, "Seneca Protocol"
         );
         a[4] = Incident(
-            0xcdc0b6dfacbefe4aef640be1538c9081bbf401ca9ad9784e1b0cfc044523182d,
-            2026,
-            5,
-            2,
-            1,
-            "Duelbits (September 2026)"
+            0xcdc0b6dfacbefe4aef640be1538c9081bbf401ca9ad9784e1b0cfc044523182d, 2026, 5, 2, 1, "Duelbits (Sep 2026)"
         );
         a[5] = Incident(
-            0x0db528c44f23fc7fa4544684a2fab81096450a14aae8bc89f42cd0592d43da12, 2026, 1, 2, 1, "Summer Finance"
+            0x0db528c44f23fc7fa4544684a2fab81096450a14aae8bc89f42cd0592d43da12, 2026, 4, 2, 1, "Summer Finance"
         );
         a[6] = Incident(
-            0x4227bca8ed4b8915c7eec0e14ad3748a88c4371d4176e716e8007249b9980dc9, 2022, 2, 2, 1, "Audius Governance"
+            0x4227bca8ed4b8915c7eec0e14ad3748a88c4371d4176e716e8007249b9980dc9, 2022, 2, 1, 1, "Audius Governance"
         );
         a[7] = Incident(
             0x28a9b62fbfc375ebb3f5321d80baac9c2a225a6ec2f140cbfae5bff95fc80b1e,
@@ -617,7 +613,7 @@ library IncidentData {
             5,
             2,
             42161,
-            "DeltaPrime (September 2024)"
+            "DeltaPrime (Sep 2024)"
         );
         a[8] = Incident(
             0xcd77423f1bfa362c43f98356360c1f6c6e5fe989f18036e874884e9ad4a70116, 2026, 5, 2, 1, "Wasabi Protocol"
@@ -631,7 +627,7 @@ library IncidentData {
             1,
             2,
             1,
-            "Inverse Finance (June 2022)"
+            "Inverse Finance (Jun 2022)"
         );
         a[11] =
             Incident(0xb4afba99752a799184c642046d9a9ef950c27f5204790f477901b83550136cd6, 2026, 5, 2, 56, "POTS Money");
@@ -647,7 +643,7 @@ library IncidentData {
             4,
             2,
             1,
-            "1inch Fusion v1 resolver"
+            "1inch Fusion v1 Resolver"
         );
         a[16] = Incident(0x39328ea4377a8887d3f6ce91b2f4c6b19a851e2fc5163e2f83bbc2fc136d0c71, 2024, 2, 2, 1, "Shezmu");
         a[17] = Incident(
@@ -656,7 +652,7 @@ library IncidentData {
             4,
             2,
             42161,
-            "DeltaPrime (November 2024)"
+            "DeltaPrime (Nov 2024)"
         );
         a[18] = Incident(0xe2501b4bb580b2ff6e59e68c0de50fd716bf2d096e1647c70f826bbd1352624d, 2025, 5, 2, 146, "Credix");
         a[19] = Incident(
@@ -668,16 +664,16 @@ library IncidentData {
             6,
             2,
             42161,
-            "Radiant Capital (January 2024)"
+            "Radiant Capital (Jan 2024)"
         );
         a[21] = Incident(
-            0x924e6a6288587b497f73ddcf6ae3c184f15ab35dfcb85f3074b55266974029ef, 2021, 1, 2, 1, "xToken (August 2021)"
+            0x924e6a6288587b497f73ddcf6ae3c184f15ab35dfcb85f3074b55266974029ef, 2021, 1, 2, 1, "xToken (Aug 2021)"
         );
         a[22] = Incident(
             0xeaaa8f4d33b1035a790f0d7c4eb6e38db7d6d3b580e0bbc9ba39a9d6b80dd250, 2021, 4, 2, 56, "Eleven Finance"
         );
         a[23] =
-            Incident(0xc9c53b28a2aec4f8641394d2ba086a4d0b0a93e40d0a86c578c7fc20ab6351b8, 2026, 5, 2, 1, "IoTeX bridge");
+            Incident(0xc9c53b28a2aec4f8641394d2ba086a4d0b0a93e40d0a86c578c7fc20ab6351b8, 2026, 5, 2, 1, "IoTeX Bridge");
         a[24] = Incident(
             0x8cf8def40fa2beab66f46863478bea71ad8f4512003caf2fa639cc5a00550753, 2024, 5, 2, 42161, "Tapioca DAO"
         );
@@ -741,18 +737,13 @@ library IncidentData {
             "Venus Protocol (Mar 2026)"
         );
         a[6] = Incident(
-            0x5db5c2400ab56db697b3cc9aa02a05deab658e1438ce2f8692ca009cc45171dd,
-            2023,
-            0,
-            2,
-            42161,
-            "dForce (February 2023)"
+            0x5db5c2400ab56db697b3cc9aa02a05deab658e1438ce2f8692ca009cc45171dd, 2023, 0, 2, 42161, "dForce (Feb 2023)"
         );
         a[7] = Incident(
             0x06ce76eae6c12073df4aaf0b4231f951e4153a67f3abc1c1a547eb57d1218150, 2025, 2, 2, 8453, "Arcadia Finance"
         );
         a[8] = Incident(
-            0x915c73684bd3f15e94570fcbe20347947b7a38d994dbffd4c275d6609fee02cb, 2026, 4, 2, 1, "K3 Capital sBOLD vault"
+            0x915c73684bd3f15e94570fcbe20347947b7a38d994dbffd4c275d6609fee02cb, 2026, 4, 2, 1, "K3 Capital sBOLD Vault"
         );
         a[9] = Incident(0x7ac4da1ea1b0903dfabda56f713ea5e4a960a3fc34467a844d037f86ee8bfe98, 2023, 0, 2, 324, "EraLend");
         a[10] = Incident(0xc6c3331fa8c2d30e1ef208424c08c039a89e510df2fb6ae31e5aa40722e28fd6, 2024, 2, 2, 1, "Socket");
@@ -777,12 +768,7 @@ library IncidentData {
             0x13d19809b19ac512da6d110764caee75e2157ea62cb70937c8d9471afcb061bf, 2022, 1, 2, 56, "Fortress Protocol"
         );
         a[19] = Incident(
-            0xe374495036fac18aa5b1a497a17e70f256c4d3d416dd1408c026f3f5c70a3a9c,
-            2022,
-            1,
-            2,
-            250,
-            "Deus Finance (Mar 2022)"
+            0xe374495036fac18aa5b1a497a17e70f256c4d3d416dd1408c026f3f5c70a3a9c, 2022, 1, 2, 250, "Deus DAO (Mar 2022)"
         );
         a[20] = Incident(
             0x67e0200a33004ca22f3df38a618389a77e35f8fe65d28d0527331a604b0a04a8,
@@ -794,7 +780,14 @@ library IncidentData {
         );
         a[21] = Incident(0x034c1076a08091b3221ef1e7bbcfb47dfeda93a6e460888f2d1bc124be17f3b6, 2026, 3, 1, 1, "Initia");
         a[22] = Incident(0x44e637c7d85190d376a52d89ca75f2d208089bb02b7c4708ad2aaae3a97a958d, 2026, 4, 1, 1, "Solv");
-        a[23] = Incident(0x16eded2553e0793472a6283093738152de1dd0e2504836856fbcaf88cc4a2687, 2025, 1, 1, 1, "Aevo");
+        a[23] = Incident(
+            0x16eded2553e0793472a6283093738152de1dd0e2504836856fbcaf88cc4a2687,
+            2025,
+            1,
+            1,
+            1,
+            "Aevo (Legacy Ribbon Vaults)"
+        );
         a[24] = Incident(0xc6a5a7bc31bbc9a7530189e718f7ed96789fa65c56c3a4a08079a95074e280c8, 2023, 5, 1, 1, "OKX DEX");
         a[25] = Incident(0xef9a766c6a7a935ee26f4d1e36cd7c19a14b84559c2d350be3aca217273c7891, 2023, 5, 1, 1, "Remitano");
         a[26] =
@@ -863,7 +856,7 @@ library IncidentData {
         a[12] = Incident(0x138daa4cbeaa3db42eefcec26e234fc2c89a4aa17d6b1870fc460b2856fd11a6, 2023, 2, 1, 1, "Dexible");
         a[13] =
             Incident(0xdfb5b6f7698121adc9510d69687f9536c1abe320287e6b053e384956cd7be0da, 2022, 7, 1, 25, "MM Finance");
-        a[14] = Incident(0x0b062361e16a2ea0942cc1b4462b6584208c8c864609ff73aaa640aaa2d92428, 2021, 2, 1, 1, "DODO");
+        a[14] = Incident(0x0b062361e16a2ea0942cc1b4462b6584208c8c864609ff73aaa640aaa2d92428, 2021, 2, 2, 1, "DODO");
         a[15] = Incident(0xe1f375a47172b5612d96496a4599247049f07c9a7d518929fbe296b0c281e04d, 2020, 0, 1, 1, "Akropolis");
         a[16] = Incident(0x2bb6d2ca3b52a01ff9ec01c931f68762ded9a05693ea65d911a20602eea02763, 2024, 0, 1, 1, "GemPad");
         a[17] = Incident(
@@ -879,19 +872,14 @@ library IncidentData {
             Incident(0x52d4d5a9a83ff8ca6a7fd102954c4c5d2658043d9049abfc47cd8c37692b95be, 2021, 7, 1, 1, "Bent Finance");
         a[21] = Incident(0xcd255e0d507d59ac4a357b64a8e0649fc16995f7950fd0421f2010e27cc01e99, 2023, 7, 1, 56, "DeFiLabs");
         a[22] = Incident(
-            0x631d206d49b930029197e5e57bbbb9a4da2eb00993560c77104cd9f4ae2d1a98, 2022, 2, 1, 1, "MEV Bot 0xbad"
+            0x631d206d49b930029197e5e57bbbb9a4da2eb00993560c77104cd9f4ae2d1a98, 2022, 2, 1, 1, "MEV Bot (Sep 2022)"
         );
         a[23] =
-            Incident(0x03c1ba947d451a8c7beff8ba09d6b505c84d8fee31462bb02ee0b07e9ca4c06b, 2021, 4, 1, 56, "Levyathan");
+            Incident(0x03c1ba947d451a8c7beff8ba09d6b505c84d8fee31462bb02ee0b07e9ca4c06b, 2021, 5, 1, 56, "Levyathan");
         a[24] =
             Incident(0xa060241eaee611c801c043fd38bac7e0d979e76106b64c2ad431f628a4a64e16, 2026, 4, 1, 42161, "TMXTribe");
         a[25] = Incident(
-            0x75d0f64da74ac80f77ed48b823cefd821fba73be78a18e8f1ab9b7097808e023,
-            2023,
-            7,
-            1,
-            1,
-            "Uniswap V3 UNI-USDT Misplaced Liquidity"
+            0xd3a570af795405e141988c48527a595434665089117473bc0389e83091391adb, 2023, 7, 1, 1, "Tornado Cash Governance"
         );
         a[26] =
             Incident(0x2152214a6be27a904af5a25e77fdca92ae60c6a9d7d298a41f88558649a41a23, 2021, 4, 1, 1, "Growth DeFi");

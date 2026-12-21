@@ -495,16 +495,26 @@ def archive_check(records, dir_a, dir_b, node):
         summary["distinct_plate_digests"] = len({p["svg_sha256"] for r in recs for p in r["plates"]})
         summary["distinct_art_body_digests"] = len({p["art_body_sha256"] for r in recs for p in r["plates"]})
         out = []
+        # The archive edition describes the frozen original list (incidents/verified-v1.json). A row whose
+        # reference was replaced after the freeze is not part of that edition; a row whose label was only
+        # tidied is compared with the label the edition was built from.
+        v1_path = os.path.join(ROOT, "incidents", "verified-v1.json")
+        v1 = json.load(open(v1_path))["selected"] if os.path.exists(v1_path) else None
         for i, rec in enumerate(records):
             if i >= len(recs):
                 out.append({"present": False})
                 continue
             a = recs[i]
             fp = rec["txHash"].lower()[2:]
+            if v1 is not None and v1[i]["txHash"].lower() != rec["txHash"].lower():
+                out.append({"present": True, "not_in_edition": True,
+                            "note": "row added after the archive edition was frozen (replaces " + v1[i]["label"] + "); the edition keeps the original row"})
+                continue
+            edition_label = v1[i]["label"] if v1 is not None else rec["label"]
             orig = base64.b64decode(a["original_base64"])
             text = orig.decode("utf-8", "replace")
             out.append({"present": True, "edition_id": a["id"], "row_matches": a["row"] == i + 1,
-                        "label_matches": a["label"] == rec["label"],
+                        "label_matches": a["label"] == edition_label,
                         "fingerprint_matches_list": a["fingerprint"] == fp,
                         "original_sha256": a["original_sha256"],
                         "original_sha256_recomputed_matches": hashlib.sha256(orig).hexdigest() == a["original_sha256"],
@@ -656,6 +666,8 @@ def dispose(ev, arch, reg):
         hold.append("archive build not checked in this run")
     elif not arch.get("present"):
         fix.append("record missing from the archive build")
+    elif arch.get("not_in_edition"):
+        notes.append(arch["note"])
     else:
         bad = [k for k in ("row_matches", "label_matches", "fingerprint_matches_list", "original_sha256_recomputed_matches",
                            "original_shows_short_reference") if not arch[k]]
@@ -669,7 +681,7 @@ def dispose(ev, arch, reg):
         return "correction required", "; ".join(fix + hold)
     if hold:
         return "unresolved", "; ".join(hold)
-    return "approved", "; ".join(["found on the stated network, executed, date matches, two independent sources agree, archive carries the same reference"] + notes)
+    return "approved", "; ".join(["found on the stated network, executed, date matches, two independent sources agree, " + ("archive carries the same reference" if not (arch or {}).get("not_in_edition") else "not part of the frozen archive edition")] + notes)
 
 
 COVERS = ("Mechanical layers only: (1) the reference exists on the stated network, executed, in a block whose UTC date is "

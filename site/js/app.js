@@ -5,6 +5,14 @@ import { CONFIG } from "../vendor/config.js";
 
 const READINGS = ["Integrity", "Anomaly", "Fracture", "Absence", "Residue", "Echo", "Reconstruction", "Memory"];
 const EDITIONS = 8;
+const READING_NOTES = ["The block stands whole.", "One slab slips.", "The halves tear apart.", "One side is gone.", "Fragments along the break.", "The outline repeats after it.", "Only the drawing remains, stapled shut.", "Seen through gaps, in reversed colours."];
+const SCALE = ["", "under $3 million", "$3 to 10 million", "$10 to 40 million", "$40 to 150 million", "over $150 million"];
+const FORMS = [
+  [0, "Reentrancy", "The block contains itself."], [1, "Oracle manipulation", "The two halves disagree."],
+  [2, "Access control", "A doorway stands open."], [3, "Bridge", "A span over a void."],
+  [4, "Logic error", "The parts lock wrongly."], [5, "Key compromise", "A hole bored through."],
+  [6, "Flash loan", "A mass balanced on a point."], [7, "Other", "The courses slide loose."],
+];
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const NETWORKS = {
   8453: { name: "Base", explorer: "https://basescan.org" },
@@ -42,7 +50,7 @@ function extLink(href, text) {
 // vector sharp at any size, keeps the SVG's internal ids from colliding, and lets the browser
 // cache each drawing instead of re-running its filters while the page scrolls.
 function svgFor(inc, edition, still) {
-  const svg = window.RawGlitch.render({ txHash: inc.txHash, year: inc.year, chainId: inc.chainId }, edition);
+  const svg = window.RawGlitch.render({ txHash: inc.txHash, year: inc.year, chainId: inc.chainId, vulnClass: inc.clsId, lossTier: inc.tier, label: inc.label }, edition);
   return still ? svg.replace(/<animate\b[^>]*\/>/g, "") : svg; // display only: the still frame of the same drawing
 }
 function blobUrl(inc, edition, still) {
@@ -54,12 +62,46 @@ function setArt(img, inc, edition, still) {
   if (old) URL.revokeObjectURL(old);
 }
 function altFor(inc, edition) {
-  return `${inc.label}, ${inc.year}. Reading ${edition + 1}, ${READINGS[edition]}: an abstract field of coloured slabs split by a fracture.`;
+  return `${inc.label}, ${inc.year}. Reading ${edition + 1}, ${READINGS[edition]}: ${READING_NOTES[edition]}`;
+}
+
+// ---------------------------------------------------------------- hand
+// The title and the year heads use the same angular hand as the struck years on the plates.
+const HAND = {
+  0: "M2 1 12 0 14 20 0 21z", 1: "M3 4 8 0V21", 2: "M0 4 7 0 13 5 0 21H14", 3: "M0 1H12L5 9 13 14 8 21 0 19", 4: "M9 21V0L0 14H14",
+  5: "M13 0H2L1 9 11 8 13 16 7 21 0 19", 6: "M11 0 1 12 3 21 12 20 13 12 2 11", 7: "M0 1H13L4 21", 8: "M4 9 1 3 7 0 12 4 1 16 6 21 13 17z", 9: "M12 10 2 9 1 2 10 0 13 4 9 21",
+  P: "M2 21 1 1 12 0 13 10 2 12", O: "M2 1 12 0 14 20 0 21z", S: "M13 1 3 0 1 8 12 12 11 20 0 21", T: "M0 1 14 0M7 0 6 21", M: "M0 21 2 0 7 13 12 1 14 21",
+  R: "M1 21 2 0 12 1 12 9 2 11 14 21", E: "M13 0 2 1 1 20 13 21M2 10 10 11",
+};
+const NS = "http://www.w3.org/2000/svg";
+function scrawl(word, struck) {
+  const w = word.length * 18 + 2, svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `-4 -4 ${w + 4} 29`);
+  svg.setAttribute("class", "hand");
+  svg.setAttribute("aria-hidden", "true");
+  const stroke = (cls, dx) => {
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("class", cls);
+    g.setAttribute("transform", `translate(${dx} 0)`);
+    [...word].forEach((c, i) => {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", HAND[c]); p.setAttribute("transform", `translate(${i * 18} 0)`);
+      g.append(p);
+    });
+    svg.append(g);
+  };
+  stroke("off-r", -0.7); stroke("off-c", 0.7); stroke("on", 0);
+  if (struck) {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("class", "strike"); p.setAttribute("d", `M-3 12.5L${w - 3} 9`);
+    svg.append(p);
+  }
+  return svg;
 }
 
 // ---------------------------------------------------------------- state
 let incidents = [], meta = null;
-const state = { reading: 0, order: "token", year: "", chain: "", cls: "", q: "", current: null, paused: reducedMotion.matches, live: false, atlasScroll: 0 };
+const state = { reading: 0, order: "time", year: "", chain: "", cls: "", q: "", current: null, paused: reducedMotion.matches, live: false, atlasScroll: 0 };
 const tiles = []; // index -> { a, img, edition (drawn) }
 
 // ---------------------------------------------------------------- atlas
@@ -89,14 +131,14 @@ function defaultStatus() {
   return `${filtered ? `${shown} of ${incidents.length} incidents` : `${incidents.length} incidents`} \u00b7 Reading ${state.reading + 1}, ${READINGS[state.reading]}`;
 }
 function tileStatus(inc) {
-  return `${pad3(inc.i)} \u00b7 ${inc.label} \u00b7 ${longDate(inc.date)} \u00b7 ${inc.chain} \u00b7 ${inc.cls}`;
+  return `${pad3(inc.i)} \u00b7 ${inc.label} \u00b7 ${longDate(inc.date)} \u00b7 ${inc.chain} \u00b7 ${inc.cls} \u00b7 ${SCALE[inc.tier]}`;
 }
 
 function buildAtlas() {
   const wall = $("wall"), status = $("atlas-status");
   for (const inc of incidents) {
-    const img = el("img", { alt: "", decoding: "async", width: 1000, height: 1090 });
-    const a = el("a", { class: "tile", href: "#i" + inc.i, "data-i": inc.i }, img);
+    const img = el("img", { alt: "", decoding: "async", width: 1000, height: 1000 });
+    const a = el("a", { class: "tile t" + inc.tier, href: "#i" + inc.i, "data-i": inc.i }, img);
     tiles.push({ a, img, edition: -1 });
     wall.append(a);
   }
@@ -131,6 +173,7 @@ function buildAtlas() {
     applyFilters();
     $("f-search").focus();
   });
+  applyOrder();
   applyFilters();
 }
 
@@ -154,11 +197,34 @@ function setReading(k) {
   watchTiles();
   $("atlas-status").textContent = defaultStatus();
 }
+const years = []; // { node, year, count }
 function applyOrder() {
-  const order = incidents.map((x) => x.i);
-  if (state.order === "date") order.sort((a, b) => incidents[a].date.localeCompare(incidents[b].date) || a - b);
-  $("wall").append(...order.map((i) => tiles[i].a));
+  const wall = $("wall"), timeline = state.order === "time";
+  wall.className = timeline ? "wall timeline" : "wall";
+  years.length = 0;
+  if (!timeline) wall.replaceChildren(...tiles.map((t) => t.a));
+  else {
+    const order = incidents.map((x) => x.i).sort((a, b) => incidents[a].date.localeCompare(incidents[b].date) || a - b);
+    wall.replaceChildren();
+    for (const year of new Set(order.map((i) => incidents[i].year))) {
+      const count = el("span", { class: "count" }), plates = el("div", { class: "year-wall" }, ...order.filter((i) => incidents[i].year === year).map((i) => tiles[i].a));
+      const head = el("h3", { class: "year-head", "aria-label": String(year) }, scrawl(String(year), true), count);
+      const mine = incidents.filter((x) => x.year === year), area = mine.reduce((n, x) => n + [0, 1, 1, 4, 4, 16][x.tier], 0);
+      const width = area > 32 ? "" : mine.some((x) => x.tier === 5) ? " half" : area <= 16 ? " quarter" : "";
+      const node = el("section", { class: "year" + width }, head, plates);
+      wall.append(node);
+      years.push({ node, year, count });
+    }
+  }
+  countYears();
   watchTiles();
+}
+function countYears() {
+  for (const y of years) {
+    const n = incidents.filter((x) => x.year === y.year && !tiles[x.i].a.hidden).length;
+    y.node.hidden = n === 0;
+    y.count.textContent = `${n} incident${n === 1 ? "" : "s"}`;
+  }
 }
 function applyFilters() {
   let shown = 0;
@@ -170,8 +236,53 @@ function applyFilters() {
     if (ok) shown++;
   }
   $("atlas-empty").hidden = shown > 0;
+  countYears();
   $("atlas-status").textContent = defaultStatus();
   watchTiles();
+}
+
+// ----------------------------------------------------------- opening plate
+const LEAD = [17, 40, 34, 20, 38]; // incidents shown in the opening, one after another
+function buildLead() {
+  $("scrawl").replaceChildren(scrawl("POSTMORTEM", true));
+  let step = 0, timer = null, playing = !reducedMotion.matches;
+  const draw = () => {
+    const i = LEAD[Math.floor(step / EDITIONS) % LEAD.length], k = step % EDITIONS, inc = incidents[i];
+    setArt($("lead-img"), inc, k, true);
+    $("lead-img").alt = altFor(inc, k);
+    $("lead-link").href = "#t" + (i * EDITIONS + k);
+    $("lead-cap").textContent = `${inc.label}, ${inc.year}. ${READINGS[k]}: ${READING_NOTES[k]}`;
+  };
+  const tick = () => { if (!document.hidden && !$("view-atlas").hidden && window.scrollY < window.innerHeight) { step++; draw(); } };
+  const play = (on) => {
+    playing = on;
+    clearInterval(timer);
+    if (on) timer = setInterval(tick, 2600);
+    $("lead-toggle").textContent = on ? "Pause" : "Play";
+    $("lead-toggle").setAttribute("aria-pressed", String(!on));
+  };
+  $("lead-toggle").addEventListener("click", () => play(!playing));
+  draw();
+  play(playing);
+}
+
+// ------------------------------------------------------------------ guide
+function buildGuide() {
+  const card = (inc, k, title, note) => {
+    const img = el("img", { alt: "", width: 1000, height: 1000, decoding: "async" });
+    const a = el("a", { class: "card", href: "#t" + (inc.i * EDITIONS + k) }, img, el("strong", { text: title }), el("span", { text: note }), el("small", { text: `${inc.label}, ${inc.year}` }));
+    lazyArt(img, inc, k);
+    return a;
+  };
+  const known = new Set();
+  const pick = (test) => { const x = incidents.find((y) => test(y) && !known.has(y.i)) || incidents.find(test); known.add(x.i); return x; };
+  $("guide-scale").append(...[1, 2, 3, 4, 5].map((t) => card(pick((x) => x.tier === t && x.clsId === 5), 0, cap(SCALE[t]), `${t} of 5`)));
+  $("guide-class").append(...FORMS.map(([c, name, note]) => card(pick((x) => x.clsId === c && (x.tier === 4 || (c === 3 && x.tier >= 3 && x.tier < 5))), 0, name, note)));
+  $("guide-reading").append(...READINGS.map((name, k) => card(incidents[17], k, name, READING_NOTES[k])));
+}
+function lazyArt(img, inc, k) {
+  if (!("IntersectionObserver" in window)) { setArt(img, inc, k, true); return; }
+  new IntersectionObserver((entries, o) => { if (entries.some((e) => e.isIntersecting)) { o.disconnect(); setArt(img, inc, k, true); } }, { rootMargin: "600px 0px" }).observe(img);
 }
 
 // ------------------------------------------------------------- incident
@@ -204,6 +315,7 @@ function renderIncident(i, edition, focus) {
   $("inc-date").textContent = longDate(inc.date);
   $("inc-chain").textContent = inc.chain;
   $("inc-class").textContent = cap(inc.cls);
+  $("inc-scale").textContent = `${inc.tier} of 5, ${SCALE[inc.tier]} (this archive\u2019s estimate at the time)`;
   const tx = $("inc-tx");
   tx.textContent = inc.chainId === 0 ? inc.txHash.slice(2) : inc.txHash;
   tx.href = inc.explorer;
@@ -268,7 +380,7 @@ function renderIncident(i, edition, focus) {
   const strip = $("strip");
   if (strip.children.length === 0) {
     READINGS.forEach((name, k) => {
-      const b = el("button", { type: "button" }, el("img", { alt: "", width: 1000, height: 1090, decoding: "async" }));
+      const b = el("button", { type: "button" }, el("img", { alt: "", width: 1000, height: 1000, decoding: "async" }));
       b.addEventListener("click", () => {
         history.replaceState(null, "", "#t" + (state.current * EDITIONS + k));
         renderIncident(state.current, k, false);
@@ -301,7 +413,7 @@ function drawPlate() {
 // -------------------------------------------------------- token on-chain
 let mintModule = null, tokenAsk = 0;
 const loadMint = () => (mintModule ??= import("./mint.js"));
-const SEQUENCE_NOTE = " Tokens are issued in number order, so a mint returns the next free number, which may not be this one.";
+const SEQUENCE_NOTE = " Tokens are issued in a fixed order, so a mint returns the next one in that order, which may not be this one.";
 
 async function tokenStatus(tokenId, ask) {
   const out = $("tok-status"), my = ++tokenAsk;
@@ -440,6 +552,8 @@ async function boot() {
   meta = await b.json();
 
   buildAtlas();
+  buildLead();
+  buildGuide();
   setupMint();
 
   const c = meta.counts, unrated = c.narrated - c.confidence.high - c.confidence.medium - c.confidence.low;

@@ -1,27 +1,30 @@
-/* POSTMORTEM site. One committed theme: a printed catalogue. Warm paper, black ink,
-   one blue used only for focus and links. The art carries all the colour. */
+/* POSTMORTEM site. One committed theme: a dark room. The plates are the light in it.
+   Type is a plain grotesque for reading, monospace for evidence, and the plates' own
+   hand for the title and the years. */
 :root {
-  --paper: #f5f3ee;
-  --paper-2: #ebe8e0;
-  --ink: #15140f;
-  --ink-2: #4d4a42;
-  --ink-3: #6e6a60;
-  --rule: #d5d0c4;
-  --rule-strong: #15140f;
-  --focus: #1746b0;
-  --warn: #8a2a12;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, "Times New Roman", serif;
+  color-scheme: dark;
+  --paper: #0d0c0b;
+  --paper-2: #1b1917;
+  --ink: #f0e9da;
+  --ink-2: #c5bdad;
+  --ink-3: #968e80;
+  --rule: #34302b;
+  --rule-strong: #6b6459;
+  --focus: #f5c518;
+  --warn: #ff8a6b;
+  --red: #e2301f;
+  --serif: "Helvetica Neue", Helvetica, "Nimbus Sans", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
   --pad: clamp(16px, 4vw, 56px);
-  --max: 1560px;
-  --tile-gap: 6px;
+  --max: 1720px;
+  --tile-gap: 4px;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font: 17px/1.6 var(--serif);
+  font: 16.5px/1.6 var(--serif);
   overflow-wrap: break-word;
 }
 [hidden] { display: none !important; }
@@ -53,9 +56,27 @@ fieldset { border: 0; min-width: 0; }
 .masthead nav a:hover { color: var(--ink); text-decoration: underline; }
 
 /* ---------- opening ---------- */
-.opening { max-width: var(--max); margin: 0 auto; padding: clamp(36px, 7vw, 88px) var(--pad) clamp(28px, 4vw, 48px); }
-.opening h1 { font: 400 clamp(40px, 8.4vw, 124px)/.95 var(--serif); letter-spacing: -.02em; }
-.lede { max-width: 44em; margin-top: clamp(18px, 2.5vw, 30px); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: var(--ink-2); }
+.opening {
+  max-width: var(--max); margin: 0 auto; padding: clamp(24px, 4vh, 48px) var(--pad) clamp(48px, 8vh, 96px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: center;
+}
+.lead img { width: 100%; }
+.lead { width: min(100%, calc(100vh - 150px)); justify-self: end; }
+.lead a { display: block; }
+.lead figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; min-height: 40px; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--ink-2); }
+.hand { display: block; overflow: visible; }
+.hand path { fill: none; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+.hand .on path { stroke: var(--ink); }
+.hand .off-r path { stroke: #ff1f1f; }
+.hand .off-c path { stroke: #17e6d4; }
+.hand .strike { stroke: var(--red); stroke-width: 2.4; }
+.opening h1 { margin: 0; }
+.opening h1 svg { width: 100%; height: auto; }
+.lede { max-width: 25em; margin-top: clamp(28px, 5vh, 56px); font-size: clamp(21px, 1.9vw, 30px); line-height: 1.32; color: var(--ink); text-wrap: balance; }
+.lede-2 { max-width: 34em; margin-top: 20px; color: var(--ink-2); }
+.enter { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; padding: 13px 20px; font-weight: 600; }
+.btn:hover { background: var(--focus); color: var(--paper); }
 
 /* ---------- atlas ---------- */
 .atlas { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) clamp(56px, 8vw, 112px); scroll-margin-top: 12px; }
@@ -88,13 +109,45 @@ input[type="search"] { width: 11.5em; -webkit-appearance: none; appearance: none
 .status-line { min-height: 1.4em; margin: 14px 0 8px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .wall { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: var(--tile-gap); }
-.tile { display: block; position: relative; aspect-ratio: 1000 / 1090; background: var(--paper-2); contain: layout paint; }
+.tile { display: block; position: relative; aspect-ratio: 1000 / 1000; background: var(--paper-2); contain: layout paint; }
 .tile img { width: 100%; height: 100%; }
 .tile::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 0 var(--ink); pointer-events: none; }
 .tile:hover { z-index: 1; outline: 2px solid var(--ink); outline-offset: 2px; }
 .tile:focus-visible { z-index: 2; outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 1099px) { .wall { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 @media (max-width: 599px)  { .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } :root { --tile-gap: 4px; } }
+
+/* timeline: each year is a wall; the scale of a loss sets how much of it a plate takes */
+.wall.timeline { display: flex; flex-wrap: wrap; gap: clamp(36px, 5vw, 72px) 28px; }
+.year { width: 100%; }
+@media (min-width: 1100px) {
+  .year.quarter { width: calc(25% - 21px); }
+  .year.half { width: calc(50% - 14px); }
+  .year.quarter .year-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .year.half .year-wall { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+.year-head { display: flex; align-items: flex-end; gap: 18px; margin: 0 0 12px; font-weight: 400; }
+.year-head svg { height: clamp(44px, 5vw, 78px); width: auto; }
+.year-head .count { font: 13px var(--mono); color: var(--ink-3); padding-bottom: 6px; }
+.year-wall { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--tile-gap); }
+.timeline .t3, .timeline .t4 { grid-column: span 2; grid-row: span 2; }
+.timeline .t5 { grid-column: span 4; grid-row: span 4; }
+@media (max-width: 1099px) { .year-wall { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (max-width: 599px)  { .year-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* guide */
+.guide-h { font-size: 19px; font-weight: 600; margin: 34px 0 14px; }
+.guide { display: grid; gap: 22px 12px; }
+.guide.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.guide.eight { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.card { text-decoration: none; display: block; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.card img { width: 100%; aspect-ratio: 1; background: var(--paper-2); margin-bottom: 9px; }
+.card strong { display: block; color: var(--ink); font-size: 15px; }
+.card span, .card small { display: block; }
+.card small { color: var(--ink-3); font: 12px/1.4 var(--mono); margin-top: 5px; }
+.card:hover img { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 1199px) { .guide.eight { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .guide.eight, .guide.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- incident ---------- */
 #view-incident { max-width: var(--max); margin: 0 auto; padding: 20px var(--pad) clamp(56px, 8vw, 112px); }
@@ -107,19 +160,19 @@ input[type="search"] { width: 11.5em; -webkit-appearance: none; appearance: none
 /* The plate, its caption and the strip of readings always fit one screen, so the column can stay in view. */
 @media (min-width: 900px) and (min-height: 640px) {
   .plate-col { position: sticky; top: 16px; }
-  .plate, .strip-wrap { width: min(100%, calc((100vh - 300px) * 1000 / 1090)); }
+  .plate, .strip-wrap { width: min(100%, calc((100vh - 270px))); }
 }
 .plate-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin-top: 10px; }
 .strip-wrap { margin-top: 14px; }
 .strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
-.strip button { display: block; padding: 0; border: 0; background: var(--paper-2); cursor: pointer; border-radius: 0; aspect-ratio: 1000 / 1090; position: relative; }
+.strip button { display: block; padding: 0; border: 0; background: var(--paper-2); cursor: pointer; border-radius: 0; aspect-ratio: 1000 / 1000; position: relative; }
 .strip button img { width: 100%; height: 100%; }
 .strip button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
 .strip button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; z-index: 1; }
 
 .record-col { min-width: 0; max-width: 40em; }
 .record-col h1 { font: 400 clamp(32px, 4.2vw, 60px)/1.04 var(--serif); letter-spacing: -.015em; margin-top: 8px; }
-.subtitle { color: var(--ink-2); font-size: 19px; margin-top: 10px; font-style: italic; }
+.subtitle { color: var(--ink-2); font-size: 19px; margin-top: 10px; }
 .record-col h2, .prose h3 { font: 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); border-top: 1px solid var(--rule); padding-top: 12px; margin: 34px 0 12px; }
 .record-col section p + p { margin-top: 12px; }
 
@@ -160,7 +213,7 @@ button { font: 13px/1 var(--mono); letter-spacing: .04em; color: var(--ink); }
 button.quiet { min-height: 36px; padding: 0 12px; font-size: 12px; }
 .actions button:hover, button.quiet:hover { background: var(--paper-2); }
 button.primary { background: var(--ink); color: var(--paper); }
-.actions button.primary:hover { background: #000; }
+.actions button.primary:hover { background: #fff; }
 button:disabled, .actions button:disabled:hover { opacity: .38; cursor: not-allowed; }
 button.link { background: none; border: 0; padding: 6px 2px; font: inherit; letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: inherit; }
 button.link:hover { color: var(--focus); }
@@ -190,7 +243,8 @@ button.link:hover { color: var(--focus); }
 
 /* ---------- narrow ---------- */
 @media (max-width: 899px) {
-  .incident, .band-body { grid-template-columns: minmax(0, 1fr); }
+  .incident, .band-body, .opening { grid-template-columns: minmax(0, 1fr); }
+  .lead { justify-self: start; width: 100%; }
   .record-col { max-width: none; }
 }
 @media (max-width: 599px) {

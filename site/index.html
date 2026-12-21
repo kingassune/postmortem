@@ -16,9 +16,10 @@
   <a class="wordmark" href="#atlas">POSTMORTEM</a>
   <nav aria-label="Sections">
     <a href="#atlas">Atlas</a>
-    <a href="#mint">Mint</a>
+    <a href="#read">Reading a plate</a>
     <a href="#made">How it is made</a>
-    <a href="#record">About the record</a>
+    <a href="#record">The record</a>
+    <a href="#mint">Mint</a>
   </nav>
 </header>
 
@@ -27,14 +28,22 @@
   <!-- ============================== Atlas view ============================== -->
   <div id="view-atlas">
     <section class="opening" aria-labelledby="title">
-      <h1 id="title">POSTMORTEM</h1>
-      <p class="lede">A record of 256 security incidents on public blockchains, from 2011 to 2026. Each incident is drawn eight ways by a contract, from nothing but its own transaction hash, and published with a sourced account of what happened.</p>
+      <div class="opening-text">
+        <h1 id="title" aria-label="POSTMORTEM"><span id="scrawl" aria-hidden="true">POSTMORTEM</span></h1>
+        <p class="lede">Before there was a ledger, there was a channel. Then there was a ledger, and it kept everything, including the thefts.</p>
+        <p class="lede-2">256 security incidents on public blockchains, 2011 to 2026. A contract draws each one eight ways from its own transaction. Beside each stands a sourced account of what happened.</p>
+        <p class="enter"><a href="#atlas" class="btn">Enter the Atlas</a> <a href="#read">How to read a plate</a></p>
+      </div>
+      <figure class="lead">
+        <a id="lead-link"><img id="lead-img" alt="" width="1000" height="1000"></a>
+        <figcaption><span id="lead-cap"></span><button type="button" id="lead-toggle" class="quiet" aria-pressed="false">Pause</button></figcaption>
+      </figure>
     </section>
 
     <section id="atlas" class="atlas" aria-labelledby="atlas-h">
       <div class="atlas-head">
         <h2 id="atlas-h">The Atlas</h2>
-        <p class="note">All 256 incidents. Select a plate to open its record.</p>
+        <p class="note">Fifteen years of breaches in the order they happened. The larger the loss, the larger the plate.</p>
       </div>
 
       <div class="controls">
@@ -45,8 +54,8 @@
         <div class="filters">
           <label>Order
             <select id="f-order">
-              <option value="token">Token order</option>
-              <option value="date">By date</option>
+              <option value="time">Timeline</option>
+              <option value="token">Even grid</option>
             </select>
           </label>
           <label>Year
@@ -77,14 +86,14 @@
     <div class="incident">
       <div class="plate-col">
         <figure class="plate">
-          <img id="plate-img" alt="" width="1000" height="1090">
+          <img id="plate-img" alt="" width="1000" height="1000">
           <div class="plate-meta">
             <figcaption id="plate-cap"></figcaption>
             <button type="button" id="motion-toggle" class="quiet" aria-pressed="false">Pause motion</button>
           </div>
         </figure>
         <div class="strip-wrap">
-          <h2 class="label" id="strip-h">Eight readings of one fracture</h2>
+          <h2 class="label" id="strip-h">Eight readings of one event</h2>
           <div id="strip" class="strip" role="group" aria-labelledby="strip-h"></div>
         </div>
       </div>
@@ -98,6 +107,7 @@
           <div><dt>Date</dt><dd id="inc-date"></dd></div>
           <div><dt>Network</dt><dd id="inc-chain"></dd></div>
           <div><dt>Class</dt><dd id="inc-class"></dd></div>
+          <div class="wide"><dt>Scale</dt><dd id="inc-scale"></dd></div>
           <div class="wide"><dt>Transaction</dt><dd><a id="inc-tx" class="hash" rel="noopener noreferrer" target="_blank"></a></dd></div>
           <div class="wide"><dt>Token</dt><dd id="inc-token"></dd></div>
         </dl>
@@ -146,45 +156,14 @@
   </article>
 
   <!-- ============================ Shared sections ============================ -->
-  <section id="mint" class="band" aria-labelledby="mint-h">
-    <div class="band-head">
-      <h2 id="mint-h">Mint</h2>
-      <p class="note">Tokens are issued in order. You cannot choose which one you receive.</p>
-    </div>
-    <div class="band-body">
-      <div class="panel">
-        <dl class="facts">
-          <div><dt>Network</dt><dd id="m-net">&ndash;</dd></div>
-          <div><dt>Minted</dt><dd id="m-supply">not read yet</dd></div>
-          <div><dt>Price</dt><dd id="m-price">not read yet</dd></div>
-          <div><dt>Limit</dt><dd>2 per wallet</dd></div>
-          <div class="wide"><dt>Contract</dt><dd id="m-addr" class="hash">&ndash;</dd></div>
-          <div class="wide"><dt>Your wallet</dt><dd id="m-you" class="hash">not connected</dd></div>
-        </dl>
-        <div class="actions">
-          <button type="button" id="m-read">Read contract</button>
-          <button type="button" id="m-connect">Connect wallet</button>
-          <label class="qty">Quantity
-            <select id="m-qty"><option>1</option><option>2</option></select>
-          </label>
-          <button type="button" id="m-mint" class="primary" disabled>Mint</button>
-        </div>
-        <p id="m-status" class="m-status" role="status" aria-live="polite"></p>
-        <ul id="m-minted" class="minted"></ul>
-      </div>
-      <div class="prose">
-        <p id="m-testnote" hidden>This is a deployment on a test network. Its tokens have no monetary worth.</p>
-        <ul>
-          <li>The contract issues the lowest token number that is not yet held. A buyer receives the next one or two numbers, not a chosen incident or reading.</li>
-          <li>Some numbers were assigned to the collection's owner at deployment. The sequence skips them.</li>
-          <li>Each wallet may mint two tokens. The payment must be exact.</li>
-          <li>Image and metadata are produced by the contract. Nothing is hosted elsewhere.</li>
-          <li>This is an artwork. It carries no rights, no utility and no promise of any kind.</li>
-          <li>A blockchain transaction cannot be undone. Check the network and the amount in your wallet before you confirm.</li>
-        </ul>
-        <p class="fine">This page contacts no server other than its own until you press Read contract, Check on-chain or Connect wallet. Then it reads from the network's public endpoint and speaks to your wallet. It sets no cookies and loads no third-party files.</p>
-      </div>
-    </div>
+  <section id="read" class="band" aria-labelledby="read-h">
+    <div class="band-head"><h2 id="read-h">Reading a plate</h2><p class="note">The record sets the three things below. The hash sets the composition. The palette and the drawing rules are the artist&rsquo;s.</p></div>
+    <h3 class="guide-h">The size of the block is the size of the loss</h3>
+    <div id="guide-scale" class="guide five"></div>
+    <h3 class="guide-h">The form of the break is the kind of failure</h3>
+    <div id="guide-class" class="guide eight"></div>
+    <h3 class="guide-h">Eight readings follow what is left</h3>
+    <div id="guide-reading" class="guide eight"></div>
   </section>
 
   <section id="made" class="band" aria-labelledby="made-h">
@@ -192,9 +171,9 @@
     <div class="band-body prose two">
       <div>
         <h3>Drawn from the hash</h3>
-        <p>Every plate is an SVG image computed by a contract. The only inputs are the incident's transaction hash, its year and its network. No image file exists anywhere. The Atlas on this page is drawn in your browser by the reference version of the same routine.</p>
-        <h3>One fracture, eight readings</h3>
-        <p>The first bytes of the hash set a fracture: its direction, and whether it runs straight or in steps. All eight tokens of an incident share that fracture. Each reading treats the same plan differently: Integrity, Anomaly, Fracture, Absence, Residue, Echo, Reconstruction, Memory.</p>
+        <p>Every plate is an SVG image computed by a contract from one stored record: the transaction hash, year, network, class, scale and name of the incident. No image file is stored anywhere. The Atlas on this page is drawn in your browser by the reference version of the same routine.</p>
+        <h3>What the hash decides</h3>
+        <p>Composition, the path of the fracture, the surface of each slab and the torn slices all follow from the 32 bytes of the hash. The character cells are its bytes. The 64 bars at the foot of every plate are its 64 digits.</p>
       </div>
       <div>
         <h3>Locked</h3>
@@ -227,12 +206,56 @@
         </dl>
         <h3 id="record-ledger-h" hidden>Verification</h3>
         <p id="record-ledger" hidden></p>
+        <h3>What is missing</h3>
+        <p>This is a selection, not a census. An event is here only if it could be tied to a public transaction that anyone can look up. Losses with no single published transaction are absent, however large. So are the people who carried them: the record counts funds, and it cannot show what they meant to anyone.</p>
         <h3>Corrections</h3>
         <p>If an account is wrong, incomplete or unfair, say so. Open an issue and name the incident and a source.</p>
         <p><a href="https://github.com/kingassune/postmortem/issues" rel="noopener noreferrer" target="_blank">Report a correction</a></p>
       </div>
     </div>
   </section>
+
+  <section id="mint" class="band" aria-labelledby="mint-h">
+    <div class="band-head">
+      <h2 id="mint-h">Mint</h2>
+      <p class="note">Tokens are issued in a fixed, scattered order. You cannot choose which one you receive.</p>
+    </div>
+    <div class="band-body">
+      <div class="panel">
+        <dl class="facts">
+          <div><dt>Network</dt><dd id="m-net">&ndash;</dd></div>
+          <div><dt>Minted</dt><dd id="m-supply">not read yet</dd></div>
+          <div><dt>Price</dt><dd id="m-price">not read yet</dd></div>
+          <div><dt>Limit</dt><dd>2 per wallet</dd></div>
+          <div class="wide"><dt>Contract</dt><dd id="m-addr" class="hash">&ndash;</dd></div>
+          <div class="wide"><dt>Your wallet</dt><dd id="m-you" class="hash">not connected</dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" id="m-read">Read contract</button>
+          <button type="button" id="m-connect">Connect wallet</button>
+          <label class="qty">Quantity
+            <select id="m-qty"><option>1</option><option>2</option></select>
+          </label>
+          <button type="button" id="m-mint" class="primary" disabled>Mint</button>
+        </div>
+        <p id="m-status" class="m-status" role="status" aria-live="polite"></p>
+        <ul id="m-minted" class="minted"></ul>
+      </div>
+      <div class="prose">
+        <p id="m-testnote" hidden>This is a deployment on a test network. Its tokens have no monetary worth.</p>
+        <ul>
+          <li>The contract walks a fixed sequence that scatters incidents and readings. The sequence is public, so anyone can work out what comes next. It is for variety, not secrecy.</li>
+          <li>Some numbers were assigned to the collection's owner at deployment. The sequence skips them.</li>
+          <li>Each wallet may mint two tokens. The payment must be exact.</li>
+          <li>Image and metadata are produced by the contract. Nothing is hosted elsewhere.</li>
+          <li>This is an artwork. It carries no rights, no utility and no promise of any kind.</li>
+          <li>A blockchain transaction cannot be undone. Check the network and the amount in your wallet before you confirm.</li>
+        </ul>
+        <p class="fine">This page contacts no server other than its own until you press Read contract, Check on-chain or Connect wallet. Then it reads from the network's public endpoint and speaks to your wallet. It sets no cookies and loads no third-party files.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="colophon">

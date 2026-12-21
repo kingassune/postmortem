@@ -8,11 +8,11 @@ It supersedes `mint/`, which is kept as the source of the contract address and t
 
 | Path | What it is |
 |---|---|
-| `index.html`, `css/site.css` | Page and styles. One light theme. System fonts only. |
+| `index.html`, `css/site.css` | Page and styles. One dark theme. System fonts only. |
 | `js/app.js` | Atlas, incident view, routing (`#i17` = incident 17, `#t136` = token 136). |
 | `js/mint.js` | Contract reads and the mint transaction. Loaded only when a visitor asks for it. |
 | `data/incidents.json`, `data/meta.json` | **Generated.** One record per incident; counts and input digests. |
-| `vendor/rawglitch.js` | **Copied** from `art/reference/rawglitch.js`. Draws every plate in the browser. |
+| `vendor/rawglitch.js` | **Copied** from `art/reference/rawglitch2.js`. Draws every plate in the browser. |
 | `vendor/config.js` | **Copied** from `mint/config.js`. Chain id and token address. |
 | `vendor/viem.bundle.js` | **Copied** from `mint/viem.bundle.js` (see `mint/README.md` for how it was built). |
 
@@ -26,7 +26,7 @@ python3 tools/build_site_data.py --check   # exits 1 if anything under site/ is 
 ```
 
 Run it after any change to `incidents/verified.json`, `creative/narratives/`, `creative/HISTORICAL_PILOT.json`,
-`creative/review/ledger.json`, `art/reference/rawglitch.js` or `mint/config.js`. Python 3 standard library
+`creative/review/ledger.json`, `art/reference/rawglitch2.js` or `mint/config.js`. Python 3 standard library
 only. The output is deterministic. The script stops with an error if an incident has neither a narrative nor an
 explicit pending record, if a narrative or ledger entry does not match its incident, or if a link is not http(s).
 
@@ -51,7 +51,7 @@ from its own origin and `blob:` (the plates), network calls to its own origin an
 
 1. Put the new chain id and token address in `mint/config.js`. That file is the single source.
 2. Run `python3 tools/build_site_data.py`. It copies the config into `site/vendor/`.
-3. If the deployed renderer now returns the same drawing as `art/reference/rawglitch.js`, delete the second and
+3. If the deployed renderer now returns the same drawing as `art/reference/rawglitch2.js`, delete the second and
    third sentences of the paragraph `id="m-testnote"` in `index.html` (they say the test contract carries an earlier
    routine). That paragraph is shown only when the chain is not Base mainnet.
 4. If the contract's supply, per-wallet limit or `mint` signature changed, update the constants and ABI at the top

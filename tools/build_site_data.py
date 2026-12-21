@@ -9,7 +9,7 @@ Inputs (never modified):
     creative/narratives/batch-*.json   proposed, source-backed event records
     creative/HISTORICAL_PILOT.json     three pilot records (rows 18, 19, 21)
     creative/review/ledger.json        independent check ledger (optional)
-    art/reference/rawglitch.js         the drawing, copied byte for byte
+    art/reference/rawglitch2.js        the drawing, copied byte for byte
     mint/config.js                     chain id and token address, copied byte for byte
     mint/viem.bundle.js                wallet / RPC library, copied byte for byte
 
@@ -38,7 +38,7 @@ EDITIONS = 8
 CONFIDENCE = ("high", "medium", "low")
 SOURCE_KINDS = ("primary", "official", "independent")
 COPIES = (
-    ("art/reference/rawglitch.js", "vendor/rawglitch.js"),
+    ("art/reference/rawglitch2.js", "vendor/rawglitch.js"),
     ("mint/config.js", "vendor/config.js"),
     ("mint/viem.bundle.js", "vendor/viem.bundle.js"),
 )
@@ -174,6 +174,8 @@ def build():
             "chain": text(inc.get("chain"), where + " chain"),
             "chainId": inc["chainId"],
             "cls": text(inc.get("vulnClass"), where + " class"),
+            "clsId": inc["vulnClassId"],
+            "tier": inc["suggestedTier"],
             "txHash": tx,
             "explorer": web_url(inc.get("explorer"), where + " explorer"),
         }

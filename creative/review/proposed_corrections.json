@@ -1,0 +1,1039 @@
+[
+ {
+  "index": 0,
+  "label": "Mt. Gox (March 2011)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Mt. Gox (March 2011)",
+    "to": "Mt. Gox (Mar 2011)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2011-03-01.",
+  "evidence": [
+   "RPC/explorer lookup https://mempool.space/api: tx 0xe67a0550848b7932d7796aeea16ab0e48a5cfe81c4e8cca2c5b03e0416850114 on chain Bitcoin, block 111194, block time 2011-03-01T10:26:19Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 14,
+  "label": "King of the Ether Throne (Feb 2016)",
+  "action": "replace",
+  "changes": {
+   "label": {
+    "from": "King of the Ether Throne (Feb 2016)",
+    "to": "Sturdy Finance"
+   },
+   "chain": {
+    "from": "Ethereum",
+    "to": "Ethereum"
+   },
+   "chainId": {
+    "from": 1,
+    "to": 1
+   },
+   "date": {
+    "from": "2016-02-07",
+    "to": "2023-06-12"
+   },
+   "year": {
+    "from": 2016,
+    "to": 2023
+   },
+   "vulnClassId": {
+    "from": 4,
+    "to": 0
+   },
+   "amountM": {
+    "from": 0.0,
+    "to": 0.8
+   },
+   "suggestedTier": {
+    "from": 1,
+    "to": 1
+   },
+   "txHash": {
+    "from": "0x161da349d10ea9aa9b4089706a5409643f62946a0769177aa244077507f25af5",
+    "to": "0xeb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7"
+   }
+  },
+  "reason": "King of the Ether Throne is not a security loss: the operators' post-mortem says some compensation and refund payments failed to send, and three refunds totalling 98.5 ether were sent manually on 19 Feb 2016. Archive amount is 0 (tier 1 by default). Proposed replacement: Sturdy Finance (Jun 2023), a real loss whose rekt.news article names this exact transaction; hash exists on Ethereum, block 17460610, block time 2023-06-12T01:06:35Z, status 0x1 (on-chain class reentrancy per reserve; rekt calls it read-only reentrancy / price manipulation, so class could also be oracle manipulation).",
+  "evidence": [
+   "https://www.kingoftheether.com/postmortem.html",
+   "https://rekt.news/sturdy-rekt",
+   "RPC https://eth.drpc.org eth_getTransactionReceipt 0xeb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7: status 0x1, block 17460610; https://ethereum-rpc.publicnode.com block time 2023-06-12T01:06:35Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 16,
+  "label": "Gatecoin",
+  "action": "owner-call",
+  "changes": {},
+  "reason": "Chain must stay Bitcoin: the archive hash is a Bitcoin transaction (block 411037, 2016-05-09T18:14:07Z). The exchange's own statement shows the breach hit ETH and BTC hot wallets (185,000 ETH and 250 BTC), so the record shows only the BTC part. Options: keep as is, or find an Ethereum transaction (unresolved: none checked) and replace. Tier 1 ($2M) unaffected.",
+  "evidence": [
+   "https://web.archive.org/web/20160514153212/https://gatecoin.com/",
+   "https://www.coindesk.com/markets/2016/05/16/gatecoin-claims-2-million-in-bitcoins-and-ethers-lost-in-security-breach",
+   "RPC/explorer lookup https://mempool.space/api: tx 0x4a1b96b166de37860195af37b6396a0516b009536e0f332006ca61b4fab0cd08 on chain Bitcoin, block 411037, block time 2016-05-09T18:14:07Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 18,
+  "label": "Bitfinex (August 2016)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Bitfinex (August 2016)",
+    "to": "Bitfinex (Aug 2016)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2016-08-02.",
+  "evidence": [
+   "RPC/explorer lookup https://mempool.space/api: tx 0x456728cc2b98e71d22b3ff636f90e42fc26f91c41d8ed410bac98ca6916e3728 on chain Bitcoin, block 423298, block time 2016-08-02T09:02:45Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 19,
+  "label": "Parity Multisig Wallet (July 2017)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Parity Multisig Wallet (July 2017)",
+    "to": "Parity Multisig Wallet (Jul 2017)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2017-07-19.",
+  "evidence": [
+   "RPC/explorer lookup https://eth.drpc.org: tx 0x9dbf0326a03a2a3719c27be4fa69aacc9857fd231a8d9dcaede4bb083def75ec on chain Ethereum, block 4043800, block time 2017-07-19T12:18:15Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 22,
+  "label": "Proof of Weak Hands Coin",
+  "action": "fix",
+  "changes": {
+   "amountM": {
+    "from": 0.0,
+    "to": 0.8
+   }
+  },
+  "reason": "Archive has 0; sources give 866 ETH, about $800K at the time. Tier stays 1. Date of the event is not stated by either source, but the hash is on 2018-02-01 per chain data.",
+  "evidence": [
+   "https://steemit.com/cryptocurrency/@bitburner/proof-of-weak-hands-powh-coin-hacked-866-eth-stolen",
+   "https://blog.solidityscan.com/?p=11",
+   "RPC/explorer lookup https://eth.drpc.org: tx 0xb08fb4ec0b3c7ed15579fa65c84778296f858d48e51b86e140f5ce5350ce029f on chain Ethereum, block 5009800, block time 2018-02-01T05:30:34Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 23,
+  "label": "Fomo3D round one block stuffing",
+  "action": "replace",
+  "changes": {
+   "label": {
+    "from": "Fomo3D round one block stuffing",
+    "to": "Tornado Cash Governance"
+   },
+   "chain": {
+    "from": "Ethereum",
+    "to": "Ethereum"
+   },
+   "chainId": {
+    "from": 1,
+    "to": 1
+   },
+   "date": {
+    "from": "2018-08-22",
+    "to": "2023-05-20"
+   },
+   "year": {
+    "from": 2018,
+    "to": 2023
+   },
+   "vulnClassId": {
+    "from": 7,
+    "to": 7
+   },
+   "amountM": {
+    "from": 0.0,
+    "to": 0.75
+   },
+   "suggestedTier": {
+    "from": 1,
+    "to": 1
+   },
+   "txHash": {
+    "from": "0x7a06d9f11e650fbb2061b320442e26b4a704e1277547e943d73e5b67eb49c349",
+    "to": "0xd3a570af795405e141988c48527a595434665089117473bc0389e83091391adb"
+   }
+  },
+  "reason": "Fomo3D round one is not a loss: the 10,469 ETH is the prize the contract paid the round winner under the game's own rules (block-stuffing was the tactic; the archive's 0 amount shows no loss figure exists). Proposed replacement: Tornado Cash Governance takeover (May 2023). Caveat: the reserve hash is a step in the takeover, not a fund movement; the article names it. Hash exists on Ethereum, block 17299106, 2023-05-20T07:18:35Z, status 0x1. Owner may prefer another reserve row if the transaction role matters.",
+  "evidence": [
+   "https://solmaz.io/2018/10/18/anatomy-block-stuffing/",
+   "https://rekt.news/tornado-gov-rekt",
+   "RPC https://eth.drpc.org receipt for 0xd3a570af795405e141988c48527a595434665089117473bc0389e83091391adb: status 0x1, block 17299106; https://ethereum-rpc.publicnode.com block time 2023-05-20T07:18:35Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 27,
+  "label": "bZx (February 2020)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "bZx (February 2020)",
+    "to": "bZx (15 Feb 2020)"
+   },
+   "amountM": {
+    "from": 0.35000000000000003,
+    "to": 0.35
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2020-02-15.",
+  "evidence": [
+   "RPC/explorer lookup https://eth.drpc.org: tx 0xb5c8bd9430b6cc87a0e2fe110ece6bf527fa4f170a4bc8cd032f768fc5219838 on chain Ethereum, block 9484688, block time 2020-02-15T01:38:57Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 28,
+  "label": "bZx (Feb 18 2020)",
+  "action": "fix",
+  "changes": {
+   "amountM": {
+    "from": 0.0,
+    "to": 0.645
+   },
+   "label": {
+    "from": "bZx (Feb 18 2020)",
+    "to": "bZx (18 Feb 2020)"
+   }
+  },
+  "reason": "Archive has no loss figure (0). rekt.news puts the second Feb 2020 bZx attack at $645,000. Tier stays 1 (under $3M). Label: day-level suffix to separate it from the 15 Feb bZx row, matching the existing '(7 May 2021)' style.",
+  "evidence": [
+   "https://rekt.news/bzx-rekt",
+   "RPC/explorer lookup https://eth.drpc.org: tx 0x762881b07feb63c436dee38edd4ff1f7a74c33091e534af56c9f7d49b5ecac15 on chain Ethereum, block 9504627, block time 2020-02-18T03:13:58Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 31,
+  "label": "Eminence",
+  "action": "owner-call",
+  "changes": {},
+  "reason": "Class flash loan is unconfirmed: the only source (rekt.news) does not describe the mechanism, and nothing else was found. Amount $15M ($8M returned) and tier 3 fine. Unresolved: leave class or change to Other (7).",
+  "evidence": [
+   "https://rekt.news/eminence-refund-do-or-dai",
+   "RPC/explorer lookup https://eth.drpc.org: tx 0x3503253131644dd9f52802d071de74e456570374d586ddd640159cf6fb9b8ad8 on chain Ethereum, block 10954411, block time 2020-09-29T01:20:41Z"
+  ],
+  "confidence": "low"
+ },
+ {
+  "index": 34,
+  "label": "LuBian Mining Pool",
+  "action": "fix",
+  "changes": {
+   "amountM": {
+    "from": 14847.0,
+    "to": 3500
+   }
+  },
+  "reason": "amountM 14847 is the value of 127,426 BTC at today's price (rekt.news: ~$3.5B at the time, ~$14.8B today). Every other row uses value at the time; tier 5 unchanged. Separately the class (key compromise) is a researchers' inference and the coins were later subject to a US forfeiture action; the 'theft' framing is contested (see owner-call note in REPORT).",
+  "evidence": [
+   "https://rekt.news/the-one-that-got-away",
+   "https://www.elliptic.co/insights/15-billion-seized-by-us-originates-from-iranchina-bitcoin-miner-theft",
+   "RPC/explorer lookup https://mempool.space/api: tx 0x95384d1cb51085a8ec6a8e7c31147d31ee4e241bac7ac1d6806364a98617c9e2 on chain Bitcoin, block 663400, block time 2020-12-28T19:40:43Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 35,
+  "label": "Binance Hot Wallets (October 2026)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Binance Hot Wallets (October 2026)",
+    "to": "Binance Hot Wallets (Oct 2026)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2026-10-29.",
+  "evidence": [
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0x53bd38b816c23e74134786c29a8c18d792777998a3b9326047b583100e88e2f3 on chain Ethereum, block 26300770, block time 2026-10-29T20:24:23Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 37,
+  "label": "Ronin Bridge",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Ronin Bridge",
+    "to": "Ronin Bridge (Mar 2022)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2022-03-23.",
+  "evidence": [
+   "RPC/explorer lookup https://eth.drpc.org: tx 0xc28fad5e8d5e0ce6a2eaf67b6687be5d58113e16be590824d6cfa1a94467d0b7 on chain Ethereum, block 14442835, block time 2022-03-23T13:29:09Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 38,
+  "label": "Poly Network",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Poly Network",
+    "to": "Poly Network (Aug 2021)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2021-08-10.",
+  "evidence": [
+   "RPC/explorer lookup https://eth.drpc.org: tx 0xb1f70464bd95b774c6ce60fc706eb5f9e35cb5f06e6cfe7c17dcda46ffd59581 on chain Ethereum, block 12996659, block time 2021-08-10T09:48:40Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 39,
+  "label": "BNB Chain Token Hub",
+  "action": "owner-call",
+  "changes": {
+   "amountM": {
+    "from": 586.0,
+    "to": 127
+   },
+   "suggestedTier": {
+    "from": 5,
+    "to": 4
+   }
+  },
+  "reason": "Nominal 2M BNB ($586M) minted; rekt.news: only ~$127M escaped to other chains (an executive estimated ~$100M impact). Archive tier 5 uses the nominal figure; realised would be tier 4.",
+  "evidence": [
+   "https://rekt.news/bnb-bridge-rekt",
+   "https://www.bnbchain.org/en/blog/bnb-chain-ecosystem-update",
+   "RPC/explorer lookup https://bsc.drpc.org: tx 0xebf83628ba893d35b496121fb8201666b8e09f3cbadf0e269162baa72efe3b8b on chain BNB Chain, block 21957793, block time 2022-10-06T18:26:46Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 45,
+  "label": "Gala Games",
+  "action": "owner-call",
+  "changes": {
+   "amountM": {
+    "from": 216.0,
+    "to": 21.8
+   },
+   "suggestedTier": {
+    "from": 5,
+    "to": 3
+   }
+  },
+  "reason": "Policy call on nominal vs realised value. Gala: 5B tokens minted ($216M nominal), ~592M sold for ~$21.8M before the account was blocked; ETH worth ~$21M later returned. Archive uses the nominal figure, tier 5. Realised figure would be tier 3. Same question for BNB Token Hub, BonqDAO, TAC below; decide one rule.",
+  "evidence": [
+   "https://rekt.news/gala-games-rekt",
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0xa6d90abe17d17743a9cecab84bcefb0fd0bbfa0c61bba60fd2f680b0a2f077fe on chain Ethereum, block 19913232, block time 2024-05-20T19:32:11Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 50,
+  "label": "Wintermute",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Wintermute",
+    "to": "Wintermute (Sep 2022)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2022-09-20.",
+  "evidence": [
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0xedd31e2a949b7957a786d44b071dbe1bc5abd5c57e269edb9ec2bf1af30e9ec4 on chain Ethereum, block 15572528, block time 2022-09-20T05:11:35Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 53,
+  "label": "Cream Finance (October 2021)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Cream Finance (October 2021)",
+    "to": "Cream Finance (Oct 2021)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2021-10-27.",
+  "evidence": [
+   "RPC/explorer lookup https://eth.drpc.org: tx 0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92 on chain Ethereum, block 13499798, block time 2021-10-27T13:54:10Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 56,
+  "label": "BonqDAO",
+  "action": "owner-call",
+  "changes": {
+   "amountM": {
+    "from": 120.0,
+    "to": 1.7
+   },
+   "suggestedTier": {
+    "from": 4,
+    "to": 1
+   }
+  },
+  "reason": "BonqDAO: ~$120M is the nominal value at pre-collapse token prices; rekt.news says the attacker could swap only ~$1.7M of it. Archive tier 4 (nominal) vs tier 1 (realised): the largest gap in the list.",
+  "evidence": [
+   "https://rekt.news/bonq-rekt",
+   "RPC/explorer lookup https://polygon.drpc.org: tx 0x31957ecc43774d19f54d9968e95c69c882468b46860f921668f2c55fadd51b19 on chain Polygon, block 38792978, block time 2023-02-01T18:29:18Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 68,
+  "label": "Maker Vault Phishing (August 2024)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Maker Vault Phishing (August 2024)",
+    "to": "Maker Vault Phishing (Aug 2024)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2024-08-20.",
+  "evidence": [
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0xf70042bf3ae7c22f0680f8afa078c38989ed475dfbe5c8d8f30a50d4d2f45dc4 on chain Ethereum, block 20573139, block time 2024-08-20T23:33:35Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 69,
+  "label": "bZx (November 2021)",
+  "action": "owner-call",
+  "changes": {
+   "label": {
+    "from": "bZx (November 2021)",
+    "to": "bZx (Nov 2021)"
+   }
+  },
+  "reason": "The archive hash is the follow-on transaction on Ethereum (incidents/leaderboard_skipped.md: 'the only linked transaction is a follow-on'); rekt.news says the compromised key controlled the Polygon and BSC deployments. Chain Ethereum is correct for this hash, but the hash is not the compromise itself. Owner decides: keep with this known limit, or replace the hash with a Polygon/BSC transaction (none verified here: unresolved). Label style: three-letter month.",
+  "evidence": [
+   "https://rekt.news/bzx-rekt",
+   "RPC/explorer lookup https://eth.drpc.org: tx 0xffb56ebef55a9bd4e963557bcc97594ceff97207b2aa680f7d2b9c9615cedcba on chain Ethereum, block 13556759, block time 2021-11-05T13:08:10Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 71,
+  "label": "Radiant Capital (October 2024)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Radiant Capital (October 2024)",
+    "to": "Radiant Capital (Oct 2024)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2024-10-16.",
+  "evidence": [
+   "RPC/explorer lookup https://arb1.arbitrum.io/rpc: tx 0x7856552db409fe51e17339ab1e0e1ce9c85d68bf0f4de4c110fc4e372ea02fb1 on chain Arbitrum, block 264477049, block time 2024-10-16T17:09:18Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 75,
+  "label": "PancakeBunny",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "PancakeBunny",
+    "to": "PancakeBunny (May 2021)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2021-05-19.",
+  "evidence": [
+   "RPC/explorer lookup https://bsc-rpc.publicnode.com: tx 0x897c2de73dd55d7701e1b69ffb3a17b0f4801ced88b0c75fe1551c5fcce6a979 on chain BNB Chain, block 7556391, block time 2021-05-19T22:34:28Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 88,
+  "label": "Aave wstETH oracle cap misconfiguration (Mar 2026)",
+  "action": "replace",
+  "changes": {
+   "label": {
+    "from": "Aave wstETH oracle cap misconfiguration (Mar 2026)",
+    "to": "Midas Capital (Jan 2023)"
+   },
+   "chain": {
+    "from": "Ethereum",
+    "to": "Polygon"
+   },
+   "chainId": {
+    "from": 1,
+    "to": 137
+   },
+   "date": {
+    "from": "2026-03-10",
+    "to": "2023-01-15"
+   },
+   "year": {
+    "from": 2026,
+    "to": 2023
+   },
+   "vulnClassId": {
+    "from": 4,
+    "to": 0
+   },
+   "amountM": {
+    "from": 27.78,
+    "to": 0.66
+   },
+   "suggestedTier": {
+    "from": 3,
+    "to": 1
+   },
+   "txHash": {
+    "from": "0x32c64151469cf2202cbc9581139c6de7b34dae2012eba9daf49311265dfe5a1e",
+    "to": "0x0053490215baf541362fc78be0de98e3147f40223238d5b12512b3e26c0a2c2f"
+   }
+  },
+  "reason": "Aave wstETH (Mar 2026) was a configuration error in a price-cap parameter, not an attack or theft: the protocol's post-mortem reports no bad debt and about 512 ETH captured by liquidators, later reimbursed; the archive's $27.78M is the value liquidated, not a loss. Proposed replacement: Midas Capital (Jan 2023), real loss ~$0.66M on Polygon (read-only reentrancy), rekt.news names the hash; hash exists on Polygon, block 38118348, 2023-01-15T17:43:37Z, status 0x1.",
+  "evidence": [
+   "https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269",
+   "https://rekt.news/midas-capital-rekt",
+   "RPC https://polygon.drpc.org receipt/tx 0x0053490215baf541362fc78be0de98e3147f40223238d5b12512b3e26c0a2c2f: status 0x1, block 38118348, block time 2023-01-15T17:43:37Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 89,
+  "label": "Wintermute Optimism OP tokens (Jun 2022)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Wintermute Optimism OP tokens (Jun 2022)",
+    "to": "Wintermute OP Tokens (Jun 2022)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2022-06-05.",
+  "evidence": [
+   "RPC/explorer lookup https://mainnet.optimism.io: tx 0x00a3da68f0f6a69cb067f09c3f7e741a01636cbc27a84c603b468f65271d415b on chain Optimism, block 10607736, block time 2022-06-05T03:56:13Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 98,
+  "label": "xToken",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "xToken",
+    "to": "xToken (May 2021)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2021-05-12.",
+  "evidence": [
+   "RPC/explorer lookup https://eth.drpc.org: tx 0x7cc7d935d895980cdd905b2a134597fb91004b5d551d6db0fb265e3d9840da22 on chain Ethereum, block 12419918, block time 2021-05-12T13:43:46Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 103,
+  "label": "Unizen",
+  "action": "fix",
+  "changes": {
+   "amountM": {
+    "from": 21.0,
+    "to": 2.1
+   },
+   "suggestedTier": {
+    "from": 3,
+    "to": 1
+   }
+  },
+  "reason": "Archive says ~$21M; all three fetched sources give about $2.1M (tenfold error). Tier falls from 3 to 1 (under $3M).",
+  "evidence": [
+   "https://rekt.news/unizen-rekt",
+   "https://cointelegraph.com/news/unizen-hack-immediate-refund",
+   "https://halborn.com/blog/post/explained-the-unizen-hack-march-2024",
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0xc12a4155c2c90707138e4aef8883c8f724371145823e2f661f19b93e5b3a9d6e on chain Ethereum, block 19392761, block time 2024-03-08T20:13:35Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 109,
+  "label": "Snowdog",
+  "action": "replace",
+  "changes": {
+   "label": {
+    "from": "Snowdog",
+    "to": "Moby Trade"
+   },
+   "chain": {
+    "from": "Avalanche",
+    "to": "Arbitrum"
+   },
+   "chainId": {
+    "from": 43114,
+    "to": 42161
+   },
+   "date": {
+    "from": "2021-11-25",
+    "to": "2025-01-08"
+   },
+   "year": {
+    "from": 2021,
+    "to": 2025
+   },
+   "vulnClassId": {
+    "from": 7,
+    "to": 5
+   },
+   "amountM": {
+    "from": 18.1,
+    "to": 1.003
+   },
+   "suggestedTier": {
+    "from": 3,
+    "to": 1
+   },
+   "txHash": {
+    "from": "0x9207a13689617db6f4f88b3f512f2c7dbcfa87205a410556932f2d383cb38277",
+    "to": "0x78b8900134bb345c16694096a43532d513dffdbeb3f7e154ac280377c35351b8"
+   }
+  },
+  "reason": "Snowdog was a disputed token buyback through a custom trading pool, not a hack or contract exploit; rekt.news says two early trades sold 403 tokens for ~$18M (which is where the archive's $18.1M comes from) and presents advance knowledge as suspicion. No agreed loss figure. Proposed replacement: Moby Trade (Jan 2025), a ~$1M loss after a private-key leak on Arbitrum, rekt.news names the transaction; exists on Arbitrum, block 293333074, 2025-01-08T16:47:06Z, status 0x1.",
+  "evidence": [
+   "https://rekt.news/snowdog-rekt",
+   "https://rekt.news/mobytrade-rekt",
+   "RPC https://arb1.arbitrum.io/rpc tx/receipt 0x78b8900134bb345c16694096a43532d513dffdbeb3f7e154ac280377c35351b8: status 0x1, block 293333074, block time 2025-01-08T16:47:06Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 113,
+  "label": "Inverse Finance (April 2022)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Inverse Finance (April 2022)",
+    "to": "Inverse Finance (Apr 2022)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2022-04-02.",
+  "evidence": [
+   "RPC/explorer lookup https://eth.drpc.org: tx 0x600373f67521324c8068cfd025f121a0843d57ec813411661b07edc5ff781842 on chain Ethereum, block 14506359, block time 2022-04-02T11:04:09Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 126,
+  "label": "Lighter",
+  "action": "fix",
+  "changes": {
+   "vulnClassId": {
+    "from": 4,
+    "to": 5
+   }
+  },
+  "reason": "Class 4 (logic error) is not supported: Lighter said its protocol and contracts were unaffected; the loss came from compromised keys of a trading account. Key Compromise (5) fits. Amount ($10.39M traced) and tier 3 unchanged. Note this was a user account loss, not a breach of the exchange's contracts.",
+  "evidence": [
+   "https://rekt.news/lighter-rekt",
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0x5b6f27ded0e9a66ef6fa107083e28db9914e46d7635cc5112d760b9cb2f958c9 on chain Ethereum, block 26426910, block time 2026-11-16T10:11:47Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 142,
+  "label": "Platypus Finance",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Platypus Finance",
+    "to": "Platypus Finance (Feb 2023)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2023-02-16.",
+  "evidence": [
+   "RPC/explorer lookup https://api.avax.network/ext/bc/C/rpc: tx 0x1266a937c2ccd970e5d7929021eed3ec593a95c68a99b4920c2efa226679b430 on chain Avalanche, block 26343614, block time 2023-02-16T19:16:54Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 146,
+  "label": "THORChain (Jul 2021, second)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "THORChain (Jul 2021, second)",
+    "to": "THORChain (Jul 2021)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2021-07-22.",
+  "evidence": [
+   "RPC/explorer lookup https://rpc.mevblocker.io: tx 0x10352e6ec052771a92f05f93e037e066873f64bb502d4488726697987f054595 on chain Ethereum, block 12878653, block time 2021-07-22T21:39:40Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 147,
+  "label": "HTX (Huobi) hot wallet",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "HTX (Huobi) hot wallet",
+    "to": "HTX (Huobi) Hot Wallet"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2023-09-24.",
+  "evidence": [
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0xe9eefff04322a1e9262aad139e7b03954709a7c2ffea5ba9d1026a24fb58c029 on chain Ethereum, block 18204925, block time 2023-09-24T10:00:47Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 151,
+  "label": "TAC",
+  "action": "owner-call",
+  "changes": {
+   "amountM": {
+    "from": 7.5,
+    "to": 0.95
+   },
+   "suggestedTier": {
+    "from": 2,
+    "to": 1
+   }
+  },
+  "reason": "TAC: ~$7.5M is SlowMist's valuation of the tokens moved; the maintainers' post-mortem (as quoted by rekt.news) says ~1.2085 billion tokens were swapped for about 950,293 USDT and most of the rest stayed unsold or frozen. Archive tier 2 vs tier 1 on realised value. It is a real exploit, so keep the row either way.",
+  "evidence": [
+   "https://rekt.news/tac-rekt",
+   "https://explorer.tac.build/api/v2/transactions/0xae4e9b708ecef134a18aef8a1da9b4d24aa2a0e87f98d02695beae588cda46fc: status ok, result success, block 24662148, 2026-08-22T19:46:37Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 154,
+  "label": "Hundred Finance (April 2023)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Hundred Finance (April 2023)",
+    "to": "Hundred Finance (Apr 2023)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2023-04-15.",
+  "evidence": [
+   "RPC/explorer lookup https://mainnet.optimism.io: tx 0x6e9ebcdebbabda04fa9f2e3bc21ea8b2e4fb4bf4f4670cb8483e2f0b2604f451 on chain Optimism, block 90761918, block time 2023-04-15T14:12:00Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 160,
+  "label": "Abracadabra (January 2024)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Abracadabra (January 2024)",
+    "to": "Abracadabra (Jan 2024)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2024-01-30.",
+  "evidence": [
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0x26a83db7e28838dd9fee6fb7314ae58dcc6aee9a20bf224c386ff5e80f7e4cf2 on chain Ethereum, block 19118660, block time 2024-01-30T10:14:35Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 164,
+  "label": "Duelbits (September 2026)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Duelbits (September 2026)",
+    "to": "Duelbits (Sep 2026)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2026-09-24.",
+  "evidence": [
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0xcdc0b6dfacbefe4aef640be1538c9081bbf401ca9ad9784e1b0cfc044523182d on chain Ethereum, block 26046301, block time 2026-09-24T09:02:47Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 165,
+  "label": "Summer Finance",
+  "action": "fix",
+  "changes": {
+   "vulnClassId": {
+    "from": 1,
+    "to": 4
+   }
+  },
+  "reason": "Class 1 (oracle manipulation) is contradicted by rekt.news: 'No reentrancy, no oracle manipulation, no stolen admin key'; it describes a vault share-price accounting flaw instead. Logic Error (4). Amount and tier unchanged.",
+  "evidence": [
+   "https://rekt.news/summer-finance-rekt",
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0x0db528c44f23fc7fa4544684a2fab81096450a14aae8bc89f42cd0592d43da12 on chain Ethereum, block 25471348, block time 2026-07-06T05:17:59Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 167,
+  "label": "DeltaPrime (September 2024)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "DeltaPrime (September 2024)",
+    "to": "DeltaPrime (Sep 2024)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2024-09-16.",
+  "evidence": [
+   "RPC/explorer lookup https://arb1.arbitrum.io/rpc: tx 0x28a9b62fbfc375ebb3f5321d80baac9c2a225a6ec2f140cbfae5bff95fc80b1e on chain Arbitrum, block 253995296, block time 2024-09-16T04:14:08Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 170,
+  "label": "Inverse Finance (June 2022)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Inverse Finance (June 2022)",
+    "to": "Inverse Finance (Jun 2022)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2022-06-16.",
+  "evidence": [
+   "RPC/explorer lookup https://rpc.mevblocker.io: tx 0x958236266991bc3fe3b77feaacea120f172c0708ad01c7a715b255f218f9313c on chain Ethereum, block 14972419, block time 2022-06-16T08:47:58Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 177,
+  "label": "DeltaPrime (November 2024)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "DeltaPrime (November 2024)",
+    "to": "DeltaPrime (Nov 2024)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2024-11-11.",
+  "evidence": [
+   "RPC/explorer lookup https://arb1.arbitrum.io/rpc: tx 0x9efe855cd3783462207ff8a3d94dc17a74e2b2f00bf1b4c8a7e0135dae83ab5c on chain Arbitrum, block 273279157, block time 2024-11-11T07:37:48Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 180,
+  "label": "Radiant Capital (January 2024)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Radiant Capital (January 2024)",
+    "to": "Radiant Capital (Jan 2024)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2024-01-02.",
+  "evidence": [
+   "RPC/explorer lookup https://arb1.arbitrum.io/rpc: tx 0x1ce7e9a9e3b6dd3293c9067221ac3260858ce119ecb7ca860eac28b2474c7c9b on chain Arbitrum, block 166405687, block time 2024-01-02T18:53:38Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 181,
+  "label": "xToken (August 2021)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "xToken (August 2021)",
+    "to": "xToken (Aug 2021)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2021-08-29.",
+  "evidence": [
+   "RPC/explorer lookup https://eth.drpc.org: tx 0x924e6a6288587b497f73ddcf6ae3c184f15ab35dfcb85f3074b55266974029ef on chain Ethereum, block 13118320, block time 2021-08-29T04:43:48Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 185,
+  "label": "Poly Network (Jul 2023)",
+  "action": "owner-call",
+  "changes": {},
+  "reason": "Realised loss straddles a tier boundary: rekt.news says $4.4M (tier 2); security firms quoted by the narrative sources say $10.1M to $20M (tier 3). Face value was tens of billions. Class key compromise is also contested (a published analysis says key theft was not proven). Unresolved from sources opened; keep unless owner chooses a rule.",
+  "evidence": [
+   "https://rekt.news/poly-network-rekt2",
+   "https://therecord.media/crypto-platform-poly-network-suspends-service-after-hack",
+   "RPC/explorer lookup https://bsc-rpc.publicnode.com: tx 0x5c70178e6dc882fba1663400c9566423f8942877a0d42bb5c982c95acc348e31 on chain BNB Chain, block 29589899, block time 2023-07-01T18:47:41Z"
+  ],
+  "confidence": "low"
+ },
+ {
+  "index": 198,
+  "label": "dForce (February 2023)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "dForce (February 2023)",
+    "to": "dForce (Feb 2023)"
+   }
+  },
+  "reason": "STYLE: label uses a different month format from the majority (three-letter month, 'Mon YYYY' or 'D Mon YYYY' for same-month events). Block date of the archive hash is 2023-02-09.",
+  "evidence": [
+   "RPC/explorer lookup https://arb1.arbitrum.io/rpc: tx 0x5db5c2400ab56db697b3cc9aa02a05deab658e1438ce2f8692ca009cc45171dd on chain Arbitrum, block 59527634, block time 2023-02-09T23:10:22Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 211,
+  "label": "Deus Finance (Mar 2022)",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Deus Finance (Mar 2022)",
+    "to": "Deus DAO (Mar 2022)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2022-03-15.",
+  "evidence": [
+   "RPC/explorer lookup https://rpcapi.fantom.network: tx 0xe374495036fac18aa5b1a497a17e70f256c4d3d416dd1408c026f3f5c70a3a9c on chain Fantom, block 33466614, block time 2022-03-15T06:19:46Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 212,
+  "label": "Lucky Star Currency and FSL",
+  "action": "owner-call",
+  "changes": {},
+  "reason": "One label covers two unrelated projects on consecutive days (about $1.1M and about $1.68M), and one hash can only belong to one of them. Tier 1 either way. Options: rename to the project the hash belongs to (unresolved: not determined), or keep.",
+  "evidence": [
+   "https://rekt.news/LSC-FSL-rekt",
+   "RPC/explorer lookup https://bsc-rpc.publicnode.com: tx 0x67e0200a33004ca22f3df38a618389a77e35f8fe65d28d0527331a604b0a04a8 on chain BNB Chain, block 32441167, block time 2023-10-09T02:51:45Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 215,
+  "label": "Aevo",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "Aevo",
+    "to": "Aevo (legacy Ribbon vaults)"
+   }
+  },
+  "reason": "Label names Aevo alone, but the affected product was the legacy Ribbon Finance options vaults maintained under Aevo; rekt.news is titled 'Aevo - Ribbon Finance' and describes the legacy vaults. The narrative summary says the main Aevo exchange was not affected (not independently re-read).",
+  "evidence": [
+   "https://rekt.news/aevo-rekt",
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0x16eded2553e0793472a6283093738152de1dd0e2504836856fbcaf88cc4a2687 on chain Ethereum, block 23995264, block time 2025-12-12T08:08:35Z"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 238,
+  "label": "DODO",
+  "action": "fix",
+  "changes": {
+   "amountM": {
+    "from": 2.0,
+    "to": 3.8
+   },
+   "suggestedTier": {
+    "from": 1,
+    "to": 2
+   }
+  },
+  "reason": "Archive ~$2M is only the part not returned. rekt.news: approximately $3.8M drained in total, $1.88M expected to be returned. The archive counts gross drained value for other recovered events (Euler, Lendf.Me, KiloEx), so DODO should be $3.8M, tier 2 (3 to under 10M). If the owner prefers net loss, keep as is.",
+  "evidence": [
+   "https://rekt.news/au-dodo-rekt"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 246,
+  "label": "MEV Bot 0xbad",
+  "action": "fix",
+  "changes": {
+   "label": {
+    "from": "MEV Bot 0xbad",
+    "to": "MEV Bot (Sep 2022)"
+   }
+  },
+  "reason": "STYLE: same project has more than one row in the list and the first/other row is unsuffixed or named differently; add a disambiguating date suffix or a consistent name. No factual change. Block date of the archive hash is 2022-09-27.",
+  "evidence": [
+   "RPC/explorer lookup https://ethereum-rpc.publicnode.com: tx 0x631d206d49b930029197e5e57bbbb9a4da2eb00993560c77104cd9f4ae2d1a98 on chain Ethereum, block 15625438, block time 2022-09-27T14:59:11Z"
+  ],
+  "confidence": "high"
+ },
+ {
+  "index": 247,
+  "label": "Levyathan",
+  "action": "owner-call",
+  "changes": {
+   "vulnClassId": {
+    "from": 4,
+    "to": 5
+   }
+  },
+  "reason": "Levyathan: rekt.news says the developers exposed the key of a minting-capable wallet (key compromise) and that a separate withdrawal logic error followed; the archive says logic error. The $1.5M amount is the project's TVL, not a measured loss, so the amount is unsupported (tier 1 either way, under $3M). Owner may prefer to drop it.",
+  "evidence": [
+   "https://rekt.news/levyathan-rekt"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "index": 249,
+  "label": "Uniswap V3 UNI-USDT Misplaced Liquidity",
+  "action": "replace",
+  "changes": {
+   "label": {
+    "from": "Uniswap V3 UNI-USDT Misplaced Liquidity",
+    "to": "Unibot"
+   },
+   "chain": {
+    "from": "Ethereum",
+    "to": "Ethereum"
+   },
+   "chainId": {
+    "from": 1,
+    "to": 1
+   },
+   "date": {
+    "from": "2023-12-26",
+    "to": "2023-10-31"
+   },
+   "year": {
+    "from": 2023,
+    "to": 2023
+   },
+   "vulnClassId": {
+    "from": 7,
+    "to": 2
+   },
+   "amountM": {
+    "from": 1.3,
+    "to": 0.64
+   },
+   "suggestedTier": {
+    "from": 1,
+    "to": 1
+   },
+   "txHash": {
+    "from": "0x75d0f64da74ac80f77ed48b823cefd821fba73be78a18e8f1ab9b7097808e023",
+    "to": "0xcbe521aea28911fe9983030748028e12541e347b8b6b974d026fa5065c22f0cf"
+   }
+  },
+  "reason": "Uniswap V3 UNI-USDT misplaced liquidity is a user error (a liquidity provider mis-set a price range and an arbitrage bot took the difference), not a security failure of any system; single low-confidence source. Proposed replacement: Unibot (Oct 2023), ~$0.64M drained from users who approved its new router; rekt.news names the hash; exists on Ethereum, block 18467806, 2023-10-31T04:43:59Z, status 0x1 (an example transaction of many).",
+  "evidence": [
+   "https://rekt.news/moneyfornothing",
+   "https://rekt.news/unibot-rekt",
+   "RPC https://eth.drpc.org receipt 0xcbe521aea28911fe9983030748028e12541e347b8b6b974d026fa5065c22f0cf: status 0x1, block 18467806; https://ethereum-rpc.publicnode.com block time 2023-10-31T04:43:59Z"
+  ],
+  "confidence": "high"
+ }
+]

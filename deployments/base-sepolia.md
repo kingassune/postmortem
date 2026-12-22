@@ -1,6 +1,26 @@
 # Base Sepolia deployment (test network, chain 84532)
 
-## Current: Raw + glitch art (deployed 2026-12-20)
+## Current: Raw + glitch II, corrected incident list (deployed 2026-12-21)
+
+Deployed with `script/Deploy.s.sol` from the project throwaway wallet at commit 93f58de.
+Test values only: the price and reserve ids are not the mainnet decisions.
+
+| Contract | Address | Source |
+|---|---|---|
+| IncidentRegistry | `0x72b795906A32400C8DeBdE7Ed7d638054D34e236` | verified on Sourcify (match) |
+| Renderer | `0x9E749624a416afC3512BaA75509dbA5169DCC126` | verified on Sourcify (match) |
+| Postmortem (token) | `0x8A220C773F29A499A43fDaDC3e8B00e7fB7C884C` | verified on Sourcify (match) |
+
+- Owner and deployer: `0x5c15863e64eb209656f7c9d416B8FA6eF7FEB419` (throwaway, testnet only)
+- Name / symbol: POSTMORTEM / PMRT. Price: 0.00001 test ETH. Reserve ids: 0, 8, 16.
+- Registry locked and token locked in the deploy run. Test mint of ids 1199 and 1403, the two `nextIds` announced:
+  tx `0x57d0265eb04212607d1e925e58eae87f8888cd1c729aa47a160874f88f4e5448`
+
+Explorer: https://base-sepolia.blockscout.com/address/0x8A220C773F29A499A43fDaDC3e8B00e7fB7C884C
+
+---
+
+## Superseded: Raw + glitch, first version (deployed 2026-12-20)
 
 Deployed with `script/Deploy.s.sol` from the project throwaway wallet at commit c8f71ab.
 Test values only: the price and reserve ids are not the mainnet decisions.

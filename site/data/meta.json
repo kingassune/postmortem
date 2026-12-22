@@ -41,13 +41,13 @@
  ],
  "ledger": {
   "covers": "Mechanical layers only: (1) the reference exists on the stated network, executed, in a block whose UTC date is within 1 day of the listed date, with two sources run by different operators agreeing; (2) the rebuilt archive edition carries the same reference and its digests are recorded. It does NOT cover the event narrative, the role of the transaction, loss figures, classification, artwork or rights. See the separate `relationship` field for what was checked about the link between reference and event.",
-  "lastRun": "2026-12-21T23:21:44Z",
+  "lastRun": "2026-12-22T00:21:39Z",
   "toolVersion": "1.0.0",
   "counts": {
    "disposition": {
-    "approved": 249,
-    "correction required": 3,
-    "unresolved": 4
+    "approved": 251,
+    "correction required": 0,
+    "unresolved": 5
    },
    "relationship": {
     "corroborated": 255,
@@ -78,9 +78,9 @@
   "creative/narratives/batch-16.json": "e6f4390bf083d7a6142357d96b234e73caf111c898bb0a846c1b6ace807e8903",
   "creative/narratives/batch-17.json": "9821ebda313e66fd950e5ff5935f68efc6af30e90b7baed8d0c089fcc9728448",
   "creative/HISTORICAL_PILOT.json": "27fb151da7d8328bcb5f7870243812f8b53f9462b574f6e7833e655550ef8097",
-  "creative/review/ledger.json": "92e007fe08ebd54414b0a540026d927cd0b7cb85d507570cb63a368af9977386",
+  "creative/review/ledger.json": "2c80ab34501a4f35e58612360ebf8b9a6787b6535f4ffd5814d90f810f59cac5",
   "art/reference/rawglitch2.js": "a584c3ec3adefd3e81c35f5526d40076dd0a3b798d2e492d00fd8ebba13bbd3c",
-  "mint/config.js": "8380e5f7afd797c648a7c491f05cd3250504b7c1cf5810bf9fdae2dd16840dc2",
+  "mint/config.js": "25f0e2cee0088c2ec04ad15c671a67d477bd080e8db10e717fa946a7750a2ef0",
   "mint/viem.bundle.js": "d53d980f0fe395b825f521b705e0976a45430714a68c4d913983c62ece0b82a2"
  }
 }

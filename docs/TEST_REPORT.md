@@ -69,7 +69,8 @@ Not re-measured for this version. The figures of the previous version no longer 
 
 ## Gas
 
-Not re-measured for this version except `render` and `tokenURI` below. `Postmortem.lock` now also
+Measured on Base Sepolia 2026-12-21: whole deployment 36,943,335 gas in 14 transactions; first mint of two 133,235 gas.
+Other calls are not re-measured except `render` and `tokenURI` below. `Postmortem.lock` now also
 renders incident 0 once (about 0.7M gas), and `mint` computes its ids through the permutation.
 
 ## Contract sizes

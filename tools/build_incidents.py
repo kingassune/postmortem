@@ -146,6 +146,9 @@ def notes(rows, start=0):
 
 
 def main():
+    if os.path.exists(f"{ROOT}/incidents/verified-v1.json") and "--overwrite-corrections" not in sys.argv:
+        sys.exit("incidents/verified.json carries hand-reviewed corrections this script would undo. "
+                 "Edit that file instead, or pass --overwrite-corrections.")
     recs = json.load(open(f"{ROOT}/incidents/researched.json"))
     cache = {}
     vp = f"{ROOT}/incidents/verified.json"

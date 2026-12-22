@@ -62,7 +62,7 @@ UA = "postmortem-independent-check/" + TOOL_VERSION
 DATE_TOLERANCE_DAYS = 1
 CONTACT_SHEET_BLOB = "4f538fc8734bfd7c9adbf1acb4a67f7968ae7639"
 REGISTRY = {"network": "Base Sepolia", "chainId": 84532, "rpc": "https://sepolia.base.org",
-            "address": "0x07cc6C9678D4558989fb4EaE97f5312F4aF6893F"}
+            "address": "0x72b795906A32400C8DeBdE7Ed7d638054D34e236"}
 DISPOSITIONS = ("approved", "correction required", "unresolved")
 RELATIONSHIPS = ("corroborated", "plausible from on-chain data", "unconfirmed", "not reviewed")
 

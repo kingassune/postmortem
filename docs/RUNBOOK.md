@@ -1,8 +1,8 @@
 # Deploy runbook
 
 For the owner. The agent does not run any of the mainnet steps and never sees your key.
-Everything here was rehearsed on a local chain with the same script: 14 transactions.
-(The gas total was not re-measured after the renderer and `lock()` changed.)
+Everything here was rehearsed on Base Sepolia on 2026-12-21 with the same script: 14 transactions,
+36,943,335 gas in total, largest single transaction 4,975,209.
 
 ## What gets deployed
 
